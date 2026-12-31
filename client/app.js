@@ -16,10 +16,11 @@ const CHARACTERS = [
 ];
 const HAIRS = ['Preso', 'Curto', 'Solto'];
 // Roupas do Gregory: 3 opções por categoria (a 1ª é a original).
-// Ant bug: nada de 81 folhas (cabelo x blusa x calça x sapato). Cada
-// variante nova é uma sobreposição transparente só daquela peça; ao
-// carregar, base + sobreposições escolhidas são compostas UMA vez numa
-// folha única, e o jogo anima só ela (um elemento, sem camadas).
+// Ant bug: nada de 81 folhas (cabelo x blusa x calça x sapato). A
+// combinação de teste Solto + Casaco vinho já vem desenhada numa folha
+// própria (sem repintar por cima, que tingia rosto/cabelo); as outras
+// variantes, por enquanto, são sobreposições compostas UMA vez numa
+// folha única ao carregar. O jogo anima sempre uma imagem só.
 const CLOTHING = [
   { key: 'top', label: 'Blusa/casaco', options: [['blusa-1', 'Colete'], ['blusa-2', 'Casaco vinho'], ['blusa-3', 'Casaco verde']] },
   { key: 'pants', label: 'Calça', options: [['calca-1', 'Preta'], ['calca-2', 'Marrom'], ['calca-3', 'Azul escura']] },
@@ -30,8 +31,12 @@ const outfitOf = (src) => ({
   pants: CLOTHING[1].options.some(([id]) => id === src?.pants) ? src.pants : 'calca-1',
   shoes: CLOTHING[2].options.some(([id]) => id === src?.shoes) ? src.shoes : 'sapato-1',
 });
+// Solto + Casaco vinho já está desenhado na folha base: sem sobreposição
+// dessa peça (era a repintura que tingia rosto/cabelo). Calça/sapato e
+// as outras combinações seguem como estavam, aguardando o teste dele.
 const outfitOverlays = (hair, outfit) => [outfit.top, outfit.pants, outfit.shoes]
   .filter((id) => !id.endsWith('-1'))
+  .filter((id) => !(hair === 'cabelo-3' && id === 'blusa-2'))
   .map((id) => `clothing/gregory-${hair}-${id}.webp`);
 const outfitName = (key, id) =>
   (CLOTHING.find((c) => c.key === key)?.options.find(([o]) => o === id) || [])[1] || '';
@@ -53,10 +58,15 @@ const THUMBS = {
   'personagem-4': 'ekko.webp',
   'personagem-5': 'miracula.webp',
 };
-const sheetFile = (character, hair) =>
-  SHEETS[character + ':' + hair] || SHEETS[character] || SHEETS['personagem-1:cabelo-1'];
-const thumbFile = (character, hair) =>
-  THUMBS[character + ':' + hair] || THUMBS[character] || THUMBS['personagem-1:cabelo-1'];
+// Folha/miniatura já desenhadas da combinação de teste (Solto + vinho).
+const isWineTest = (character, hair, outfit) =>
+  character === 'personagem-1' && hair === 'cabelo-3' && outfit?.top === 'blusa-2';
+const sheetFile = (character, hair, outfit) =>
+  isWineTest(character, hair, outfit) ? 'character-hair3-casaco-vinho-sheet.webp'
+    : SHEETS[character + ':' + hair] || SHEETS[character] || SHEETS['personagem-1:cabelo-1'];
+const thumbFile = (character, hair, outfit) =>
+  isWineTest(character, hair, outfit) ? 'gregory-solto-casaco-vinho.webp'
+    : THUMBS[character + ':' + hair] || THUMBS[character] || THUMBS['personagem-1:cabelo-1'];
 const $ = (id) => document.getElementById(id);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -155,7 +165,7 @@ const composedCache = new Map(); // chave -> {url, promise}
 const composedKey = (character, hair, outfit) =>
   [character, hair, outfit.top, outfit.pants, outfit.shoes].join('|');
 async function composeSheet(character, hair, outfit, onProgress) {
-  const base = sheetFile(character, hair);
+  const base = sheetFile(character, hair, outfit);
   const overlays = character === 'personagem-1' ? outfitOverlays(hair, outfit) : [];
   if (!overlays.length) {
     await loadImage(base, onProgress);
@@ -196,18 +206,18 @@ const thumbCache = new Map();
 function composeThumb(hair, outfit) {
   const overlays = outfitOverlays(hair, outfit)
     .map((f) => f.replace('clothing/', 'clothing/thumbs/'));
-  if (!overlays.length) return Promise.resolve('assets/thumbs/' + thumbFile('personagem-1', hair));
+  if (!overlays.length) return Promise.resolve('assets/thumbs/' + thumbFile('personagem-1', hair, outfit));
   const key = composedKey('personagem-1', hair, outfit);
   if (!thumbCache.has(key)) {
     thumbCache.set(key, (async () => {
-      const files = ['thumbs/' + thumbFile('personagem-1', hair), ...overlays];
+      const files = ['thumbs/' + thumbFile('personagem-1', hair, outfit), ...overlays];
       const imgs = await Promise.all(files.map((f) => loadImage(f)));
       const canvas = document.createElement('canvas');
       canvas.width = imgs[0].naturalWidth; canvas.height = imgs[0].naturalHeight;
       const ctx = canvas.getContext('2d');
       for (const img of imgs) ctx.drawImage(img, 0, 0);
       return canvas.toDataURL('image/webp', 0.9);
-    })().catch(() => 'assets/thumbs/' + thumbFile('personagem-1', hair)));
+    })().catch(() => 'assets/thumbs/' + thumbFile('personagem-1', hair, outfit)));
   }
   return thumbCache.get(key);
 }
@@ -216,7 +226,7 @@ function composeThumb(hair, outfit) {
 function applyThumb(img, hair, outfit) {
   const key = composedKey('personagem-1', hair, outfit);
   img.dataset.thumbKey = key;
-  img.src = 'assets/thumbs/' + thumbFile('personagem-1', hair);
+  img.src = 'assets/thumbs/' + thumbFile('personagem-1', hair, outfit);
   composeThumb(hair, outfit).then((url) => {
     if (img.isConnected && img.dataset.thumbKey === key) img.src = url;
   });
@@ -267,7 +277,7 @@ function setSheet(el, character, hair, outfitSrc) {
   if (el.sheet === key) return;
   el.sheet = key;
   // Base na hora (nunca vazio); folha composta troca uma vez, já pronta.
-  el.sprite.style.backgroundImage = `url('assets/${sheetFile(character, hair)}')`;
+  el.sprite.style.backgroundImage = `url('assets/${sheetFile(character, hair, outfit)}')`;
   composeSheet(character, hair, outfit).then((url) => {
     if (el.sheet === key) el.sprite.style.backgroundImage = `url('${url}')`;
   }).catch(() => {});
@@ -527,7 +537,7 @@ async function enterGame(m) {
   show('loadRetry', false); show('loadBack', false);
   $('loadMsg').textContent = '';
   const sprite = $('loadSprite');
-  sprite.style.backgroundImage = `url('assets/${sheetFile(settings.character, settings.hair)}')`;
+  sprite.style.backgroundImage = `url('assets/${sheetFile(settings.character, settings.hair, outfitOf(settings))}')`;
   let composedUrl = null;
   const setPct = (p) => {
     const v = Math.round(clamp(p, 0, 1) * 100);

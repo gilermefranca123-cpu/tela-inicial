@@ -1,7 +1,7 @@
 // Atualização simples: ao abrir com internet, busca a versão nova;
 // sem internet, abre a última guardada. O jogo online sempre usa a rede.
-const CACHE = 'tela-inicial-v12';
-const ASSETS = ['./', 'index.html', 'styles.css?v=12', 'app.js?v=12', 'manifest.webmanifest', 'icon.svg',
+const CACHE = 'tela-inicial-v13';
+const ASSETS = ['./', 'index.html', 'styles.css?v=13', 'app.js?v=13', 'manifest.webmanifest', 'icon.svg',
   'assets/assets.json', 'assets/casa.webp',
   'assets/thumbs/gregory-preso.webp', 'assets/thumbs/gregory-curto.webp',
   'assets/thumbs/gregory-solto.webp', 'assets/thumbs/jinx.webp',
@@ -19,7 +19,7 @@ const ASSETS = ['./', 'index.html', 'styles.css?v=12', 'app.js?v=12', 'manifest.
   'assets/clothing/thumbs/gregory-cabelo-2-calca-3.webp',
   'assets/clothing/thumbs/gregory-cabelo-2-sapato-2.webp',
   'assets/clothing/thumbs/gregory-cabelo-2-sapato-3.webp',
-  'assets/clothing/thumbs/gregory-cabelo-3-blusa-2.webp',
+  'assets/thumbs/gregory-solto-casaco-vinho.webp',
   'assets/clothing/thumbs/gregory-cabelo-3-blusa-3.webp',
   'assets/clothing/thumbs/gregory-cabelo-3-calca-2.webp',
   'assets/clothing/thumbs/gregory-cabelo-3-calca-3.webp',
