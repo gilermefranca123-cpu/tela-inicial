@@ -16,11 +16,12 @@ const CHARACTERS = [
 ];
 const HAIRS = ['Preso', 'Curto', 'Solto'];
 // Roupas do Gregory: 3 opções por categoria (a 1ª é a original).
-// Ant bug: nada de 81 folhas (cabelo x blusa x calça x sapato). A
-// combinação de teste Solto + Casaco vinho já vem desenhada numa folha
-// própria (sem repintar por cima, que tingia rosto/cabelo); as outras
-// variantes, por enquanto, são sobreposições compostas UMA vez numa
-// folha única ao carregar. O jogo anima sempre uma imagem só.
+// Ant bug: nada de 81 folhas (cabelo x blusa x calça x sapato). Cada
+// cabelo x casaco já vem desenhado numa folha base própria (9 bases,
+// sem repintar o casaco por cima, que tingia rosto/cabelo); calça e
+// sapato variantes são sobreposições derivadas da própria base, só
+// abaixo da cintura, compostas UMA vez numa folha única ao carregar.
+// O jogo anima sempre uma imagem só.
 const CLOTHING = [
   { key: 'top', label: 'Blusa/casaco', options: [['blusa-1', 'Colete'], ['blusa-2', 'Casaco vinho'], ['blusa-3', 'Casaco verde']] },
   { key: 'pants', label: 'Calça', options: [['calca-1', 'Preta'], ['calca-2', 'Marrom'], ['calca-3', 'Azul escura']] },
@@ -31,13 +32,12 @@ const outfitOf = (src) => ({
   pants: CLOTHING[1].options.some(([id]) => id === src?.pants) ? src.pants : 'calca-1',
   shoes: CLOTHING[2].options.some(([id]) => id === src?.shoes) ? src.shoes : 'sapato-1',
 });
-// Solto + Casaco vinho já está desenhado na folha base: sem sobreposição
-// dessa peça (era a repintura que tingia rosto/cabelo). Calça/sapato e
-// as outras combinações seguem como estavam, aguardando o teste dele.
-const outfitOverlays = (hair, outfit) => [outfit.top, outfit.pants, outfit.shoes]
+// Casaco nunca é sobreposição: ele já está desenhado na folha base do
+// cabelo x casaco escolhido. Só calça/sapato entram por cima, derivados
+// daquela base (alinhamento perfeito, cabeça protegida).
+const outfitOverlays = (hair, outfit) => [outfit.pants, outfit.shoes]
   .filter((id) => !id.endsWith('-1'))
-  .filter((id) => !(hair === 'cabelo-3' && id === 'blusa-2'))
-  .map((id) => `clothing/gregory-${hair}-${id}.webp`);
+  .map((id) => `clothing/gregory-${hair}-${outfit.top}-${id}.webp`);
 const outfitName = (key, id) =>
   (CLOTHING.find((c) => c.key === key)?.options.find(([o]) => o === id) || [])[1] || '';
 const SHEETS = {
@@ -58,14 +58,16 @@ const THUMBS = {
   'personagem-4': 'ekko.webp',
   'personagem-5': 'miracula.webp',
 };
-// Folha/miniatura já desenhadas da combinação de teste (Solto + vinho).
-const isWineTest = (character, hair, outfit) =>
-  character === 'personagem-1' && hair === 'cabelo-3' && outfit?.top === 'blusa-2';
+// Folhas/miniaturas desenhadas por cabelo x casaco (blusa-1 é a original).
+const HAIR_NAMES = { 'cabelo-1': 'preso', 'cabelo-2': 'curto', 'cabelo-3': 'solto' };
+const COAT_NAMES = { 'blusa-2': 'vinho', 'blusa-3': 'verde' };
 const sheetFile = (character, hair, outfit) =>
-  isWineTest(character, hair, outfit) ? 'character-hair3-casaco-vinho-sheet.webp'
+  (character === 'personagem-1' && COAT_NAMES[outfit?.top] && HAIR_NAMES[hair])
+    ? `character-hair${hair.slice(-1)}-casaco-${COAT_NAMES[outfit.top]}-sheet.webp`
     : SHEETS[character + ':' + hair] || SHEETS[character] || SHEETS['personagem-1:cabelo-1'];
 const thumbFile = (character, hair, outfit) =>
-  isWineTest(character, hair, outfit) ? 'gregory-solto-casaco-vinho.webp'
+  (character === 'personagem-1' && COAT_NAMES[outfit?.top] && HAIR_NAMES[hair])
+    ? `gregory-${HAIR_NAMES[hair]}-casaco-${COAT_NAMES[outfit.top]}.webp`
     : THUMBS[character + ':' + hair] || THUMBS[character] || THUMBS['personagem-1:cabelo-1'];
 const $ = (id) => document.getElementById(id);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
