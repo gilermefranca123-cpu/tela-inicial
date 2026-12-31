@@ -12,7 +12,7 @@ Servidor de jogo dedicado + pacote instalável (PWA), ao lado do jogo atual
   Também serve o pacote instalável e `/health`.
 - `client/` — pacote instalável: `index.html`, `manifest.webmanifest`,
   `sw.js` (atualização simples ao abrir; offline abre a última versão),
-  ícones, `app.js` (menu, Jogar, Jogar online, personagens/cabelos,
+  ícones, `app.js` (menu, Jogar, Jogar online, personagens/cabelos/roupas do Gregory,
   configurações, joystick/agachar/pular, pílula da sala com
   "conexão direta / direto parcial / conectando direto… / conexão reserva",
   outro personagem deslizando só entre posições reais, sem passar do ponto).
@@ -27,6 +27,15 @@ Servidor de jogo dedicado + pacote instalável (PWA), ao lado do jogo atual
   personagem selecionado (e quem está na sala) carrega a folha,
   câmera só desliza a imagem do mapa, carregamento real conferindo
   as 34 poses antes de entrar.
+- Roupas do Gregory: 3 blusas/casacos (Colete, Casaco vinho, Casaco
+  verde), 3 calças (Preta, Marrom, Azul escura) e 3 sapatos (Bota
+  preta, Bota marrom, Bota vinho), com prévia igual à do cabelo.
+  Ant bug: cada variante nova é uma sobreposição transparente em
+  `client/assets/clothing/` (gerada por `scripts/gerar-roupas-gregory.py`
+  recolorindo a arte original, preservando traço/sombra); ao carregar,
+  base + sobreposições escolhidas são compostas uma vez numa folha
+  única — nada de 81 folhas nem camadas no jogo. A escolha salva no
+  aparelho e o outro jogador vê a roupa no online.
 - `test/` — testes locais (`npm test`): servidor/online e arte final.
 - `Dockerfile` e `render.yaml` — prontos para hospedar.
 
