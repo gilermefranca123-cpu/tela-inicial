@@ -537,12 +537,22 @@ function layoutControls() {
   place($('crouchBtn'), settings.crouch, 80);
   place($('jumpBtn'), settings.jump, 80);
 }
-// Em retrato o palco gira 90° (paisagem virada): o delta do dedo vem em
-// coordenadas da tela e precisa virar coordenadas do jogo, senão o
-// personagem anda para o lado errado. Girado: direita do jogo é para
-// baixo na tela e baixo do jogo é para a esquerda na tela.
-function joyFromScreen(sx, sy, rotated) {
-  return rotated ? { x: sy, y: -sx } : { x: sx, y: sy };
+// O delta do dedo vem em coordenadas da tela; o jogo pode estar girado
+// (retrato = paisagem virada). Em vez de chutar o sinal pela orientação,
+// lê a rotação REAL do palco (matriz do transform) e desfaz ela: dedo
+// para a direita visual do jogo sempre vira +x do jogo, em qualquer
+// orientação ou sentido de giro. matrix(a,b,c,d) leva jogo->tela;
+// a inversa (rotação pura) é a transposta.
+function joyFromScreen(sx, sy, m) {
+  if (!m) return { x: sx, y: sy };
+  return { x: m.a * sx + m.b * sy, y: m.c * sx + m.d * sy };
+}
+function stageMatrix() {
+  const t = getComputedStyle($('stage')).transform;
+  if (!t || t === 'none') return null;
+  const n = t.match(/-?[\d.]+(?:e-?\d+)?/g);
+  if (!n || n.length < 4) return null;
+  return { a: +n[0], b: +n[1], c: +n[2], d: +n[3] };
 }
 function bindJoystick() {
   const joy = $('joy'), knob = $('joyKnob');
@@ -559,8 +569,7 @@ function bindJoystick() {
   joy.addEventListener('lostpointercapture', end);
   function move(e) {
     const r = joy.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    const rotated = matchMedia('(orientation: portrait)').matches;
-    const v = joyFromScreen(e.clientX - cx, e.clientY - cy, rotated);
+    const v = joyFromScreen(e.clientX - cx, e.clientY - cy, stageMatrix());
     let dx = v.x / (r.width / 2), dy = v.y / (r.height / 2);
     const len = Math.hypot(dx, dy); if (len > 1) { dx /= len; dy /= len; }
     joyVec.x = dx; joyVec.y = dy;
@@ -669,4 +678,11 @@ requestAnimationFrame(frame);
 renderAvatar();
 preloadSelected();
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').then((r) => r.update()).catch(() => {});
+  // Versão nova assumiu: recarrega uma vez para não jogar na versão velha.
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (reloaded) return; reloaded = true; location.reload();
+  });
+}
