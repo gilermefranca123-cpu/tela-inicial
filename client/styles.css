@@ -15,24 +15,29 @@ button:active{filter:brightness(1.25)}
 #avatarFace{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;pointer-events:none}
 #avatarName{position:absolute;top:86px;left:10px;width:72px;text-align:center;font-size:.85rem;text-shadow:0 1px 3px #000;pointer-events:none;z-index:2}
 #gearBtn{position:absolute;top:10px;right:10px;width:64px;height:64px;border-radius:50%;font-size:1.5rem;z-index:3;pointer-events:auto;touch-action:manipulation;padding:0}
-#charPanel,#onlinePanel,#settingsPanel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,26,34,.96);border:1px solid #46536a;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;max-height:92%;overflow:auto;min-width:min(560px,94%);z-index:10;pointer-events:auto}
+/* Painéis cabem inteiros na paisagem do celular (virada ou deitada):
+   largura pela tela, altura limitada e rolagem vertical clara de reserva. */
+#charPanel,#onlinePanel,#settingsPanel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,26,34,.96);border:1px solid #46536a;border-radius:18px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;width:min(96%,720px);max-width:96%;max-height:96%;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;z-index:10;pointer-events:auto}
+#onlinePanel,#settingsPanel{width:min(94%,460px)}
 [hidden]{display:none!important}
-.slots{display:flex;gap:10px;justify-content:center}
-.slot{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:none;padding:0}
-.slot .box{width:64px;height:80px;border:2px solid #46536a;border-radius:14px;overflow:hidden;background:#1d2634;display:block}
+.slots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.slot{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;padding:0;font-size:.78rem}
+.slot .box{width:48px;height:60px;border:2px solid #46536a;border-radius:12px;overflow:hidden;background:#1d2634;display:block}
 .slot .box img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .slot.sel .box{border-color:#4a90e2}
 .slot.sel .slotName{color:#7db8f0}
 /* Prévia de modificação do Gregory (cabelo/blusa/calça/sapato): imagem
    maior da combinação escolhida ao lado das opções, cada uma já com a
    miniatura daquela opção aplicada. */
-.hairBox{display:flex;align-items:center;justify-content:center;gap:14px}
-.hairPreview{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.85rem;color:#7db8f0}
-.hairPreview img{width:94px;height:118px;object-fit:cover;object-position:top center;display:block;border:2px solid #4a90e2;border-radius:14px;background:#1d2634}
-.hairOptions{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.hairBtns{display:flex;gap:8px;flex-wrap:wrap}
-.hairBtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 8px;border-radius:14px}
-.hairBtn img{width:48px;height:61px;object-fit:cover;object-position:top center;display:block;border-radius:8px;background:#1d2634;pointer-events:none}
+/* Prévia fixa à esquerda sem empurrar as opções; cada linha é
+   rótulo + 3 opções lado a lado, tudo dentro da largura do painel. */
+.hairBox{display:flex;align-items:flex-start;justify-content:center;gap:10px;width:100%;min-width:0}
+.hairPreview{flex:0 0 104px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.75rem;line-height:1.25;text-align:center;color:#7db8f0}
+.hairPreview img{width:76px;height:96px;object-fit:cover;object-position:top center;display:block;border:2px solid #4a90e2;border-radius:14px;background:#1d2634}
+.hairOptions{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px;row-gap:4px;font-size:.82rem}
+.hairBtns{display:flex;gap:6px;flex-wrap:nowrap;min-width:0}
+.hairBtn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 4px;border-radius:12px;font-size:.72rem;line-height:1.15;white-space:normal}
+.hairBtn img{width:30px;height:38px;object-fit:cover;object-position:top center;display:block;border-radius:8px;background:#1d2634;pointer-events:none}
 .hairBtn span{pointer-events:none}
 .hairBtn.sel{border-color:#4a90e2;background:rgba(74,144,226,.25);color:#7db8f0}
 input{background:#0d1117;color:#eee;border:1px solid #46536a;border-radius:10px;padding:.6em;width:100%}
