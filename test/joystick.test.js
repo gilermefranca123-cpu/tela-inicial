@@ -1,6 +1,5 @@
-// Joystick: direção do toque nas duas orientações.
-// Em retrato o palco gira 90°; sem converter, empurrar para a direita
-// visual do jogo (para baixo na tela) fazia o personagem andar para baixo.
+// Joystick: direção do toque derivada da rotação REAL do palco.
+// matrix(a,b,c,d) do CSS leva jogo->tela; joyFromScreen desfaz (transposta).
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
@@ -14,29 +13,38 @@ let passed = 0;
 const ok = (name) => { passed++; console.log('  ok -', name); };
 const eq = (got, x, y, name) => { assert.deepStrictEqual({ x: got.x === 0 ? 0 : got.x, y: got.y === 0 ? 0 : got.y }, { x, y }, name); };
 
-// Paisagem (sem girar): delta da tela = delta do jogo.
-eq(joyFromScreen(50, 0, false), 50, 0, 'paisagem direita');
-eq(joyFromScreen(-50, 0, false), -50, 0, 'paisagem esquerda');
-eq(joyFromScreen(0, -50, false), 0, -50, 'paisagem cima');
-eq(joyFromScreen(0, 50, false), 0, 50, 'paisagem baixo');
-ok('paisagem: 4 direções diretas');
+// Paisagem (sem girar, sem matriz): delta da tela = delta do jogo.
+eq(joyFromScreen(50, 0, null), 50, 0, 'paisagem direita');
+eq(joyFromScreen(-50, 0, null), -50, 0, 'paisagem esquerda');
+eq(joyFromScreen(0, -50, null), 0, -50, 'paisagem cima');
+eq(joyFromScreen(0, 50, null), 0, 50, 'paisagem baixo');
+eq(joyFromScreen(35, 35, null), 35, 35, 'paisagem diagonal');
+ok('paisagem: 4 direções + diagonal diretas');
 
-// Retrato (palco girado 90°): direita do jogo aponta para baixo na tela,
-// cima do jogo aponta para a direita na tela, etc.
-eq(joyFromScreen(0, 50, true), 50, 0, 'retrato: dedo p/ baixo na tela = direita do jogo');
-eq(joyFromScreen(0, -50, true), -50, 0, 'retrato: dedo p/ cima na tela = esquerda do jogo');
-eq(joyFromScreen(50, 0, true), 0, -50, 'retrato: dedo p/ direita na tela = cima do jogo');
-eq(joyFromScreen(-50, 0, true), 0, 50, 'retrato: dedo p/ esquerda na tela = baixo do jogo');
-// Diagonal: dedo para baixo+direita na tela = direita+cima do jogo.
-eq(joyFromScreen(35, 35, true), 35, -35, 'retrato diagonal');
-ok('retrato virado: 4 direções + diagonal convertidas');
+// Retrato: palco rotate(90deg) => matrix(0,1,-1,0).
+// Direita do jogo aponta para baixo na tela; cima do jogo, para a direita.
+const R90 = { a: 0, b: 1, c: -1, d: 0 };
+eq(joyFromScreen(0, 50, R90), 50, 0, 'retrato: dedo p/ baixo na tela = direita do jogo');
+eq(joyFromScreen(0, -50, R90), -50, 0, 'retrato: dedo p/ cima na tela = esquerda do jogo');
+eq(joyFromScreen(50, 0, R90), 0, -50, 'retrato: dedo p/ direita na tela = cima do jogo');
+eq(joyFromScreen(-50, 0, R90), 0, 50, 'retrato: dedo p/ esquerda na tela = baixo do jogo');
+eq(joyFromScreen(35, 35, R90), 35, -35, 'retrato diagonal');
+ok('retrato virado (90°): 4 direções + diagonal convertidas');
 
-// Ligação: bindJoystick usa a conversão com a orientação atual e
-// segundo dedo não rouba o joystick.
-assert.ok(app.includes("joyFromScreen(e.clientX - cx, e.clientY - cy, rotated)"));
-assert.ok(app.includes("matchMedia('(orientation: portrait)')"));
+// Giro contrário rotate(-90deg) => matrix(0,-1,1,0), caso algum aparelho/
+// navegador apresente o palco assim: a conversão acompanha sozinha.
+const R_90 = { a: 0, b: -1, c: 1, d: 0 };
+eq(joyFromScreen(0, -50, R_90), 50, 0, 'giro -90: dedo p/ cima na tela = direita do jogo');
+eq(joyFromScreen(50, 0, R_90), 0, 50, 'giro -90: dedo p/ direita na tela = baixo do jogo');
+ok('giro contrário (-90°): conversão acompanha a matriz');
+
+// Ligação: bindJoystick lê a matriz real do palco; segundo dedo não rouba;
+// versão nova do service worker recarrega uma vez (não joga na velha).
+assert.ok(app.includes('joyFromScreen(e.clientX - cx, e.clientY - cy, stageMatrix())'));
+assert.ok(app.includes("getComputedStyle($('stage')).transform"));
 assert.ok(app.includes('if (pid !== null) return'));
 assert.ok(app.includes('lostpointercapture'));
-ok('bindJoystick ligado à conversão, com guarda de segundo dedo');
+assert.ok(app.includes('controllerchange'));
+ok('bindJoystick ligado à matriz real, guarda de segundo dedo e auto-atualização');
 
 console.log(`joystick.test.js: ${passed} verificações passando`);
