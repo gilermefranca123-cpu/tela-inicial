@@ -25,38 +25,50 @@ for (const [key, label, options] of CATS) {
 }
 ok('3 opções por categoria, original incluída, nomes exatos');
 
-// Sobreposições existem pros 3 cabelos x 6 variantes (folha + miniatura),
-// com tamanho de verdade; original não tem sobreposição (é a base).
-// Exceção: Solto + Casaco vinho (blusa-2) não usa mais a sobreposição
-// repintada — virou folha desenhada própria (teste abaixo).
-for (const hair of ['cabelo-1', 'cabelo-2', 'cabelo-3'])
-  for (const v of ['blusa-2', 'blusa-3', 'calca-2', 'calca-3', 'sapato-2', 'sapato-3']) {
-    const sheet = path.join(root, 'assets', 'clothing', `gregory-${hair}-${v}.webp`);
-    const thumb = path.join(root, 'assets', 'clothing', 'thumbs', `gregory-${hair}-${v}.webp`);
-    assert.ok(fs.statSync(sheet).size > 20000, sheet);
-    assert.ok(fs.statSync(thumb).size > 500, thumb);
-    if (!(hair === 'cabelo-3' && v === 'blusa-2'))
-      assert.ok(sw.includes(`assets/clothing/thumbs/gregory-${hair}-${v}.webp`), 'sw precache ' + v);
+// Cobertura completa sem repintar casaco: 3 cabelos x 3 casacos em
+// folhas base desenhadas (blusa-1 é a original) + calça/sapato derivados
+// de cada base. Nenhuma combinação selecionável usa a sobreposição
+// antiga do casaco, que tingia rosto/cabelo.
+const HAIR_NAMES = { 'cabelo-1': 'preso', 'cabelo-2': 'curto', 'cabelo-3': 'solto' };
+for (const [hair, name] of Object.entries(HAIR_NAMES))
+  for (const coat of ['vinho', 'verde']) {
+    const sheet = path.join(root, 'assets',
+      `character-hair${hair.slice(-1)}-casaco-${coat}-sheet.webp`);
+    const thumb = path.join(root, 'assets', 'thumbs',
+      `gregory-${name}-casaco-${coat}.webp`);
+    assert.ok(fs.statSync(sheet).size > 200000, sheet);
+    assert.ok(fs.statSync(thumb).size > 1000, thumb);
+    assert.ok(sw.includes(`assets/thumbs/gregory-${name}-casaco-${coat}.webp`),
+      'sw precache ' + thumb);
   }
-ok('sobreposições de folha e miniatura pros 3 cabelos, no cache do app');
+for (const hair of Object.keys(HAIR_NAMES))
+  for (const top of ['blusa-1', 'blusa-2', 'blusa-3'])
+    for (const v of ['calca-2', 'calca-3', 'sapato-2', 'sapato-3']) {
+      const sheet = path.join(root, 'assets', 'clothing',
+        `gregory-${hair}-${top}-${v}.webp`);
+      const thumb = path.join(root, 'assets', 'clothing', 'thumbs',
+        `gregory-${hair}-${top}-${v}.webp`);
+      assert.ok(fs.statSync(sheet).size > 5000, sheet);
+      assert.ok(fs.statSync(thumb).size > 300, thumb);
+      assert.ok(sw.includes(
+        `assets/clothing/thumbs/gregory-${hair}-${top}-${v}.webp`),
+        'sw precache ' + thumb);
+    }
+assert.ok(app.includes('COAT_NAMES'), 'base desenhada por cabelo x casaco');
+assert.ok(app.includes('`clothing/gregory-${hair}-${outfit.top}-${id}.webp`'),
+  'calça/sapato derivados da base escolhida');
+assert.ok(app.includes('[outfit.pants, outfit.shoes]'),
+  'casaco nunca entra como sobreposição');
+assert.ok(!app.includes('isWineTest'), 'sem exceção só do teste');
+ok('81 combinações cobertas: 9 bases desenhadas + calça/sapato por base');
 
-// Combinação de teste desenhada (decisão do Daniel: uma só pra testar):
-// Solto + Casaco vinho tem folha própria 2460x2280 e miniatura própria,
-// entra como base (sem sobreposição da peça) e vale prévia/avatar/jogo/
-// online pelo mesmo caminho das outras. Outras combinações desenhadas
-// ainda não existem — só depois da aprovação dele no olho.
-const wineSheet = path.join(root, 'assets', 'character-hair3-casaco-vinho-sheet.webp');
-const wineThumb = path.join(root, 'assets', 'thumbs', 'gregory-solto-casaco-vinho.webp');
-assert.ok(fs.statSync(wineSheet).size > 200000, 'folha Solto + Casaco vinho');
-assert.ok(fs.statSync(wineThumb).size > 1000, 'miniatura Solto + Casaco vinho');
-assert.ok(sw.includes('assets/thumbs/gregory-solto-casaco-vinho.webp'), 'sw precache miniatura vinho');
-assert.ok(app.includes("hair === 'cabelo-3' && outfit?.top === 'blusa-2'"), 'só Solto + vinho é folha desenhada');
-assert.ok(app.includes("'character-hair3-casaco-vinho-sheet.webp'"), 'folha desenhada é a base');
-assert.ok(app.includes("'gregory-solto-casaco-vinho.webp'"), 'miniatura desenhada é a base');
-assert.ok(app.includes("!(hair === 'cabelo-3' && id === 'blusa-2')"), 'sem sobreposição repintada nessa combinação');
-for (const f of ['character-casaco-vinho-sheet.webp', 'character-hair2-casaco-vinho-sheet.webp'])
-  assert.ok(!fs.existsSync(path.join(root, 'assets', f)), 'ainda não gerar ' + f);
-ok('Solto + Casaco vinho desenhado, uma combinação só pra teste');
+// Sem contorno branco: o acabamento descasca a franja clara da geração
+// e redimensiona com alfa pré-multiplicado, para não recriar halo.
+const proc = fs.readFileSync(
+  path.join(__dirname, '..', 'scripts', 'processar-casaco-vinho.py'), 'utf8');
+assert.ok(proc.includes('def defringe(') && proc.includes('def resize_rgba('),
+  'defringe + resize pré-multiplicado no acabamento');
+ok('folhas desenhadas sem contorno branco/halo');
 
 // Ant bug: compõe base + sobreposições UMA vez em folha única; só a
 // combinação escolhida carrega; carregamento confere a folha composta.
