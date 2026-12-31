@@ -39,8 +39,14 @@ Servidor de jogo dedicado + pacote instalável (PWA), ao lado do jogo atual
   de cor é aplicada ao carregar, uma vez, só nos pixels da máscara
   daquela peça (`scripts/gerar-mascaras.py`, rosto/pele fora da
   máscara), compondo uma folha única — 2.048 combinações cobertas
-  sem camadas no jogo. Casacos vinho/verde do Gregory e calça/sapato
-  já aprovados continuam nas folhas/sobreposições desenhadas.
+  sem camadas no jogo. Casacos vinho/verde do Gregory (4 cabelos,
+  Trança incluída) e calça/sapato já aprovados continuam nas
+  folhas/sobreposições desenhadas; o Curto + Casaco verde é derivado
+  da folha vinho só pelos pixels da máscara do casaco. Máscara v2
+  (2026-12-31): direção da pose (frente/lado/costas), limpeza por
+  componente, pele/rosto/mão protegidos e barra do casaco longo fora
+  da calça/sapato — corrigiu rosto tingido, cabelo voltando à cor
+  atrás, peça em pedaços e mancha na barra.
 - `test/` — testes locais (`npm test`): servidor/online e arte final.
 - `Dockerfile` e `render.yaml` — prontos para hospedar.
 
