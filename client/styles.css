@@ -40,6 +40,17 @@ label{display:flex;flex-direction:column;gap:6px}
 #pill{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(13,17,23,.8);border:1px solid #46536a;border-radius:999px;padding:.35em 1em;font-size:.9rem;white-space:nowrap;z-index:10}
 #joy{position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.35);z-index:10;touch-action:none}
 #joyKnob{position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.55);transform:translate(-50%,-50%)}
-#crouchBtn,#jumpBtn{position:absolute;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.12);padding:14px;z-index:10}
-#crouchBtn svg,#jumpBtn svg{width:100%;height:100%;display:block}
+#crouchBtn,#jumpBtn{position:absolute;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.12);padding:14px;z-index:10;touch-action:none}
+#crouchBtn svg,#jumpBtn svg{width:100%;height:100%;display:block;pointer-events:none}
 #crouchBtn.on{background:rgba(74,144,226,.75)}
+#crouchBtn.pressed,#jumpBtn.pressed{filter:brightness(1.5)}
+/* Prévia de posicionamento: controles nos lugares salvos, o escolhido
+   com contorno tracejado para arrastar. */
+#posPanel{position:absolute;inset:0;background:rgba(13,17,23,.55);z-index:9}
+#posHint{position:absolute;top:14px;left:50%;transform:translateX(-50%);margin:0;background:rgba(13,17,23,.85);border:1px solid #46536a;border-radius:999px;padding:.4em 1em;white-space:nowrap;z-index:2}
+#posDone{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:2}
+.posClone{position:absolute;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);padding:14px;z-index:1}
+.posClone[data-key="joy"]{padding:0;background:rgba(255,255,255,.08)}
+.posClone>div{position:absolute;left:50%;top:50%;width:44%;height:44%;border-radius:50%;background:rgba(255,255,255,.55);transform:translate(-50%,-50%);pointer-events:none}
+.posClone svg{width:100%;height:100%;display:block;pointer-events:none}
+.posClone.posSel{outline:3px dashed #7db8f0;outline-offset:3px;touch-action:none}

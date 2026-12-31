@@ -47,10 +47,18 @@ const store = {
 };
 const settings = Object.assign(
   { character: 'personagem-1', hair: 'cabelo-1', charSize: 35, speed: 80, joySize: 120,
+    crouchSize: 80, jumpSize: 80,
     joy: [0.12, 0.78], crouch: [0.75, 0.82], jump: [0.9, 0.83] },
   store.get('settings', {}));
 settings.charSize = clamp(+settings.charSize || 35, 20, 120);
 settings.speed = clamp(+settings.speed || 80, 50, 200);
+settings.joySize = clamp(+settings.joySize || 120, 96, 224);
+settings.crouchSize = clamp(+settings.crouchSize || 80, 56, 160);
+settings.jumpSize = clamp(+settings.jumpSize || 80, 56, 160);
+for (const k of ['joy', 'crouch', 'jump']) {
+  const p = settings[k];
+  settings[k] = [clamp(+p?.[0] || 0.5, 0, 1), clamp(+p?.[1] || 0.5, 0, 1)];
+}
 const saveSettings = () => store.set('settings', settings);
 const myId = store.get('playerId', null) || (() => {
   const id = 'p-' + Math.random().toString(36).slice(2, 12); store.set('playerId', id); return id;
@@ -179,7 +187,7 @@ function setPose(el, idx) {
 
 // ---------- medidas / câmera ----------
 function stageSize() {
-  const g = $('game');
+  const g = $('stage');
   return { w: g.clientWidth || innerWidth, h: g.clientHeight || innerHeight };
 }
 function charHFor(sizeCfg) {
@@ -514,11 +522,27 @@ bindTap($('avatarBtn'), () => { const p = $('charPanel'); p.hidden = !p.hidden; 
 bindTap($('gearBtn'), () => {
   const p = $('settingsPanel'); p.hidden = !p.hidden;
   $('menuCenter').style.visibility = p.hidden ? '' : 'hidden'; // Jogar some nas configurações
-  $('cfgCharSize').value = settings.charSize; $('cfgSpeed').value = settings.speed; $('cfgJoySize').value = settings.joySize;
+  $('cfgCharSize').value = settings.charSize; $('cfgSpeed').value = settings.speed;
+  $('cfgJoySize').value = settings.joySize;
+  $('cfgCrouchSize').value = settings.crouchSize; $('cfgJumpSize').value = settings.jumpSize;
 });
 $('cfgCharSize').oninput = (e) => { settings.charSize = clamp(+e.target.value, 20, 120); saveSettings(); };
 $('cfgSpeed').oninput = (e) => { settings.speed = clamp(+e.target.value, 50, 200); saveSettings(); };
-$('cfgJoySize').oninput = (e) => { settings.joySize = +e.target.value; saveSettings(); layoutControls(); };
+// Tamanho cresce no lugar: se não couber onde está (canto), o aumento
+// para no maior tamanho que cabe ali, sem empurrar o controle.
+function sizeSlider(id, key, sizeKey, min, max) {
+  $(id).oninput = (e) => {
+    const { w, h } = stageSize();
+    settings[sizeKey] = clamp(Math.min(+e.target.value, fitSize(key, max, w, h)), min, max);
+    e.target.value = settings[sizeKey];
+    saveSettings(); layoutControls();
+  };
+}
+sizeSlider('cfgJoySize', 'joy', 'joySize', 96, 224);
+sizeSlider('cfgCrouchSize', 'crouch', 'crouchSize', 56, 160);
+sizeSlider('cfgJumpSize', 'jump', 'jumpSize', 56, 160);
+document.querySelectorAll('[data-pos]').forEach((b) =>
+  b.onclick = () => openPosPanel(b.dataset.pos));
 $('playBtn').onclick = () => enterGame('solo');
 $('onlineBtn').onclick = () => show('onlinePanel', true);
 $('onlineBack').onclick = () => show('onlinePanel', false);
@@ -539,17 +563,82 @@ $('joinBtn').onclick = async () => {
 
 // ---------- controles ----------
 const joyVec = { x: 0, y: 0 };
-function layoutControls() {
-  const g = $('game'), W = g.clientWidth || innerWidth, H = g.clientHeight || innerHeight;
-  const place = (el, [fx, fy], size) => {
-    el.style.width = el.style.height = size + 'px';
-    el.style.left = clamp(fx * W - size / 2, 0, Math.max(0, W - size)) + 'px';
-    el.style.top = clamp(fy * H - size / 2, 0, Math.max(0, H - size)) + 'px';
-  };
-  place($('joy'), settings.joy, settings.joySize);
-  place($('crouchBtn'), settings.crouch, 80);
-  place($('jumpBtn'), settings.jump, 80);
+const CTL_SIZE = { joy: 'joySize', crouch: 'crouchSize', jump: 'jumpSize' };
+const CTL_EL = { joy: 'joy', crouch: 'crouchBtn', jump: 'jumpBtn' };
+// Maior tamanho que cabe sem sair da tela, com o centro onde está.
+function fitSize(key, size, W, H) {
+  const [fx, fy] = settings[key];
+  return Math.max(40, Math.min(size, 2 * Math.min(fx * W, (1 - fx) * W, fy * H, (1 - fy) * H)));
 }
+function placeCtl(el, key, W, H) {
+  const size = fitSize(key, settings[CTL_SIZE[key]], W, H);
+  const [fx, fy] = settings[key];
+  el.style.width = el.style.height = size + 'px';
+  el.style.left = fx * W - size / 2 + 'px';
+  el.style.top = fy * H - size / 2 + 'px';
+  return size;
+}
+function layoutControls() {
+  const { w: W, h: H } = stageSize();
+  for (const key of Object.keys(CTL_EL)) placeCtl($(CTL_EL[key]), key, W, H);
+}
+
+// Arrastar para posicionar (configurações): prévia dos três controles
+// nos tamanhos/posições salvos; arrasta o escolhido livre pela tela,
+// sem sair dela, e salva. Pronto volta às configurações.
+const POS_NAMES = { joy: 'o joystick', crouch: 'o botão de agachar', jump: 'o botão de pular' };
+let posKey = null;
+function openPosPanel(key) {
+  posKey = key;
+  show('settingsPanel', false);
+  const panel = $('posPanel');
+  panel.querySelectorAll('.posClone').forEach((el) => el.remove());
+  for (const k of Object.keys(CTL_EL)) {
+    const clone = $(CTL_EL[k]).cloneNode(true);
+    clone.removeAttribute('id');
+    clone.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+    clone.classList.remove('on');
+    clone.classList.add('posClone');
+    clone.dataset.key = k;
+    if (k === key) clone.classList.add('posSel');
+    panel.appendChild(clone);
+    placeCtl(clone, k, stageSize().w, stageSize().h);
+    if (k === key) bindPosDrag(clone, k);
+  }
+  $('posHint').textContent = 'Arraste ' + POS_NAMES[key] + ' para onde quiser';
+  show('posPanel', true);
+}
+function bindPosDrag(el, key) {
+  let pid = null, start = null;
+  el.addEventListener('pointerdown', (e) => {
+    if (pid !== null) return;
+    pid = e.pointerId; start = { x: e.clientX, y: e.clientY, fx: settings[key][0], fy: settings[key][1] };
+    try { el.setPointerCapture(pid); } catch {}
+    e.preventDefault();
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== pid || !start) return;
+    const { w: W, h: H } = stageSize();
+    // Delta do dedo em coordenadas da tela -> coordenadas do jogo girado.
+    const v = joyFromScreen(e.clientX - start.x, e.clientY - start.y, stageMatrix());
+    const size = fitSize(key, settings[CTL_SIZE[key]], W, H);
+    settings[key] = [
+      clamp(start.fx + v.x / W, size / 2 / W, 1 - size / 2 / W),
+      clamp(start.fy + v.y / H, size / 2 / H, 1 - size / 2 / H),
+    ];
+    placeCtl(el, key, W, H);
+  });
+  const end = (e) => {
+    if (e.pointerId !== pid) return;
+    pid = null; start = null; saveSettings(); layoutControls();
+  };
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+  el.addEventListener('lostpointercapture', end);
+}
+$('posDone').onclick = () => {
+  show('posPanel', false); show('settingsPanel', true); layoutControls();
+};
 // O delta do dedo vem em coordenadas da tela; o jogo pode estar girado
 // (retrato = paisagem virada). Em vez de chutar o sinal pela orientação,
 // lê a rotação REAL do palco (matriz do transform) e desfaz ela: dedo
@@ -589,10 +678,35 @@ function bindJoystick() {
     knob.style.transform = `translate(calc(-50% + ${dx * r.width / 4}px), calc(-50% + ${dy * r.height / 4}px))`;
   }
 }
-$('crouchBtn').onclick = () => { player.crouch = !player.crouch; $('crouchBtn').classList.toggle('on', player.crouch); };
-$('jumpBtn').onclick = () => {
+// Agachar/pular respondem no pointerdown do PRÓPRIO dedo: com o outro
+// dedo segurando o joystick, o clique sintetizado (onclick) se perdia e
+// não dava pra agachar/pular andando. Multitoque de verdade: cada botão
+// ouve o seu ponteiro, sem depender do joystick soltar.
+function bindActionBtn(el, fn) {
+  let suppressClick = false;
+  el.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    suppressClick = true;
+    setTimeout(() => { suppressClick = false; }, 1000);
+    el.classList.add('pressed');
+    fn();
+  });
+  const release = () => el.classList.remove('pressed');
+  el.addEventListener('pointerup', release);
+  el.addEventListener('pointercancel', release);
+  el.addEventListener('lostpointercapture', release);
+  el.addEventListener('click', () => { // teclado/acessibilidade
+    if (suppressClick) { suppressClick = false; return; }
+    fn();
+  });
+}
+bindActionBtn($('crouchBtn'), () => {
+  player.crouch = !player.crouch;
+  $('crouchBtn').classList.toggle('on', player.crouch);
+});
+bindActionBtn($('jumpBtn'), () => {
   if (player.jumpT < 0) { player.jumpT = 0; player.jumpMove = player.crouch ? 0.5 : 1; }
-};
+});
 bindJoystick();
 addEventListener('resize', () => { layoutWorld(); layoutControls(); });
 
