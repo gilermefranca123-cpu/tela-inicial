@@ -22,7 +22,7 @@ button:active{filter:brightness(1.25)}
 [hidden]{display:none!important}
 .slots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .slot{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;padding:0;font-size:.78rem}
-.slot .box{width:48px;height:60px;border:2px solid #46536a;border-radius:12px;overflow:hidden;background:#1d2634;display:block}
+.slot .box{width:42px;height:52px;border:2px solid #46536a;border-radius:12px;overflow:hidden;background:#1d2634;display:block}
 .slot .box img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .slot.sel .box{border-color:#4a90e2}
 .slot.sel .slotName{color:#7db8f0}
@@ -30,14 +30,14 @@ button:active{filter:brightness(1.25)}
    maior da combinação escolhida ao lado das opções, cada uma já com a
    miniatura daquela opção aplicada. */
 /* Prévia fixa à esquerda sem empurrar as opções; cada linha é
-   rótulo + 3 opções lado a lado, tudo dentro da largura do painel. */
+   rótulo + 4 opções lado a lado, tudo dentro da largura do painel. */
 .hairBox{display:flex;align-items:flex-start;justify-content:center;gap:10px;width:100%;min-width:0}
-.hairPreview{flex:0 0 104px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.75rem;line-height:1.25;text-align:center;color:#7db8f0}
-.hairPreview img{width:76px;height:96px;object-fit:cover;object-position:top center;display:block;border:2px solid #4a90e2;border-radius:14px;background:#1d2634}
+.hairPreview{flex:0 0 92px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.75rem;line-height:1.25;text-align:center;color:#7db8f0}
+.hairPreview img{width:68px;height:86px;object-fit:cover;object-position:top center;display:block;border:2px solid #4a90e2;border-radius:14px;background:#1d2634}
 .hairOptions{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px;row-gap:4px;font-size:.82rem}
 .hairBtns{display:flex;gap:6px;flex-wrap:nowrap;min-width:0}
 .hairBtn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 4px;border-radius:12px;font-size:.72rem;line-height:1.15;white-space:normal}
-.hairBtn img{width:30px;height:38px;object-fit:cover;object-position:top center;display:block;border-radius:8px;background:#1d2634;pointer-events:none}
+.hairBtn img{width:26px;height:33px;object-fit:cover;object-position:top center;display:block;border-radius:8px;background:#1d2634;pointer-events:none}
 .hairBtn span{pointer-events:none}
 .hairBtn.sel{border-color:#4a90e2;background:rgba(74,144,226,.25);color:#7db8f0}
 input{background:#0d1117;color:#eee;border:1px solid #46536a;border-radius:10px;padding:.6em;width:100%}
