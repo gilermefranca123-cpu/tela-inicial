@@ -30,12 +30,17 @@ Servidor de jogo dedicado + pacote instalável (PWA), ao lado do jogo atual
 - Roupas do Gregory: 3 blusas/casacos (Colete, Casaco vinho, Casaco
   verde), 3 calças (Preta, Marrom, Azul escura) e 3 sapatos (Bota
   preta, Bota marrom, Bota vinho), com prévia igual à do cabelo.
-  Ant bug: cada variante nova é uma sobreposição transparente em
-  `client/assets/clothing/` (gerada por `scripts/gerar-roupas-gregory.py`
-  recolorindo a arte original, preservando traço/sombra); ao carregar,
-  base + sobreposições escolhidas são compostas uma vez numa folha
-  única — nada de 81 folhas nem camadas no jogo. A escolha salva no
-  aparelho e o outro jogador vê a roupa no online.
+  A repintura por cima tingia rosto/cabelo, então o caminho novo é
+  arte gerada já com a roupa desenhada: por enquanto só UMA combinação
+  de teste, Gregory de cabelo Solto + Casaco vinho
+  (`character-hair3-casaco-vinho-sheet.webp`, 34 poses, processada por
+  `scripts/processar-casaco-vinho.py` a partir de
+  `art-source/casaco-vinho/solto/`), aguardando aprovação do Daniel
+  antes das outras combinações. As demais variantes seguem como
+  sobreposições transparentes em `client/assets/clothing/` compostas
+  uma vez numa folha única ao carregar — nada de 81 folhas nem camadas
+  no jogo. A escolha salva no aparelho e o outro jogador vê a roupa
+  no online.
 - `test/` — testes locais (`npm test`): servidor/online e arte final.
 - `Dockerfile` e `render.yaml` — prontos para hospedar.
 
