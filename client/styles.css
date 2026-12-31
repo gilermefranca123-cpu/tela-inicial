@@ -23,6 +23,17 @@ button:active{filter:brightness(1.25)}
 .slot .box img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .slot.sel .box{border-color:#4a90e2}
 .slot.sel .slotName{color:#7db8f0}
+/* Prévia do cabelo do Gregory: imagem maior do cabelo escolhido ao lado
+   das opções, cada uma já com a miniatura daquele cabelo. */
+.hairBox{display:flex;align-items:center;justify-content:center;gap:14px}
+.hairPreview{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.85rem;color:#7db8f0}
+.hairPreview img{width:94px;height:118px;object-fit:cover;object-position:top center;display:block;border:2px solid #4a90e2;border-radius:14px;background:#1d2634}
+.hairOptions{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.hairBtns{display:flex;gap:8px}
+.hairBtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 8px;border-radius:14px}
+.hairBtn img{width:48px;height:61px;object-fit:cover;object-position:top center;display:block;border-radius:8px;background:#1d2634;pointer-events:none}
+.hairBtn span{pointer-events:none}
+.hairBtn.sel{border-color:#4a90e2;background:rgba(74,144,226,.25);color:#7db8f0}
 input{background:#0d1117;color:#eee;border:1px solid #46536a;border-radius:10px;padding:.6em;width:100%}
 label{display:flex;flex-direction:column;gap:6px}
 #loading{display:grid;place-content:center;gap:10px;text-align:center;justify-items:center}

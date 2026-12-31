@@ -486,21 +486,36 @@ function renderAvatar() {
   $('avatarFace').src = 'assets/thumbs/' + thumbFile(settings.character, settings.hair);
   $('avatarName').textContent = me().name;
 }
+// Prévia do cabelo: cada opção já mostra a miniatura daquele cabelo e,
+// ao selecionar, a prévia maior mostra o Gregory com o cabelo escolhido.
+// Usa só as miniaturas que já existem (sem baixar folha nova): ant bug.
+function hairPicker() {
+  const idx = clamp((parseInt(String(settings.hair).split('-')[1], 10) || 1) - 1, 0, HAIRS.length - 1);
+  const sel = 'cabelo-' + (idx + 1);
+  return '<div class="hairBox">'
+    + `<div class="hairPreview"><img alt="" src="assets/thumbs/${thumbFile('personagem-1', sel)}">`
+    + `<span>Prévia: Gregory — ${HAIRS[idx]}</span></div>`
+    + '<div class="hairOptions"><span>Cabelo:</span><div class="hairBtns">'
+    + HAIRS.map((h, i) => {
+        const id = 'cabelo-' + (i + 1);
+        return `<button class="hairBtn ${sel === id ? 'sel' : ''}" data-hair="${id}" aria-pressed="${sel === id}">`
+          + `<img alt="" src="assets/thumbs/${thumbFile('personagem-1', id)}"><span>${h}</span></button>`;
+      }).join('')
+    + '</div></div></div>';
+}
 function renderChars() {
   const panel = $('charPanel');
   panel.innerHTML = '<div class="slots">' + CHARACTERS.map((c) =>
     `<button class="slot ${c.id === settings.character ? 'sel' : ''}" data-char="${c.id}">
        <span class="box"><img alt="" src="assets/thumbs/${thumbFile(c.id, settings.hair)}"></span>
        <span class="slotName">${c.name}</span></button>`).join('') + '</div>'
-    + (settings.character === 'personagem-1'
-      ? '<div>Cabelo: ' + HAIRS.map((h, i) =>
-          `<button data-hair="cabelo-${i + 1}" ${settings.hair === 'cabelo-' + (i + 1) ? 'disabled' : ''}>${h}</button>`).join(' ') + '</div>'
-      : '');
+    + (settings.character === 'personagem-1' ? hairPicker() : '');
   panel.querySelectorAll('[data-char]').forEach((b) => b.onclick = () => {
     settings.character = b.dataset.char; saveSettings(); renderAvatar(); renderChars(); preloadSelected();
     wsSend({ type: 'identity', player: { name: me().name, character: settings.character, hair: settings.hair } });
   });
   panel.querySelectorAll('[data-hair]').forEach((b) => b.onclick = () => {
+    if (settings.hair === b.dataset.hair) return; // já é esse: prévia já está nele
     settings.hair = b.dataset.hair; saveSettings(); renderAvatar(); renderChars(); preloadSelected();
     wsSend({ type: 'identity', player: { name: me().name, character: settings.character, hair: settings.hair } });
   });
