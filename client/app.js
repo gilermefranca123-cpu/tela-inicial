@@ -17,12 +17,14 @@
    desenhados (vinho/verde) e as sobreposições de calça/sapato já
    aprovadas; o novo entra pelo mesmo caminho de máscara. */
 // Cor alvo de variante: [matiz, saturação, escala de luz, soma de luz].
+// Cores dessaturadas no tom sombrio da arte (antes verde/azul/
+ // vermelho estouravam e o "preto" do cabelo saía azul/roxo).
 const C = {
-  vinho: [350, 0.55, 1.15, 0.02], verde: [130, 0.42, 1.05, 0.01],
-  azul: [215, 0.52, 1.2, 0.03], preto: [230, 0.12, 0.55, 0],
-  marrom: [26, 0.52, 1.1, 0.02], cinza: [220, 0.08, 1.7, 0.1],
-  roxo: [275, 0.45, 1.1, 0.02], vermelho: [355, 0.62, 1.35, 0.04],
-  prateado: [220, 0.08, 2.0, 0.2], castanho: [24, 0.55, 1.15, 0.03],
+  vinho: [348, 0.42, 0.95, 0.01], verde: [112, 0.34, 0.9, 0],
+  azul: [212, 0.4, 0.82, 0.01, 0.5], preto: [230, 0.05, 0.34, 0, 0.3],
+  marrom: [25, 0.42, 1.0, 0.01], cinza: [220, 0.06, 1.2, 0.04, 0.62],
+  roxo: [272, 0.36, 1.0, 0.01], vermelho: [352, 0.45, 1.12, 0.02],
+  prateado: [220, 0.06, 1.65, 0.12, 0.8], castanho: [24, 0.4, 0.92, 0],
 };
 const CHARACTERS = [
   { id: 'personagem-1', name: 'Gregory', slug: 'gregory',
@@ -46,7 +48,7 @@ const CHARACTERS = [
   { id: 'personagem-3', name: 'Bartolomeu', slug: 'bartolomeu',
     sheet: 'character3-sheet.webp', sheetAlt: 'character3-hair2-sheet.webp',
     thumb: 'bartolomeu.webp', thumbAlt: 'bartolomeu-cabelo.webp',
-    hairs: ['Careca', 'Curto grisalho', 'Barba ruiva', 'Curto castanho'],
+    hairs: ['Careca', 'Curto grisalho', 'Barba castanha', 'Curto castanho'],
     tops: ['Jaqueta verde-azulada', 'Jaqueta vinha', 'Jaqueta marrom', 'Jaqueta azul'],
     pants: ['Marrom', 'Preta', 'Azul', 'Cinza'],
     shoes: ['Bota marrom', 'Bota preta', 'Bota vinha', 'Bota azul'],
@@ -68,7 +70,7 @@ const CHARACTERS = [
     thumb: 'miracula.webp', thumbAlt: 'miracula-curto.webp',
     hairs: ['Longo prateado', 'Curto prateado', 'Longo preto', 'Curto preto'],
     tops: ['Jaqueta verde', 'Jaqueta vinha', 'Jaqueta preta', 'Jaqueta azul'],
-    pants: ['Preta', 'Marrom', 'Azul', 'Vinha'],
+    pants: ['Saia preta', 'Saia marrom', 'Saia azul', 'Saia vinha'],
     shoes: ['Bota preta', 'Bota marrom', 'Bota vinha', 'Bota azul'],
     colors: { hair: C.preto, top: [null, C.vinho, C.preto, C.azul],
       pants: [null, C.marrom, C.azul, C.vinho],
@@ -132,9 +134,10 @@ const outfitName = (character, key, id) => {
   const def = OPTION_KEYS.find((k) => k.key === key);
   return charDef(character)[def.names][optionIndex(id)] || '';
 };
-// Gregory: casaco vinho/verde já desenhado por cabelo (1-3); o azul sai
-// da base vinho pela máscara, e a Trança (cabelo-4) colore o colete.
-const HAIR_NAMES = { 'cabelo-1': 'preso', 'cabelo-2': 'curto', 'cabelo-3': 'solto' };
+// Gregory: casaco vinho/verde já desenhado por cabelo (1-4); o azul
+// sai da base vinho pela máscara precisa (só pixels do casaco).
+const HAIR_NAMES = { 'cabelo-1': 'preso', 'cabelo-2': 'curto',
+  'cabelo-3': 'solto', 'cabelo-4': 'tranca' };
 const COAT_NAMES = { 'blusa-2': 'vinho', 'blusa-3': 'verde' };
 const GREGORY_SHEETS = { 'cabelo-1': 'character-sheet.webp',
   'cabelo-2': 'character-hair2-sheet.webp', 'cabelo-3': 'character-hair3-sheet.webp',
@@ -178,8 +181,7 @@ function maskTransforms(character, hair, outfit) {
   if (def.colors.hair && hairIdx >= 2) t[60] = def.colors.hair;
   const topIdx = optionIndex(outfit.top);
   if (def.id === 'personagem-1') {
-    if (hair === 'cabelo-4' && topIdx > 0) t[120] = def.colors.top[topIdx];
-    else if (topIdx === 3) t[120] = def.colors.top[3];
+    if (topIdx === 3) t[120] = def.colors.top[3];
   } else if (topIdx > 0) t[120] = def.colors.top[topIdx];
   const pantsIdx = optionIndex(outfit.pants);
   const shoesIdx = optionIndex(outfit.shoes);
@@ -314,7 +316,7 @@ function applyMaskColors(ctx, width, height, maskImg, transforms) {
     const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255;
     const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
     let l = (mx + mn) / 2;
-    l = Math.min(0.92, l * target[2] + target[3]);
+    l = Math.min(target[4] ?? 0.62, l * target[2] + target[3]);
     const h = target[0] / 360, s = target[1];
     const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
     const pp = 2 * l - q;
