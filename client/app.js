@@ -497,12 +497,25 @@ function renderChars() {
     wsSend({ type: 'identity', player: { name: me().name, character: settings.character, hair: settings.hair } });
   });
 }
-$('avatarBtn').onclick = () => { const p = $('charPanel'); p.hidden = !p.hidden; if (!p.hidden) renderChars(); };
-$('gearBtn').onclick = () => {
+// Toque direto no pointerdown (não espera o clique sintetizado, que em
+// tela girada pode se perder), com trava para o clique seguinte não
+// abrir e fechar de novo no mesmo toque.
+function bindTap(el, fn) {
+  let last = 0;
+  const run = (e) => {
+    const now = performance.now();
+    if (now - last < 600) return;
+    last = now; e.preventDefault(); fn();
+  };
+  el.addEventListener('pointerdown', run);
+  el.addEventListener('click', run);
+}
+bindTap($('avatarBtn'), () => { const p = $('charPanel'); p.hidden = !p.hidden; if (!p.hidden) renderChars(); });
+bindTap($('gearBtn'), () => {
   const p = $('settingsPanel'); p.hidden = !p.hidden;
   $('menuCenter').style.visibility = p.hidden ? '' : 'hidden'; // Jogar some nas configurações
   $('cfgCharSize').value = settings.charSize; $('cfgSpeed').value = settings.speed; $('cfgJoySize').value = settings.joySize;
-};
+});
 $('cfgCharSize').oninput = (e) => { settings.charSize = clamp(+e.target.value, 20, 120); saveSettings(); };
 $('cfgSpeed').oninput = (e) => { settings.speed = clamp(+e.target.value, 50, 200); saveSettings(); };
 $('cfgJoySize').oninput = (e) => { settings.joySize = +e.target.value; saveSettings(); layoutControls(); };
