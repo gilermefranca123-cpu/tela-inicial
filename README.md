@@ -12,7 +12,7 @@ Servidor de jogo dedicado + pacote instalável (PWA), ao lado do jogo atual
   Também serve o pacote instalável e `/health`.
 - `client/` — pacote instalável: `index.html`, `manifest.webmanifest`,
   `sw.js` (atualização simples ao abrir; offline abre a última versão),
-  ícones, `app.js` (menu, Jogar, Jogar online, personagens/cabelos/roupas do Gregory,
+  ícones, `app.js` (menu, Jogar, Jogar online, 8 personagens com modificações,
   configurações, joystick/agachar/pular, pílula da sala com
   "conexão direta / direto parcial / conectando direto… / conexão reserva",
   outro personagem deslizando só entre posições reais, sem passar do ponto).
@@ -27,18 +27,20 @@ Servidor de jogo dedicado + pacote instalável (PWA), ao lado do jogo atual
   personagem selecionado (e quem está na sala) carrega a folha,
   câmera só desliza a imagem do mapa, carregamento real conferindo
   as 34 poses antes de entrar.
-- Roupas do Gregory: 3 blusas/casacos (Colete, Casaco vinho, Casaco
-  verde), 3 calças (Preta, Marrom, Azul escura) e 3 sapatos (Bota
-  preta, Bota marrom, Bota vinho), com prévia igual à do cabelo.
-  A repintura por cima tingia rosto/cabelo, então cada cabelo x casaco
-  é uma folha base com o casaco já desenhado (9 bases, 34 poses cada,
-  processadas por `scripts/processar-casaco-vinho.py` a partir de
-  `art-source/casaco-*/`, sem contorno branco). Calça e sapato
-  variantes são sobreposições derivadas da própria base
-  (`scripts/gerar-combinacoes-gregory.py`, só abaixo da cintura),
-  compostas uma vez numa folha única ao carregar — as 81 combinações
-  cobertas sem 81 folhas nem camadas no jogo. A escolha salva no
-  aparelho e o outro jogador vê a roupa no online.
+- Personagens e modificações: 8 personagens (Gregory, Jinx,
+  Bartolomeu, Ekko, Miracula + Valéria, Serena e Dante, nomes
+  provisórios dos novos), todos com cabelo, blusa, calça e sapato em
+  4 opções cada (a 1ª é a original), com prévia ao selecionar,
+  salvamento por personagem no aparelho e outro jogador vendo a
+  modificação no online. Gregory ganhou o cabelo Trança e a 4ª opção
+  de cada roupa. A arte de cada estilo já vem desenhada numa folha
+  base (`scripts/processar-personagens.py` e
+  `scripts/processar-casaco-vinho.py`, sem contorno branco); variante
+  de cor é aplicada ao carregar, uma vez, só nos pixels da máscara
+  daquela peça (`scripts/gerar-mascaras.py`, rosto/pele fora da
+  máscara), compondo uma folha única — 2.048 combinações cobertas
+  sem camadas no jogo. Casacos vinho/verde do Gregory e calça/sapato
+  já aprovados continuam nas folhas/sobreposições desenhadas.
 - `test/` — testes locais (`npm test`): servidor/online e arte final.
 - `Dockerfile` e `render.yaml` — prontos para hospedar.
 
