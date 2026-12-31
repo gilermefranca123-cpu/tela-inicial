@@ -1,12 +1,30 @@
 // Atualização simples: ao abrir com internet, busca a versão nova;
 // sem internet, abre a última guardada. O jogo online sempre usa a rede.
-const CACHE = 'tela-inicial-v8';
-const ASSETS = ['./', 'index.html', 'styles.css?v=8', 'app.js?v=8', 'manifest.webmanifest', 'icon.svg',
+const CACHE = 'tela-inicial-v9';
+const ASSETS = ['./', 'index.html', 'styles.css?v=9', 'app.js?v=9', 'manifest.webmanifest', 'icon.svg',
   'assets/assets.json', 'assets/casa.webp',
   'assets/thumbs/gregory-preso.webp', 'assets/thumbs/gregory-curto.webp',
   'assets/thumbs/gregory-solto.webp', 'assets/thumbs/jinx.webp',
   'assets/thumbs/bartolomeu.webp', 'assets/thumbs/ekko.webp',
-  'assets/thumbs/miracula.webp'];
+  'assets/thumbs/miracula.webp',
+  'assets/clothing/thumbs/gregory-cabelo-1-blusa-2.webp',
+  'assets/clothing/thumbs/gregory-cabelo-1-blusa-3.webp',
+  'assets/clothing/thumbs/gregory-cabelo-1-calca-2.webp',
+  'assets/clothing/thumbs/gregory-cabelo-1-calca-3.webp',
+  'assets/clothing/thumbs/gregory-cabelo-1-sapato-2.webp',
+  'assets/clothing/thumbs/gregory-cabelo-1-sapato-3.webp',
+  'assets/clothing/thumbs/gregory-cabelo-2-blusa-2.webp',
+  'assets/clothing/thumbs/gregory-cabelo-2-blusa-3.webp',
+  'assets/clothing/thumbs/gregory-cabelo-2-calca-2.webp',
+  'assets/clothing/thumbs/gregory-cabelo-2-calca-3.webp',
+  'assets/clothing/thumbs/gregory-cabelo-2-sapato-2.webp',
+  'assets/clothing/thumbs/gregory-cabelo-2-sapato-3.webp',
+  'assets/clothing/thumbs/gregory-cabelo-3-blusa-2.webp',
+  'assets/clothing/thumbs/gregory-cabelo-3-blusa-3.webp',
+  'assets/clothing/thumbs/gregory-cabelo-3-calca-2.webp',
+  'assets/clothing/thumbs/gregory-cabelo-3-calca-3.webp',
+  'assets/clothing/thumbs/gregory-cabelo-3-sapato-2.webp',
+  'assets/clothing/thumbs/gregory-cabelo-3-sapato-3.webp'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

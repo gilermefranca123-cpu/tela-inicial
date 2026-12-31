@@ -15,6 +15,26 @@ const CHARACTERS = [
   { id: 'personagem-5', name: 'Miracula' },
 ];
 const HAIRS = ['Preso', 'Curto', 'Solto'];
+// Roupas do Gregory: 3 opções por categoria (a 1ª é a original).
+// Ant bug: nada de 81 folhas (cabelo x blusa x calça x sapato). Cada
+// variante nova é uma sobreposição transparente só daquela peça; ao
+// carregar, base + sobreposições escolhidas são compostas UMA vez numa
+// folha única, e o jogo anima só ela (um elemento, sem camadas).
+const CLOTHING = [
+  { key: 'top', label: 'Blusa/casaco', options: [['blusa-1', 'Colete'], ['blusa-2', 'Casaco vinho'], ['blusa-3', 'Casaco verde']] },
+  { key: 'pants', label: 'Calça', options: [['calca-1', 'Preta'], ['calca-2', 'Marrom'], ['calca-3', 'Azul escura']] },
+  { key: 'shoes', label: 'Sapato', options: [['sapato-1', 'Bota preta'], ['sapato-2', 'Bota marrom'], ['sapato-3', 'Bota vinho']] },
+];
+const outfitOf = (src) => ({
+  top: CLOTHING[0].options.some(([id]) => id === src?.top) ? src.top : 'blusa-1',
+  pants: CLOTHING[1].options.some(([id]) => id === src?.pants) ? src.pants : 'calca-1',
+  shoes: CLOTHING[2].options.some(([id]) => id === src?.shoes) ? src.shoes : 'sapato-1',
+});
+const outfitOverlays = (hair, outfit) => [outfit.top, outfit.pants, outfit.shoes]
+  .filter((id) => !id.endsWith('-1'))
+  .map((id) => `clothing/gregory-${hair}-${id}.webp`);
+const outfitName = (key, id) =>
+  (CLOTHING.find((c) => c.key === key)?.options.find(([o]) => o === id) || [])[1] || '';
 const SHEETS = {
   'personagem-1:cabelo-1': 'character-sheet.webp',
   'personagem-1:cabelo-2': 'character-hair2-sheet.webp',
@@ -46,10 +66,11 @@ const store = {
   set(k, v) { try { localStorage.setItem('ti-' + k, JSON.stringify(v)); } catch {} },
 };
 const settings = Object.assign(
-  { character: 'personagem-1', hair: 'cabelo-1', charSize: 35, speed: 80, joySize: 120,
+  { character: 'personagem-1', hair: 'cabelo-1', top: 'blusa-1', pants: 'calca-1', shoes: 'sapato-1', charSize: 35, speed: 80, joySize: 120,
     crouchSize: 80, jumpSize: 80,
     joy: [0.12, 0.78], crouch: [0.75, 0.82], jump: [0.9, 0.83] },
   store.get('settings', {}));
+Object.assign(settings, outfitOf(settings));
 settings.charSize = clamp(+settings.charSize || 35, 20, 120);
 settings.speed = clamp(+settings.speed || 80, 50, 200);
 settings.joySize = clamp(+settings.joySize || 120, 96, 224);
@@ -128,14 +149,82 @@ function loadImage(file, onProgress) {
   imageCache.set(file, entry);
   return entry.promise;
 }
-const sheetReady = (character, hair) => {
-  const e = imageCache.get(sheetFile(character, hair));
-  return !!(e && e.img);
-};
+// Folha composta (base + roupas escolhidas) guardada por combinação:
+// compõe uma vez ao carregar, depois é uma imagem só, como sempre foi.
+const composedCache = new Map(); // chave -> {url, promise}
+const composedKey = (character, hair, outfit) =>
+  [character, hair, outfit.top, outfit.pants, outfit.shoes].join('|');
+async function composeSheet(character, hair, outfit, onProgress) {
+  const base = sheetFile(character, hair);
+  const overlays = character === 'personagem-1' ? outfitOverlays(hair, outfit) : [];
+  if (!overlays.length) {
+    await loadImage(base, onProgress);
+    return 'assets/' + base;
+  }
+  const key = composedKey(character, hair, outfit);
+  const hit = composedCache.get(key);
+  if (hit && hit.url) { if (onProgress) onProgress(1); return hit.url; }
+  if (hit && hit.promise) return hit.promise;
+  const entry = { url: null, promise: null };
+  entry.promise = (async () => {
+    const files = [base, ...overlays];
+    let done = 0;
+    const imgs = await Promise.all(files.map((f) =>
+      loadImage(f, (p) => { if (onProgress) onProgress((done + p) / files.length); })
+        .then((img) => { done++; if (onProgress) onProgress(done / files.length); return img; })));
+    const canvas = document.createElement('canvas');
+    canvas.width = imgs[0].naturalWidth; canvas.height = imgs[0].naturalHeight;
+    const ctx = canvas.getContext('2d');
+    for (const img of imgs) ctx.drawImage(img, 0, 0);
+    const blob = await new Promise((resolve) =>
+      canvas.toBlob(resolve, 'image/webp', 0.92));
+    if (!blob) throw new Error('compor folha');
+    const url = URL.createObjectURL(blob);
+    const check = new Image(); check.src = url;
+    try { await check.decode(); } catch { /* onload decide abaixo */ }
+    if (!check.naturalWidth) throw new Error('folha composta');
+    entry.url = url;
+    if (onProgress) onProgress(1);
+    return url;
+  })().catch((e) => { composedCache.delete(key); throw e; });
+  composedCache.set(key, entry);
+  return entry.promise;
+}
+// Miniatura composta (avatar/quadradinho/prévia): base do cabelo +
+// sobreposições de roupa da miniatura, composta uma vez por combinação.
+const thumbCache = new Map();
+function composeThumb(hair, outfit) {
+  const overlays = outfitOverlays(hair, outfit)
+    .map((f) => f.replace('clothing/', 'clothing/thumbs/'));
+  if (!overlays.length) return Promise.resolve('assets/thumbs/' + thumbFile('personagem-1', hair));
+  const key = composedKey('personagem-1', hair, outfit);
+  if (!thumbCache.has(key)) {
+    thumbCache.set(key, (async () => {
+      const files = ['thumbs/' + thumbFile('personagem-1', hair), ...overlays];
+      const imgs = await Promise.all(files.map((f) => loadImage(f)));
+      const canvas = document.createElement('canvas');
+      canvas.width = imgs[0].naturalWidth; canvas.height = imgs[0].naturalHeight;
+      const ctx = canvas.getContext('2d');
+      for (const img of imgs) ctx.drawImage(img, 0, 0);
+      return canvas.toDataURL('image/webp', 0.9);
+    })().catch(() => 'assets/thumbs/' + thumbFile('personagem-1', hair)));
+  }
+  return thumbCache.get(key);
+}
+// Aplica a miniatura com a roupa escolhida; mostra a base na hora e troca
+// pela composta quando pronta (sem piscar nem ficar vazia).
+function applyThumb(img, hair, outfit) {
+  const key = composedKey('personagem-1', hair, outfit);
+  img.dataset.thumbKey = key;
+  img.src = 'assets/thumbs/' + thumbFile('personagem-1', hair);
+  composeThumb(hair, outfit).then((url) => {
+    if (img.isConnected && img.dataset.thumbKey === key) img.src = url;
+  });
+}
 // Pré-carrega no menu só o selecionado (+ mapa), reaproveitando o cache.
 function preloadSelected() {
   loadAssetsJson().catch(() => {});
-  loadImage(sheetFile(settings.character, settings.hair)).catch(() => {});
+  composeSheet(settings.character, settings.hair, outfitOf(settings)).catch(() => {});
   loadImage('casa.webp').catch(() => {});
 }
 
@@ -172,12 +261,16 @@ function makeCharEl() {
   return { root, shadow, sprite, name, sheet: null, poseIdx: -1 };
 }
 let myEl = null;
-function setSheet(el, character, hair) {
-  const file = sheetFile(character, hair);
-  if (el.sheet === file) return;
-  el.sheet = file;
-  el.sprite.style.backgroundImage = `url('assets/${file}')`;
-  loadImage(file).catch(() => {}); // garante decodificação; desenho usa a mesma imagem
+function setSheet(el, character, hair, outfitSrc) {
+  const outfit = outfitOf(outfitSrc);
+  const key = composedKey(character, hair, outfit);
+  if (el.sheet === key) return;
+  el.sheet = key;
+  // Base na hora (nunca vazio); folha composta troca uma vez, já pronta.
+  el.sprite.style.backgroundImage = `url('assets/${sheetFile(character, hair)}')`;
+  composeSheet(character, hair, outfit).then((url) => {
+    if (el.sheet === key) el.sprite.style.backgroundImage = `url('${url}')`;
+  }).catch(() => {});
 }
 function setPose(el, idx) {
   if (el.poseIdx === idx) return;
@@ -296,11 +389,12 @@ function addRemote(p) {
   let r = remotes.get(p.id);
   if (!r) {
     r = { samples: [], lastSeq: -1, el: makeCharEl(), name: p.name,
-      character: p.character, hair: p.hair, size: settings.charSize };
+      character: p.character, hair: p.hair, outfit: outfitOf(p), size: settings.charSize };
     remotes.set(p.id, r);
   }
   r.name = p.name || r.name; r.character = p.character || r.character; r.hair = p.hair || r.hair;
-  setSheet(r.el, r.character, r.hair);
+  r.outfit = outfitOf({ ...r.outfit, ...p });
+  setSheet(r.el, r.character, r.hair, r.outfit);
   r.el.name.textContent = r.name || '';
   if (p.state) onRemoteState(p.id, p.state);
 }
@@ -314,9 +408,10 @@ function onRemoteState(id, s) {
     jumpH: clamp(+s.jumpH || 0, 0, 1), crouchAmt: clamp(+s.crouchAmt || 0, 0, 1) });
   if (r.samples.length > 30) r.samples.splice(0, r.samples.length - 30);
   if (s.name) { r.name = s.name; r.el.name.textContent = s.name; }
-  if (s.character || s.hair) {
+  if (s.character || s.hair || s.top || s.pants || s.shoes) {
     r.character = s.character || r.character; r.hair = s.hair || r.hair;
-    setSheet(r.el, r.character, r.hair);
+    r.outfit = outfitOf({ ...r.outfit, ...s });
+    setSheet(r.el, r.character, r.hair, r.outfit);
   }
   if (s.size) r.size = clamp(+s.size, 20, 120);
 }
@@ -381,7 +476,7 @@ function sendState(now) {
   const s = { seq: ++seq, sentAt: Date.now(), x: player.x, y: player.y,
     poseIdx: player.poseIdx, mirror: player.mirror, jumpH: player.jumpH,
     crouchAmt: player.crouchAmt, size: settings.charSize,
-    name: me().name, character: settings.character, hair: settings.hair };
+    name: me().name, character: settings.character, hair: settings.hair, ...outfitOf(settings) };
   let needRelay = false;
   for (const [id, peer] of peers) {
     if (peer.open && peer.dc.readyState === 'open') peer.dc.send(JSON.stringify(s));
@@ -433,6 +528,7 @@ async function enterGame(m) {
   $('loadMsg').textContent = '';
   const sprite = $('loadSprite');
   sprite.style.backgroundImage = `url('assets/${sheetFile(settings.character, settings.hair)}')`;
+  let composedUrl = null;
   const setPct = (p) => {
     const v = Math.round(clamp(p, 0, 1) * 100);
     $('loadBar').value = v; $('loadPct').textContent = v + '%';
@@ -444,9 +540,12 @@ async function enterGame(m) {
     let sheetP = 0, mapP = 0;
     const upd = () => setPct(0.05 + 0.75 * (sheetP * 0.7 + mapP * 0.3));
     await Promise.all([
-      loadImage(sheetFile(settings.character, settings.hair), (p) => { sheetP = p; upd(); }),
+      composeSheet(settings.character, settings.hair, outfitOf(settings),
+        (p) => { sheetP = p; upd(); }).then((url) => { composedUrl = url; }),
       loadImage('casa.webp', (p) => { mapP = p; upd(); }),
     ]);
+    // A conferência das 34 poses é na folha composta, a que entra no jogo.
+    if (composedUrl) sprite.style.backgroundImage = `url('${composedUrl}')`;
     // Confere pose a pose (34) na folha já decodificada antes de entrar.
     for (let i = 0; i < 34; i++) {
       sprite.style.backgroundPosition = posePos(i);
@@ -461,7 +560,7 @@ async function enterGame(m) {
   }
   mode = m;
   if (!myEl) myEl = makeCharEl();
-  setSheet(myEl, settings.character, settings.hair);
+  setSheet(myEl, settings.character, settings.hair, outfitOf(settings));
   myEl.name.textContent = me().name;
   cam.init = false;
   show('loading', false); show('game', true);
@@ -483,41 +582,65 @@ function backToMenu() {
 
 // ---------- menu / personagens / configurações ----------
 function renderAvatar() {
-  $('avatarFace').src = 'assets/thumbs/' + thumbFile(settings.character, settings.hair);
+  const face = $('avatarFace');
+  if (settings.character === 'personagem-1') applyThumb(face, settings.hair, outfitOf(settings));
+  else { face.dataset.thumbKey = ''; face.src = 'assets/thumbs/' + thumbFile(settings.character, settings.hair); }
   $('avatarName').textContent = me().name;
 }
-// Prévia do cabelo: cada opção já mostra a miniatura daquele cabelo e,
-// ao selecionar, a prévia maior mostra o Gregory com o cabelo escolhido.
-// Usa só as miniaturas que já existem (sem baixar folha nova): ant bug.
-function hairPicker() {
-  const idx = clamp((parseInt(String(settings.hair).split('-')[1], 10) || 1) - 1, 0, HAIRS.length - 1);
-  const sel = 'cabelo-' + (idx + 1);
+// Prévia de modificação do Gregory (cabelo, blusa/casaco, calça, sapato):
+// prévia maior com a combinação escolhida e, em cada opção, a miniatura
+// já com aquela opção aplicada sobre a combinação atual. Usa só as
+// miniaturas/sobreposições que já existem (sem baixar folha nova): ant bug.
+const thumbAttrs = (hair, outfit) =>
+  `data-thumb-hair="${hair}" data-thumb-top="${outfit.top}" data-thumb-pants="${outfit.pants}" data-thumb-shoes="${outfit.shoes}"`;
+function gregoryPicker() {
+  const hairIdx = clamp((parseInt(String(settings.hair).split('-')[1], 10) || 1) - 1, 0, HAIRS.length - 1);
+  const hair = 'cabelo-' + (hairIdx + 1);
+  const outfit = outfitOf(settings);
+  const rows = [{ key: 'hair', label: 'Cabelo',
+      options: HAIRS.map((h, i) => ['cabelo-' + (i + 1), h]), selected: hair },
+    ...CLOTHING.map((c) => ({ ...c, selected: outfit[c.key] }))];
+  const summary = 'Gregory — ' + HAIRS[hairIdx] + ' · '
+    + CLOTHING.map((c) => outfitName(c.key, outfit[c.key])).join(' · ');
   return '<div class="hairBox">'
-    + `<div class="hairPreview"><img alt="" src="assets/thumbs/${thumbFile('personagem-1', sel)}">`
-    + `<span>Prévia: Gregory — ${HAIRS[idx]}</span></div>`
-    + '<div class="hairOptions"><span>Cabelo:</span><div class="hairBtns">'
-    + HAIRS.map((h, i) => {
-        const id = 'cabelo-' + (i + 1);
-        return `<button class="hairBtn ${sel === id ? 'sel' : ''}" data-hair="${id}" aria-pressed="${sel === id}">`
-          + `<img alt="" src="assets/thumbs/${thumbFile('personagem-1', id)}"><span>${h}</span></button>`;
-      }).join('')
-    + '</div></div></div>';
+    + `<div class="hairPreview"><img alt="" ${thumbAttrs(hair, outfit)}>`
+    + `<span>Prévia: ${summary}</span></div>`
+    + '<div class="hairOptions">'
+    + rows.map((row) => `<span>${row.label}:</span><div class="hairBtns">`
+        + row.options.map(([id, name]) => {
+            const oHair = row.key === 'hair' ? id : hair;
+            const oOutfit = row.key === 'hair' ? outfit : { ...outfit, [row.key]: id };
+            return `<button class="hairBtn ${row.selected === id ? 'sel' : ''}" data-opt="${row.key}:${id}" aria-pressed="${row.selected === id}">`
+              + `<img alt="" ${thumbAttrs(oHair, oOutfit)}><span>${name}</span></button>`;
+          }).join('')
+        + '</div>').join('')
+    + '</div></div>';
 }
+// Compatibilidade: a prévia do cabelo virou a prévia completa do Gregory.
+const hairPicker = gregoryPicker;
 function renderChars() {
   const panel = $('charPanel');
   panel.innerHTML = '<div class="slots">' + CHARACTERS.map((c) =>
     `<button class="slot ${c.id === settings.character ? 'sel' : ''}" data-char="${c.id}">
-       <span class="box"><img alt="" src="assets/thumbs/${thumbFile(c.id, settings.hair)}"></span>
+       <span class="box"><img alt="" ${c.id === 'personagem-1'
+         ? thumbAttrs(settings.hair, outfitOf(settings))
+         : `src="assets/thumbs/${thumbFile(c.id, settings.hair)}"`}></span>
        <span class="slotName">${c.name}</span></button>`).join('') + '</div>'
-    + (settings.character === 'personagem-1' ? hairPicker() : '');
+    + (settings.character === 'personagem-1' ? gregoryPicker() : '');
+  panel.querySelectorAll('img[data-thumb-hair]').forEach((img) =>
+    applyThumb(img, img.dataset.thumbHair, outfitOf({
+      top: img.dataset.thumbTop, pants: img.dataset.thumbPants, shoes: img.dataset.thumbShoes })));
+  const changed = () => {
+    saveSettings(); renderAvatar(); renderChars(); preloadSelected();
+    wsSend({ type: 'identity', player: identity() });
+  };
   panel.querySelectorAll('[data-char]').forEach((b) => b.onclick = () => {
-    settings.character = b.dataset.char; saveSettings(); renderAvatar(); renderChars(); preloadSelected();
-    wsSend({ type: 'identity', player: { name: me().name, character: settings.character, hair: settings.hair } });
+    settings.character = b.dataset.char; changed();
   });
-  panel.querySelectorAll('[data-hair]').forEach((b) => b.onclick = () => {
-    if (settings.hair === b.dataset.hair) return; // já é esse: prévia já está nele
-    settings.hair = b.dataset.hair; saveSettings(); renderAvatar(); renderChars(); preloadSelected();
-    wsSend({ type: 'identity', player: { name: me().name, character: settings.character, hair: settings.hair } });
+  panel.querySelectorAll('[data-opt]').forEach((b) => b.onclick = () => {
+    const [key, id] = b.dataset.opt.split(':');
+    if (settings[key] === id) return; // já é essa: prévia já está nela
+    settings[key] = id; changed();
   });
 }
 // Toque direto no pointerdown (não espera o clique sintetizado, que em
@@ -541,7 +664,8 @@ bindTap($('gearBtn'), () => {
   $('cfgJoySize').value = settings.joySize;
   $('cfgCrouchSize').value = settings.crouchSize; $('cfgJumpSize').value = settings.jumpSize;
 });
-$('cfgCharSize').oninput = (e) => { settings.charSize = clamp(+e.target.value, 20, 120); saveSettings(); };
+$('cfgCharSize').oninput = (e) => { Object.assign(settings, outfitOf(settings));
+settings.charSize = clamp(+e.target.value, 20, 120); saveSettings(); };
 $('cfgSpeed').oninput = (e) => { settings.speed = clamp(+e.target.value, 50, 200); saveSettings(); };
 // Tamanho cresce no lugar: se não couber onde está (canto), o aumento
 // para no maior tamanho que cabe ali, sem empurrar o controle.
@@ -562,7 +686,7 @@ $('playBtn').onclick = () => enterGame('solo');
 $('onlineBtn').onclick = () => show('onlinePanel', true);
 $('onlineBack').onclick = () => show('onlinePanel', false);
 $('backBtn').onclick = backToMenu;
-const identity = () => ({ id: myId, name: me().name, character: settings.character, hair: settings.hair });
+const identity = () => ({ id: myId, name: me().name, character: settings.character, hair: settings.hair, ...outfitOf(settings) });
 $('createBtn').onclick = async () => {
   setMsg('Criando sala…');
   try { await connect(); wsSend({ type: 'create', player: identity() }); }

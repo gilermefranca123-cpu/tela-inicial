@@ -15,7 +15,7 @@ button:active{filter:brightness(1.25)}
 #avatarFace{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;pointer-events:none}
 #avatarName{position:absolute;top:86px;left:10px;width:72px;text-align:center;font-size:.85rem;text-shadow:0 1px 3px #000;pointer-events:none;z-index:2}
 #gearBtn{position:absolute;top:10px;right:10px;width:64px;height:64px;border-radius:50%;font-size:1.5rem;z-index:3;pointer-events:auto;touch-action:manipulation;padding:0}
-#charPanel,#onlinePanel,#settingsPanel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,26,34,.96);border:1px solid #46536a;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;max-height:92%;overflow:auto;min-width:min(440px,92%);z-index:10;pointer-events:auto}
+#charPanel,#onlinePanel,#settingsPanel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,26,34,.96);border:1px solid #46536a;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;max-height:92%;overflow:auto;min-width:min(560px,94%);z-index:10;pointer-events:auto}
 [hidden]{display:none!important}
 .slots{display:flex;gap:10px;justify-content:center}
 .slot{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:none;padding:0}
@@ -23,13 +23,14 @@ button:active{filter:brightness(1.25)}
 .slot .box img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .slot.sel .box{border-color:#4a90e2}
 .slot.sel .slotName{color:#7db8f0}
-/* Prévia do cabelo do Gregory: imagem maior do cabelo escolhido ao lado
-   das opções, cada uma já com a miniatura daquele cabelo. */
+/* Prévia de modificação do Gregory (cabelo/blusa/calça/sapato): imagem
+   maior da combinação escolhida ao lado das opções, cada uma já com a
+   miniatura daquela opção aplicada. */
 .hairBox{display:flex;align-items:center;justify-content:center;gap:14px}
 .hairPreview{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.85rem;color:#7db8f0}
 .hairPreview img{width:94px;height:118px;object-fit:cover;object-position:top center;display:block;border:2px solid #4a90e2;border-radius:14px;background:#1d2634}
 .hairOptions{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.hairBtns{display:flex;gap:8px}
+.hairBtns{display:flex;gap:8px;flex-wrap:wrap}
 .hairBtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 8px;border-radius:14px}
 .hairBtn img{width:48px;height:61px;object-fit:cover;object-position:top center;display:block;border-radius:8px;background:#1d2634;pointer-events:none}
 .hairBtn span{pointer-events:none}
