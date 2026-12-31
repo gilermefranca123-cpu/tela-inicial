@@ -1,0 +1,997 @@
+{
+  "versao": 1,
+  "descricao": "Arte final do jogo Tela Inicial exportada para a versão baixável: folhas de poses originais (copiadas sem recriar, conferir pelo sha256), mapa da casa em imagem única pré-renderizada e a geometria exata usada no jogo (poses, mundo, início, portas e colisores).",
+  "folhasDePoses": [
+    {
+      "personagemId": "personagem-1",
+      "personagem": "Gregory",
+      "cabeloId": "cabelo-1",
+      "cabelo": "Preso",
+      "arquivo": "character-sheet.webp",
+      "bytes": 675862,
+      "sha256": "27ed3a975e6bf257f25a5150452b54470378771cd769fed4d655c160995bc319",
+      "larguraPx": 2460,
+      "alturaPx": 2280
+    },
+    {
+      "personagemId": "personagem-1",
+      "personagem": "Gregory",
+      "cabeloId": "cabelo-2",
+      "cabelo": "Curto",
+      "arquivo": "character-hair2-sheet.webp",
+      "bytes": 418246,
+      "sha256": "2959617008d9ea09b36e7df677fef31bcda690c4be178a4e4f93bf2f609f44db",
+      "larguraPx": 2460,
+      "alturaPx": 2280
+    },
+    {
+      "personagemId": "personagem-1",
+      "personagem": "Gregory",
+      "cabeloId": "cabelo-3",
+      "cabelo": "Solto",
+      "arquivo": "character-hair3-sheet.webp",
+      "bytes": 484440,
+      "sha256": "8ee78efa68b00a3554e4d484ad97cab5249680ebe627e51430f4402410dea44f",
+      "larguraPx": 2460,
+      "alturaPx": 2280
+    },
+    {
+      "personagemId": "personagem-2",
+      "personagem": "Jinx",
+      "cabeloId": null,
+      "cabelo": null,
+      "arquivo": "character2-sheet.webp",
+      "bytes": 510524,
+      "sha256": "28bf29f1db0f1b3ae026e62c9fde7ab6faa4b6f916e5eed3a712e15977532b48",
+      "larguraPx": 2460,
+      "alturaPx": 2280
+    },
+    {
+      "personagemId": "personagem-3",
+      "personagem": "Bartolomeu",
+      "cabeloId": null,
+      "cabelo": null,
+      "arquivo": "character3-sheet.webp",
+      "bytes": 475906,
+      "sha256": "ed023ccb8c1b8287f7985d6bbaa38d2cbf0877c4ee1372ecbbfeda11b36778df",
+      "larguraPx": 2460,
+      "alturaPx": 2280
+    },
+    {
+      "personagemId": "personagem-4",
+      "personagem": "Ekko",
+      "cabeloId": null,
+      "cabelo": null,
+      "arquivo": "character4-sheet.webp",
+      "bytes": 514102,
+      "sha256": "2fc395e9b60b5dc9802d8441a049273dbdea3d1e7ce55560c8a0399942f7cd78",
+      "larguraPx": 2460,
+      "alturaPx": 2280
+    },
+    {
+      "personagemId": "personagem-5",
+      "personagem": "Miracula",
+      "cabeloId": null,
+      "cabelo": null,
+      "arquivo": "character5-sheet.webp",
+      "bytes": 575294,
+      "sha256": "8ee1494c0e694c4fbd6c3cc32f62c7964a5ab9dd737880193e120d38846bd417",
+      "larguraPx": 2460,
+      "alturaPx": 2280
+    }
+  ],
+  "folha": {
+    "grade": {
+      "colunas": 6,
+      "linhas": 6,
+      "celulaLarguraPx": 410,
+      "celulaAlturaPx": 380,
+      "larguraPx": 2460,
+      "alturaPx": 2280,
+      "totalDePoses": 34,
+      "celulasVazias": [
+        34,
+        35
+      ],
+      "ordem": "linha a linha, da esquerda para a direita, de cima para baixo; coluna = indice % 6, linha = floor(indice / 6); recorte em px = (coluna*410, linha*380, 410, 380)"
+    },
+    "ancora": "pés na borda inferior da célula em todas as poses; quadros normais centrados na célula, quadros de pulo (mais largos, braços abertos) preenchendo a célula",
+    "desenhoNoJogo": {
+      "caixaDoPersonagem": "altura = charH (ver tamanhoDoPersonagem), largura = charH * 500/760; a caixa fica de pé sobre o ponto dos pés (centro inferior da caixa = posição dos pés na tela)",
+      "caixaDaFolha": "altura = charH, proporção 820/760 (= célula 410/380), centrada horizontalmente na caixa do personagem, pés na borda inferior",
+      "css": "background-size: 600% 600%; background-position: (coluna*20)% (linha*20)%; trocar de pose é só mover o background-position de um único elemento",
+      "sistemaAntBug": "uma única folha por personagem/variante, carregada e decodificada uma vez (prévia atrás do menu só da selecionada), conferida pose a pose na tela de carregamento e nunca trocada, redesenhada ou liberada durante a partida; sem camadas de desenho"
+    },
+    "conjuntos": {
+      "paradoFrente": [
+        0
+      ],
+      "andarFrente": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "andarLado": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "andarCostas": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "agacharFrente": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "agacharLado": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "agacharCostas": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "pularFrente": [
+        25,
+        26,
+        27
+      ],
+      "pularLado": [
+        28,
+        29,
+        30
+      ],
+      "pularCostas": [
+        31,
+        32,
+        33
+      ]
+    },
+    "poses": [
+      {
+        "indice": 0,
+        "conjunto": "parado",
+        "direcao": "frente",
+        "papel": "parado de frente (idle)",
+        "coluna": 0,
+        "linha": 0,
+        "recortePx": {
+          "x": 0,
+          "y": 0,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 1,
+        "conjunto": "andar",
+        "direcao": "frente",
+        "papel": "quadro 1 do ciclo de andar de frente",
+        "coluna": 1,
+        "linha": 0,
+        "recortePx": {
+          "x": 410,
+          "y": 0,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 2,
+        "conjunto": "andar",
+        "direcao": "frente",
+        "papel": "quadro 2 do ciclo de andar de frente",
+        "coluna": 2,
+        "linha": 0,
+        "recortePx": {
+          "x": 820,
+          "y": 0,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 3,
+        "conjunto": "andar",
+        "direcao": "frente",
+        "papel": "quadro 3 do ciclo de andar de frente",
+        "coluna": 3,
+        "linha": 0,
+        "recortePx": {
+          "x": 1230,
+          "y": 0,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 4,
+        "conjunto": "andar",
+        "direcao": "frente",
+        "papel": "quadro 4 do ciclo de andar de frente",
+        "coluna": 4,
+        "linha": 0,
+        "recortePx": {
+          "x": 1640,
+          "y": 0,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 5,
+        "conjunto": "andar",
+        "direcao": "lado",
+        "papel": "quadro 1 do ciclo de andar de lado",
+        "coluna": 5,
+        "linha": 0,
+        "recortePx": {
+          "x": 2050,
+          "y": 0,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 6,
+        "conjunto": "andar",
+        "direcao": "lado",
+        "papel": "quadro 2 do ciclo de andar de lado",
+        "coluna": 0,
+        "linha": 1,
+        "recortePx": {
+          "x": 0,
+          "y": 380,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 7,
+        "conjunto": "andar",
+        "direcao": "lado",
+        "papel": "quadro 3 do ciclo de andar de lado",
+        "coluna": 1,
+        "linha": 1,
+        "recortePx": {
+          "x": 410,
+          "y": 380,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 8,
+        "conjunto": "andar",
+        "direcao": "lado",
+        "papel": "quadro 4 do ciclo de andar de lado",
+        "coluna": 2,
+        "linha": 1,
+        "recortePx": {
+          "x": 820,
+          "y": 380,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 9,
+        "conjunto": "andar",
+        "direcao": "costas",
+        "papel": "quadro 1 do ciclo de andar de costas",
+        "coluna": 3,
+        "linha": 1,
+        "recortePx": {
+          "x": 1230,
+          "y": 380,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 10,
+        "conjunto": "andar",
+        "direcao": "costas",
+        "papel": "quadro 2 do ciclo de andar de costas",
+        "coluna": 4,
+        "linha": 1,
+        "recortePx": {
+          "x": 1640,
+          "y": 380,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 11,
+        "conjunto": "andar",
+        "direcao": "costas",
+        "papel": "quadro 3 do ciclo de andar de costas",
+        "coluna": 5,
+        "linha": 1,
+        "recortePx": {
+          "x": 2050,
+          "y": 380,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 12,
+        "conjunto": "andar",
+        "direcao": "costas",
+        "papel": "quadro 4 do ciclo de andar de costas",
+        "coluna": 0,
+        "linha": 2,
+        "recortePx": {
+          "x": 0,
+          "y": 760,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 13,
+        "conjunto": "agachar",
+        "direcao": "frente",
+        "papel": "agachado parado de frente",
+        "coluna": 1,
+        "linha": 2,
+        "recortePx": {
+          "x": 410,
+          "y": 760,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 14,
+        "conjunto": "agachar",
+        "direcao": "frente",
+        "papel": "passo agachado de frente",
+        "coluna": 2,
+        "linha": 2,
+        "recortePx": {
+          "x": 820,
+          "y": 760,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 15,
+        "conjunto": "agachar",
+        "direcao": "frente",
+        "papel": "passagem agachado de frente",
+        "coluna": 3,
+        "linha": 2,
+        "recortePx": {
+          "x": 1230,
+          "y": 760,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 16,
+        "conjunto": "agachar",
+        "direcao": "frente",
+        "papel": "passo oposto agachado de frente",
+        "coluna": 4,
+        "linha": 2,
+        "recortePx": {
+          "x": 1640,
+          "y": 760,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 17,
+        "conjunto": "agachar",
+        "direcao": "lado",
+        "papel": "agachado parado de lado",
+        "coluna": 5,
+        "linha": 2,
+        "recortePx": {
+          "x": 2050,
+          "y": 760,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 18,
+        "conjunto": "agachar",
+        "direcao": "lado",
+        "papel": "passo agachado de lado",
+        "coluna": 0,
+        "linha": 3,
+        "recortePx": {
+          "x": 0,
+          "y": 1140,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 19,
+        "conjunto": "agachar",
+        "direcao": "lado",
+        "papel": "passagem agachado de lado",
+        "coluna": 1,
+        "linha": 3,
+        "recortePx": {
+          "x": 410,
+          "y": 1140,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 20,
+        "conjunto": "agachar",
+        "direcao": "lado",
+        "papel": "passo oposto agachado de lado",
+        "coluna": 2,
+        "linha": 3,
+        "recortePx": {
+          "x": 820,
+          "y": 1140,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 21,
+        "conjunto": "agachar",
+        "direcao": "costas",
+        "papel": "agachado parado de costas",
+        "coluna": 3,
+        "linha": 3,
+        "recortePx": {
+          "x": 1230,
+          "y": 1140,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 22,
+        "conjunto": "agachar",
+        "direcao": "costas",
+        "papel": "passo agachado de costas",
+        "coluna": 4,
+        "linha": 3,
+        "recortePx": {
+          "x": 1640,
+          "y": 1140,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 23,
+        "conjunto": "agachar",
+        "direcao": "costas",
+        "papel": "passagem agachado de costas",
+        "coluna": 5,
+        "linha": 3,
+        "recortePx": {
+          "x": 2050,
+          "y": 1140,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 24,
+        "conjunto": "agachar",
+        "direcao": "costas",
+        "papel": "passo oposto agachado de costas",
+        "coluna": 0,
+        "linha": 4,
+        "recortePx": {
+          "x": 0,
+          "y": 1520,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 25,
+        "conjunto": "pular",
+        "direcao": "frente",
+        "papel": "subindo de frente",
+        "coluna": 1,
+        "linha": 4,
+        "recortePx": {
+          "x": 410,
+          "y": 1520,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 26,
+        "conjunto": "pular",
+        "direcao": "frente",
+        "papel": "topo do pulo de frente",
+        "coluna": 2,
+        "linha": 4,
+        "recortePx": {
+          "x": 820,
+          "y": 1520,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 27,
+        "conjunto": "pular",
+        "direcao": "frente",
+        "papel": "descendo de frente",
+        "coluna": 3,
+        "linha": 4,
+        "recortePx": {
+          "x": 1230,
+          "y": 1520,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 28,
+        "conjunto": "pular",
+        "direcao": "lado",
+        "papel": "subindo de lado",
+        "coluna": 4,
+        "linha": 4,
+        "recortePx": {
+          "x": 1640,
+          "y": 1520,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 29,
+        "conjunto": "pular",
+        "direcao": "lado",
+        "papel": "topo do pulo de lado",
+        "coluna": 5,
+        "linha": 4,
+        "recortePx": {
+          "x": 2050,
+          "y": 1520,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 30,
+        "conjunto": "pular",
+        "direcao": "lado",
+        "papel": "descendo de lado",
+        "coluna": 0,
+        "linha": 5,
+        "recortePx": {
+          "x": 0,
+          "y": 1900,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 31,
+        "conjunto": "pular",
+        "direcao": "costas",
+        "papel": "subindo de costas",
+        "coluna": 1,
+        "linha": 5,
+        "recortePx": {
+          "x": 410,
+          "y": 1900,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 32,
+        "conjunto": "pular",
+        "direcao": "costas",
+        "papel": "topo do pulo de costas",
+        "coluna": 2,
+        "linha": 5,
+        "recortePx": {
+          "x": 820,
+          "y": 1900,
+          "w": 410,
+          "h": 380
+        }
+      },
+      {
+        "indice": 33,
+        "conjunto": "pular",
+        "direcao": "costas",
+        "papel": "descendo de costas",
+        "coluna": 3,
+        "linha": 5,
+        "recortePx": {
+          "x": 1230,
+          "y": 1900,
+          "w": 410,
+          "h": 380
+        }
+      }
+    ],
+    "regrasDeUso": {
+      "direcoes": "frente = andando para o sul (descendo, y cresce); costas = norte (subindo); lado = leste/oeste, com espelhamento horizontal (scaleX = +1 para leste, -1 para oeste; frente/costas sempre scaleX = +1)",
+      "escolhaDaDirecao": "com histerese sobre o vetor normalizado do joystick (dirX, dirY): se a direção atual é lado, só sai dela se |dirY| > |dirX|*1.25 (vira frente se dirY>0, costas se dirY<0); se não é lado, vira lado se |dirX| > |dirY|*1.25, senão se |dirY| >= |dirX| vira frente (dirY>0) ou costas (dirY<0), senão mantém a direção atual. O lado (facing) só atualiza em direção lado com |dirX| > 0.2",
+      "parado": "frente: pose 0; lado: pose 6 (quadro de passagem do ciclo, espelhada conforme o lado); costas: pose 10. Parar mantém a direção que estava, sem virar para frente. Respiração sutil (scale/translate senoidal) é transform, não troca de pose",
+      "andar": "ciclo na ordem do conjunto (ex.: frente 1,2,3,4,1,...); stepIndex = floor(phase / (pi/2)), pose = conjunto[stepIndex % 4]; phase += dt * 9 * (velocidadeConfig/100) * moveFactor * speedFactor (cadência proporcional à velocidade real no chão)",
+      "agachar": "agachado parado: primeira pose do conjunto da direção (13/17/21); andando agachado: ordem de exibição [passo, passagem, passo oposto, passagem] = frente [14,15,16,15], lado [18,19,20,19], costas [22,23,24,23], com o mesmo stepIndex do andar. A pose agachada aparece quando crouchAmt > 0.5 (transição exponencial, tau 0.08s, com squash scaleY = 1 - 0.13*sin(pi*crouchAmt)); andando agachado moveFactor = 0.5 (metade da velocidade)",
+      "pular": "duração 0.62s (jumpT de 0 a 1); pose do conjunto da direção: jumpT < 0.36 subindo, < 0.64 topo, senão descendo; altura = sin(pi*jumpT), elevação do desenho = altura * charH * 0.34 (a sombra fica no chão, encolhendo/desbotando 1 - altura*0.45); poses de pulo desenhadas uniformemente 1.06x maiores (JUMP_SCALE), pivotando nos pés, sem squash; no ar mantém o moveFactor da decolagem",
+      "online": "o estado sincronizado carrega o índice exato da pose (0-33), mirror (+1/-1), jump e crouch (0-1), posição dos pés e velocidade; o outro aparelho desenha a mesma pose da folha do personagem/cabelo dele"
+    }
+  },
+  "mapa": {
+    "arquivo": "casa.webp",
+    "bytes": 630456,
+    "sha256": "6242dee7666103206332ff3cd225fc80e393fe882014f37f9a62046212573816",
+    "larguraPx": 2496,
+    "alturaPx": 3180,
+    "pxPorUnidadeDoMundo": 240,
+    "descricao": "Imagem única pré-renderizada da casa inteira (sala embaixo ocupando toda a largura, corredor de largura total acima dela estendendo-se para a esquerda além da cozinha, cozinha no canto superior direito; portas da sala e da cozinha alinhadas, de frente uma para a outra através do corredor). No jogo ela é movida como um todo pela câmera, sem redesenhar nada por quadro",
+    "mundo": {
+      "largura": 10.4,
+      "altura": 13.25,
+      "unidade": "unidades do mundo",
+      "origem": "canto superior esquerdo da imagem; x cresce para leste (direita), y cresce para o sul (baixo); a imagem cobre o mundo inteiro, incluindo a margem ao redor da casa"
+    },
+    "inicio": {
+      "x": 5.2,
+      "y": 10.59,
+      "descricao": "sobre o tapete da sala, ao sul da mesa de centro, de frente para a sala (direção inicial: frente)"
+    },
+    "salaDy": 5.44,
+    "salaDyDescricao": "a sala foi desenhada nas coordenadas originais e deslocada 5.44 para o sul para caber corredor e cozinha acima; os colisores da sala abaixo já estão nas coordenadas finais do mundo (deslocamento aplicado)",
+    "comodosInteriores": [
+      {
+        "nome": "cozinha",
+        "x": 4.9,
+        "y": 1.04,
+        "w": 4.46,
+        "h": 3.26
+      },
+      {
+        "nome": "corredor",
+        "x": 1.04,
+        "y": 4.64,
+        "w": 8.32,
+        "h": 1.5
+      },
+      {
+        "nome": "sala",
+        "x": 1.04,
+        "y": 6.48,
+        "w": 8.32,
+        "h": 5.72
+      }
+    ],
+    "portas": [
+      {
+        "nome": "porta da cozinha (na parede norte do corredor)",
+        "x": 7.0,
+        "y": 4.3,
+        "w": 1.2,
+        "h": 0.34,
+        "descricao": "vão livre na parede, sem colisor; liga corredor (y 4.64-6.14) à cozinha"
+      },
+      {
+        "nome": "porta da sala (na parede norte da sala)",
+        "x": 7.0,
+        "y": 6.14,
+        "w": 1.2,
+        "h": 0.34,
+        "descricao": "vão livre na parede, sem colisor; alinhada de frente para a porta da cozinha através do corredor; liga corredor à sala"
+      }
+    ],
+    "colisores": [
+      {
+        "rotulo": "parede norte da cozinha",
+        "tipo": "parede",
+        "x": 4.56,
+        "y": 0.7,
+        "w": 5.14,
+        "h": 0.34
+      },
+      {
+        "rotulo": "parede oeste da cozinha",
+        "tipo": "parede",
+        "x": 4.56,
+        "y": 0.7,
+        "w": 0.34,
+        "h": 3.94
+      },
+      {
+        "rotulo": "parede leste da cozinha e do corredor",
+        "tipo": "parede",
+        "x": 9.36,
+        "y": 0.7,
+        "w": 0.34,
+        "h": 5.78
+      },
+      {
+        "rotulo": "parede norte do corredor, trecho oeste da porta da cozinha",
+        "tipo": "parede",
+        "x": 0.7,
+        "y": 4.3,
+        "w": 6.3,
+        "h": 0.34
+      },
+      {
+        "rotulo": "parede norte do corredor, trecho leste da porta da cozinha",
+        "tipo": "parede",
+        "x": 8.2,
+        "y": 4.3,
+        "w": 1.5,
+        "h": 0.34
+      },
+      {
+        "rotulo": "parede do fundo oeste do corredor",
+        "tipo": "parede",
+        "x": 0.7,
+        "y": 4.3,
+        "w": 0.34,
+        "h": 2.18
+      },
+      {
+        "rotulo": "parede norte da sala, trecho oeste da porta da sala",
+        "tipo": "parede",
+        "x": 0.7,
+        "y": 6.14,
+        "w": 6.3,
+        "h": 0.34
+      },
+      {
+        "rotulo": "parede norte da sala, trecho leste da porta da sala",
+        "tipo": "parede",
+        "x": 8.2,
+        "y": 6.14,
+        "w": 1.5,
+        "h": 0.34
+      },
+      {
+        "rotulo": "parede sul da sala",
+        "tipo": "parede",
+        "x": 0.7,
+        "y": 12.2,
+        "w": 9.0,
+        "h": 0.34
+      },
+      {
+        "rotulo": "parede oeste da sala",
+        "tipo": "parede",
+        "x": 0.7,
+        "y": 6.14,
+        "w": 0.34,
+        "h": 6.4
+      },
+      {
+        "rotulo": "parede leste da sala",
+        "tipo": "parede",
+        "x": 9.36,
+        "y": 6.14,
+        "w": 0.34,
+        "h": 6.4
+      },
+      {
+        "rotulo": "despensa e bancada norte com pia e fogão",
+        "tipo": "movel",
+        "x": 4.9,
+        "y": 1.04,
+        "w": 3.72,
+        "h": 0.64
+      },
+      {
+        "rotulo": "geladeira, canto nordeste da cozinha",
+        "tipo": "movel",
+        "x": 8.62,
+        "y": 1.04,
+        "w": 0.74,
+        "h": 0.74
+      },
+      {
+        "rotulo": "bancada oeste com prateleiras",
+        "tipo": "movel",
+        "x": 4.9,
+        "y": 1.68,
+        "w": 0.6,
+        "h": 1.9
+      },
+      {
+        "rotulo": "mesa e cadeiras da cozinha",
+        "tipo": "movel",
+        "x": 5.72,
+        "y": 2.14,
+        "w": 1.92,
+        "h": 1.72
+      },
+      {
+        "rotulo": "planta, canto sudoeste da cozinha",
+        "tipo": "movel",
+        "x": 4.92,
+        "y": 3.65,
+        "w": 0.6,
+        "h": 0.6
+      },
+      {
+        "rotulo": "balde de esfregão",
+        "tipo": "movel",
+        "x": 5.58,
+        "y": 3.78,
+        "w": 0.42,
+        "h": 0.42
+      },
+      {
+        "rotulo": "caixotes, fundo oeste do corredor",
+        "tipo": "movel",
+        "x": 1.12,
+        "y": 4.76,
+        "w": 0.92,
+        "h": 0.92
+      },
+      {
+        "rotulo": "barril do corredor",
+        "tipo": "movel",
+        "x": 1.98,
+        "y": 5.58,
+        "w": 0.54,
+        "h": 0.54
+      },
+      {
+        "rotulo": "planta, fundo leste do corredor",
+        "tipo": "movel",
+        "x": 8.74,
+        "y": 5.12,
+        "w": 0.56,
+        "h": 0.56
+      },
+      {
+        "rotulo": "estante de livros, noroeste da sala",
+        "tipo": "movel",
+        "x": 1.25,
+        "y": 6.56,
+        "w": 1.9,
+        "h": 0.48
+      },
+      {
+        "rotulo": "lareira, norte da sala",
+        "tipo": "movel",
+        "x": 4.35,
+        "y": 6.56,
+        "w": 1.7,
+        "h": 0.62
+      },
+      {
+        "rotulo": "estante, parede leste da sala",
+        "tipo": "movel",
+        "x": 8.82,
+        "y": 6.74,
+        "w": 0.48,
+        "h": 2.1
+      },
+      {
+        "rotulo": "sofá, oeste da sala",
+        "tipo": "movel",
+        "x": 1.45,
+        "y": 7.79,
+        "w": 1.0,
+        "h": 2.9
+      },
+      {
+        "rotulo": "mesa de centro da sala",
+        "tipo": "movel",
+        "x": 3.85,
+        "y": 8.99,
+        "w": 1.35,
+        "h": 0.75
+      },
+      {
+        "rotulo": "poltrona, leste da sala",
+        "tipo": "movel",
+        "x": 6.35,
+        "y": 8.79,
+        "w": 1.05,
+        "h": 1.15
+      },
+      {
+        "rotulo": "mesinha com abajur, sudoeste da sala",
+        "tipo": "movel",
+        "x": 1.5,
+        "y": 10.94,
+        "w": 0.62,
+        "h": 0.62
+      },
+      {
+        "rotulo": "abajur de chão, nordeste da sala",
+        "tipo": "movel",
+        "x": 8.15,
+        "y": 6.79,
+        "w": 0.5,
+        "h": 0.5
+      },
+      {
+        "rotulo": "mesa redonda, sudeste da sala",
+        "tipo": "movel",
+        "x": 7.35,
+        "y": 10.59,
+        "w": 1.25,
+        "h": 1.15
+      },
+      {
+        "rotulo": "baú, parede sul da sala",
+        "tipo": "movel",
+        "x": 4.6,
+        "y": 11.56,
+        "w": 1.25,
+        "h": 0.55
+      },
+      {
+        "rotulo": "planta ao lado da lareira",
+        "tipo": "movel",
+        "x": 6.35,
+        "y": 6.74,
+        "w": 0.55,
+        "h": 0.55
+      },
+      {
+        "rotulo": "planta, sul da sala",
+        "tipo": "movel",
+        "x": 2.28,
+        "y": 11.26,
+        "w": 0.55,
+        "h": 0.55
+      },
+      {
+        "rotulo": "planta, parede leste da sala",
+        "tipo": "movel",
+        "x": 8.72,
+        "y": 9.79,
+        "w": 0.58,
+        "h": 0.58
+      }
+    ],
+    "colisao": {
+      "caixaDosPes": "retângulo centrado na posição dos pés, mais estreito que o desenho: meia-largura hw = charUnits * 0.11, meia-profundidade hd = charUnits * 0.055, onde charUnits = charH / unitPx (altura do personagem em unidades do mundo); escala com a configuração de tamanho",
+      "teste": "sobreposição AABB estrita da caixa dos pés com cada colisor: x-hw < r.x+r.w && x+hw > r.x && y-hd < r.y+r.h && y+hd > r.y",
+      "resolucao": "mover um eixo por vez (desliza ao longo das paredes), em 2 subpassos por quadro para não atravessar parede fina; se um redimensionamento deixar os pés dentro de parede, sair para o ponto livre mais próximo (anéis de 0.08 até 1.2, 16 direções)",
+      "paredesEPortas": "paredes e móveis bloqueiam; as portas são os vãos sem colisor listados em portas"
+    },
+    "camera": {
+      "alturaVisivelUnidades": 4.5,
+      "unitPx": "alturaDoPalcoPx / 4.5 (pixels por unidade do mundo); o mapa é desenhado com largura 10.4*unitPx e altura 13.25*unitPx, transladado por (-cam.x*unitPx, -cam.y*unitPx)",
+      "alvo": "cam = clamp(posicaoDosPes - tamanhoVisivel/2, 0, mundo - tamanhoVisivel) por eixo, com suavização exponencial tau 0.09s; pés na tela = ((x-cam.x)*unitPx, (y-cam.y)*unitPx)"
+    },
+    "tamanhoDoPersonagem": {
+      "config": "20 a 120 (%), padrão 100; a casa e os móveis são proporcionados ao personagem a 30% (cerca de 1 unidade de altura: 0.30 * 0.72 * 4.5 = 0.97)",
+      "charH": "min(clamp(220px, 72vmin, 384px) * (config/100), 88vmin)"
+    },
+    "movimento": {
+      "joystick": "magnitude <= 0.12 = parado; speedFactor = min(1, (magnitude-0.12)/0.88); andando se speedFactor > 0.03; vetor suavizado exponencialmente (tau 0.06s)",
+      "velocidadeNoChao": "2.34 * (velocidadeConfig/100) * moveFactor * speedFactor unidades do mundo por segundo (= 0.52 alturas de palco/s), mesma em todas as direções (vetor normalizado); velocidadeConfig de 50 a 200, padrão 100"
+    }
+  }
+}
