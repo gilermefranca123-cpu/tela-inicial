@@ -537,16 +537,31 @@ function layoutControls() {
   place($('crouchBtn'), settings.crouch, 80);
   place($('jumpBtn'), settings.jump, 80);
 }
+// Em retrato o palco gira 90° (paisagem virada): o delta do dedo vem em
+// coordenadas da tela e precisa virar coordenadas do jogo, senão o
+// personagem anda para o lado errado. Girado: direita do jogo é para
+// baixo na tela e baixo do jogo é para a esquerda na tela.
+function joyFromScreen(sx, sy, rotated) {
+  return rotated ? { x: sy, y: -sx } : { x: sx, y: sy };
+}
 function bindJoystick() {
   const joy = $('joy'), knob = $('joyKnob');
   let pid = null;
-  joy.addEventListener('pointerdown', (e) => { pid = e.pointerId; joy.setPointerCapture(pid); move(e); });
+  joy.addEventListener('pointerdown', (e) => {
+    if (pid !== null) return; // segundo dedo não rouba o joystick
+    pid = e.pointerId;
+    try { joy.setPointerCapture(pid); } catch {}
+    e.preventDefault(); move(e);
+  });
   joy.addEventListener('pointermove', (e) => { if (e.pointerId === pid) move(e); });
   const end = (e) => { if (e.pointerId === pid) { pid = null; joyVec.x = joyVec.y = 0; knob.style.transform = 'translate(-50%,-50%)'; } };
   joy.addEventListener('pointerup', end); joy.addEventListener('pointercancel', end);
+  joy.addEventListener('lostpointercapture', end);
   function move(e) {
     const r = joy.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    let dx = (e.clientX - cx) / (r.width / 2), dy = (e.clientY - cy) / (r.height / 2);
+    const rotated = matchMedia('(orientation: portrait)').matches;
+    const v = joyFromScreen(e.clientX - cx, e.clientY - cy, rotated);
+    let dx = v.x / (r.width / 2), dy = v.y / (r.height / 2);
     const len = Math.hypot(dx, dy); if (len > 1) { dx /= len; dy /= len; }
     joyVec.x = dx; joyVec.y = dy;
     knob.style.transform = `translate(calc(-50% + ${dx * r.width / 4}px), calc(-50% + ${dy * r.height / 4}px))`;
