@@ -51,12 +51,13 @@ function sanitizePlayer(p, fallbackId) {
   return {
     id: str(p && p.id, fallbackId, 64),
     name: str(p && p.name, 'Gregory', 24),
-    character: str(p && p.character, 'personagem-1', 32),
-    hair: str(p && p.hair, 'cabelo-1', 32),
-    // Roupas do Gregory (cliente antigo não manda: fica a original).
-    top: ['blusa-1', 'blusa-2', 'blusa-3'].includes(p && p.top) ? p.top : 'blusa-1',
-    pants: ['calca-1', 'calca-2', 'calca-3'].includes(p && p.pants) ? p.pants : 'calca-1',
-    shoes: ['sapato-1', 'sapato-2', 'sapato-3'].includes(p && p.shoes) ? p.shoes : 'sapato-1',
+    character: /^personagem-[1-8]$/.test(p && p.character) ? p.character : 'personagem-1',
+    hair: ['cabelo-1', 'cabelo-2', 'cabelo-3', 'cabelo-4'].includes(p && p.hair) ? p.hair : 'cabelo-1',
+    // Modificações de todos os personagens, 4 opções por item
+    // (cliente antigo não manda: fica a original).
+    top: ['blusa-1', 'blusa-2', 'blusa-3', 'blusa-4'].includes(p && p.top) ? p.top : 'blusa-1',
+    pants: ['calca-1', 'calca-2', 'calca-3', 'calca-4'].includes(p && p.pants) ? p.pants : 'calca-1',
+    shoes: ['sapato-1', 'sapato-2', 'sapato-3', 'sapato-4'].includes(p && p.shoes) ? p.shoes : 'sapato-1',
     state: null,
     lastSeq: -1,
     lastStateAt: 0,
