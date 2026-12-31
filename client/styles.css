@@ -5,12 +5,16 @@ html,body{margin:0;height:100%;background:#0d1117;color:#eee;font-family:system-
 section{position:absolute;inset:0}
 button{font:inherit;color:#eee;background:#2a3442;border:1px solid #46536a;border-radius:999px;padding:.7em 1.4em}
 button:active{filter:brightness(1.25)}
-#menuCenter{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center}
+/* A camada central cobre a tela para centrar Jogar/Jogar online, mas não
+   pode roubar o toque do avatar (canto superior esquerdo) nem da
+   engrenagem (canto superior direito): só os botões dela recebem toque. */
+#menuCenter{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;pointer-events:none}
+#menuCenter button{pointer-events:auto}
 #playBtn{background:#4a90e2;font-size:1.5rem;padding:.7em 2.6em}
-#avatarBtn{position:absolute;top:14px;left:14px;width:64px;height:64px;border-radius:50%;padding:0;overflow:hidden;background:#1d2634}
+#avatarBtn{position:absolute;top:14px;left:14px;width:64px;height:64px;border-radius:50%;padding:0;overflow:hidden;background:#1d2634;z-index:2}
 #avatarFace{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-#avatarName{position:absolute;top:84px;left:14px;width:64px;text-align:center;font-size:.85rem;text-shadow:0 1px 3px #000}
-#gearBtn{position:absolute;top:14px;right:14px;width:56px;height:56px;border-radius:50%;font-size:1.4rem}
+#avatarName{position:absolute;top:84px;left:14px;width:64px;text-align:center;font-size:.85rem;text-shadow:0 1px 3px #000;pointer-events:none;z-index:2}
+#gearBtn{position:absolute;top:14px;right:14px;width:56px;height:56px;border-radius:50%;font-size:1.4rem;z-index:2}
 #charPanel,#onlinePanel,#settingsPanel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,26,34,.96);border:1px solid #46536a;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;max-height:92%;overflow:auto;min-width:min(440px,92%);z-index:5}
 [hidden]{display:none!important}
 .slots{display:flex;gap:10px;justify-content:center}

@@ -1,6 +1,6 @@
 // Atualização simples: ao abrir com internet, busca a versão nova;
 // sem internet, abre a última guardada. O jogo online sempre usa a rede.
-const CACHE = 'tela-inicial-v3';
+const CACHE = 'tela-inicial-v4';
 const ASSETS = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icon.svg',
   'assets/assets.json', 'assets/casa.webp',
   'assets/thumbs/gregory-preso.webp', 'assets/thumbs/gregory-curto.webp',
