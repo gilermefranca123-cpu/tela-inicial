@@ -188,11 +188,21 @@ wss.on('connection', (ws) => {
         if (!Number.isFinite(seq) || seq <= player.lastSeq) return; // atrasado não sobrescreve
         player.lastSeq = seq;
         player.lastStateAt = now;
+        // Repassa a pose EXATA que o cliente desenha (índice na folha,
+        // espelho, pulo, agachamento): sem isso o outro aparelho só via
+        // o personagem parado de frente na reserva.
+        const num = (v, a, b, d) => {
+          const n = Number(v);
+          return Number.isFinite(n) ? Math.min(b, Math.max(a, n)) : d;
+        };
         player.state = {
           seq, sentAt: Number(msg.sentAt) || now,
           x: +msg.x || 0, y: +msg.y || 0,
-          dir: typeof msg.dir === 'string' ? msg.dir.slice(0, 8) : 'down',
-          pose: typeof msg.pose === 'string' ? msg.pose.slice(0, 16) : 'idle',
+          poseIdx: Math.round(num(msg.poseIdx, 0, 33, 0)),
+          mirror: msg.mirror === -1 ? -1 : 1,
+          jumpH: num(msg.jumpH, 0, 1, 0),
+          crouchAmt: num(msg.crouchAmt, 0, 1, 0),
+          size: num(msg.size, 20, 120, 35),
           character: player.character, hair: player.hair, name: player.name,
         };
         broadcast(player.room, { type: 'state', id: player.id, state: player.state }, player.id);
