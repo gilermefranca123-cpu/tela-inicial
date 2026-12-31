@@ -1,0 +1,17 @@
+{
+  "name": "tela-inicial-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tela Inicial — servidor de jogo dedicado + pacote instalável (PWA) com arte final",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node test/server.test.js && node test/art.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "8.23.4"
+  }
+}

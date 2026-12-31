@@ -1,0 +1,10 @@
+# Hospedagem no Render (opção gratuita pra começar).
+# O Daniel cria a conta e conecta este projeto; nenhum segredo vai aqui.
+services:
+  - type: web
+    name: tela-inicial
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
