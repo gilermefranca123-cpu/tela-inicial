@@ -32,6 +32,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / 'client' / 'assets'
@@ -136,7 +137,9 @@ GREGORY_FRAC = [0.34, 0.34, 0.58, 0.58]
 # aprovadas; conferido na revisão visual com cor diagnóstica).
 # slug -> {blusa destino (1-4): blusa fonte da máscara (1-4)}
 MASK_SOURCE = {
-    'gregory': {3: 2}, 'jinx': {1: 2, 3: 2}, 'bartolomeu': {3: 1},
+    # Bartolomeu blusa 2 (vinha) e 3 (marrom): cor da jaqueta perto
+    # da calça marrom, máscara vem da blusa 1 (verde-azulada).
+    'gregory': {3: 2}, 'jinx': {1: 2, 3: 2}, 'bartolomeu': {2: 1, 3: 1},
     'ekko': {4: 1}, 'miracula': {3: 2}, 'valeria': {2: 1, 4: 1},
     'serena': {4: 2}, 'dante': {2: 1, 3: 1},
 }
@@ -157,6 +160,181 @@ def make_thumb(sheet_path, out_path):
     proc.resize_rgba(crop, (150, 190)).save(out_path, 'WEBP', quality=92, method=6)
 
 
+def fix_pants_mask(slug, cell, cell_mask, idx, pal, top_key):
+    """Corrige a calça do Bartolomeu/Ekko (bug relatado pelo Daniel).
+
+    A zona fixa de cintura/bota cortava a calça numa linha reta no
+    agachado/pulo (cintura da calça acima da zona) e no tornozelo do
+    Ekko (calça desce até o tênis), deixando pedaço na cor original.
+    Aqui a máscara cresce a partir da calça já detectada só por
+    pixels da cor da calça daquela folha, sem entrar em pele, rosto,
+    cabelo ou casaco, e componentes soltos na manga/punho saem.
+    """
+    if slug not in ('bartolomeu', 'ekko'):
+        return cell_mask
+    a = np.asarray(cell).astype(np.float64)
+    rgb, alpha = a[..., :3], a[..., 3]
+    H, W = alpha.shape
+    h, s, v = gm.hsv(rgb)
+    ys, xs = np.mgrid[0:H, 0:W]
+    opaque = alpha > 20
+    rows = np.where(opaque.any(axis=1))[0]
+    cols = np.where(opaque.any(axis=0))[0]
+    y0, y1, x0, x1 = rows[0], rows[-1] + 1, cols[0], cols[-1] + 1
+    bh, bw = y1 - y0, x1 - x0
+    wf, bf = gm.waist_boot(idx)
+    waist, boot = y0 + wf * bh, y0 + bf * bh
+    dirn = gm.direction(idx)
+    skin_all = rng(h, s, v, 5, 48, 0.14, 0.9, 0.14, 1) & \
+        (rgb[..., 0] > rgb[..., 1]) & (rgb[..., 1] >= rgb[..., 2] - 6)
+    if slug == 'bartolomeu':
+        skin_strong = skin_all & (v >= 0.34) & (s <= 0.72) & \
+            ((rgb[..., 0] - rgb[..., 2]) >= 24)
+    else:
+        skin_strong = skin_all & (v >= 0.42) & (s <= 0.68)
+    top_pred = pal[top_key](h, s, v)
+    pants = cell_mask == 180
+    shoes = cell_mask == 240
+
+    def drop_bad(p):
+        # Pontinhos e punho/manga tingidos: componente pequeno ou
+        # lateral de frente/costas que não encosta no centro da calça.
+        labels, n = ndimage.label(p, np.ones((3, 3)))
+        if not n:
+            return p
+        sizes = np.bincount(labels.ravel())
+        drop = []
+        for i in range(1, n + 1):
+            comp = labels == i
+            yy, xx = np.where(comp)
+            lateral = dirn != 'side' and (
+                xx.mean() < x0 + 0.17 * bw or xx.mean() > x1 - 0.17 * bw)
+            central = ((xx > x0 + 0.33 * bw) & (xx < x1 - 0.33 * bw)).any()
+            if sizes[i] < 250 or (lateral and not central
+                                  and yy.max() < boot + 0.02 * bh):
+                drop.append(i)
+        return p & ~np.isin(labels, drop) if drop else p
+
+    pants = drop_bad(pants)
+    # Zonas de mão (mesmas elipses do gerar-mascaras): pele ali nunca
+    # é calça, mesmo com a mão encostada na coxa.
+    cx = (x0 + x1) / 2
+
+    def ellipse(ex, ey, rx, ry):
+        return (((xs - ex) / max(10, rx)) ** 2 +
+                ((ys - ey) / max(10, ry)) ** 2) < 1
+    if dirn == 'side':
+        # Agachado de lado a mão desce até a coxa; em pé/pulo a zona
+        # maior comeria camisa/coxa.
+        cy, ry = (waist + 0.08 * bh, 0.12 * bh) if 13 <= idx <= 24 \
+            else (waist + 0.04 * bh, 0.09 * bh)
+        hand_zone = ellipse(x0 + 0.13 * bw, y0 + 0.17 * bh,
+                            0.2 * bw, 0.11 * bh)
+        if idx <= 24:  # no pulo a mão está longe da calça
+            hand_zone |= ellipse(cx + 0.18 * bw, cy, 0.14 * bw, ry) | \
+                ellipse(x0 + 0.08 * bw, waist + 0.05 * bh, 0.12 * bw, 0.1 * bh)
+    elif idx > 24:
+        hand_zone = np.zeros_like(opaque)
+    else:
+        hand_zone = ellipse(x0 + 0.07 * bw, waist + 0.09 * bh,
+                            0.15 * bw, 0.12 * bh) | \
+            ellipse(x1 - 0.07 * bw, waist + 0.09 * bh, 0.15 * bw, 0.12 * bh)
+    hand_skin = rng(h, s, v, 5, 48, 0.05, 0.9, 0.18, 1) & \
+        (rgb[..., 0] >= rgb[..., 1]) & (rgb[..., 1] >= rgb[..., 2] - 10)
+    edge_hand = hand_skin & hand_zone
+    pants = pants & ~edge_hand
+
+    up = 0.05 if idx <= 12 else 0.16 if idx <= 24 else 0.14
+    down = 0.13 if slug == 'ekko' else 0.03
+    zone = (ys >= waist - up * bh) & (ys < boot + down * bh)
+    if slug == 'bartolomeu':
+        # Tecido marrom da calça; fora a camisa mostarda e a pele.
+        cand = rng(h, s, v, 8, 46, 0.18, 1, 0.06, 0.92) & \
+            ~rng(h, s, v, 44, 60, 0.45, 1, 0.4, 1) & \
+            (rgb[..., 0] >= rgb[..., 1]) & (rgb[..., 1] >= rgb[..., 2] - 10) & \
+            (rgb[..., 0] < 1.9 * rgb[..., 1] + 20)  # fora o vermelho vinha
+    else:
+        # Só o jeans azul: escuro genérico pegava barra de jaqueta e
+        # camiseta. A sombra da calça é azulada e entra; o resto do
+        # buraco fechado é preenchido mais abaixo.
+        cand = rng(h, s, v, 190, 265, 0.10, 1, 0.04, 0.85)
+    # Pele clara bloqueia o crescimento (mão do Bartolomeu tem a cor
+    # da calça); o brilho da calça que ficar de fora é buraco fechado
+    # e entra no preenchimento, menos nas zonas de mão.
+    if slug == 'bartolomeu':
+        # Só nas laterais: no centro, pele clara é brilho da calça
+        # (pedaço marrom na coxa) e a mão já está na zona de mão.
+        skin_block = skin_all & (v >= 0.30) & (s <= 0.70) & \
+            ((rgb[..., 0] - rgb[..., 2]) >= 18) & \
+            ((xs < x0 + 0.18 * bw) | (xs > x1 - 0.18 * bw))
+    else:
+        skin_block = skin_strong
+    cand = opaque & zone & cand & ~skin_block & ~edge_hand & \
+        ~top_pred & ~pants
+    # A calça só toma do sapato a barra na cor forte da calça; sapato
+    # azulado/marrom escuro continua sapato.
+    if slug == 'ekko':
+        strong = rng(h, s, v, 190, 265, 0.25, 1, 0.04, 0.85)
+    else:
+        strong = v >= 0.35
+    cand = cand & ~(shoes & (ys >= boot) & ~strong)
+    # Cresce encostando na calça (até 5px, para atravessar o contorno
+    # escuro do cinto): não pula para manga, mão ou fundo.
+    labels, n = ndimage.label(cand, np.ones((3, 3)))
+    if n:
+        near = ndimage.binary_dilation(pants, np.ones((3, 3)),
+                                       iterations=5)
+        keep = np.unique(labels[near & cand])
+        keep = keep[keep > 0]
+        if len(keep):
+            pants = pants | np.isin(labels, keep)
+    pants = drop_bad(pants)
+    # Buraco fechado dentro da calça (pedaço na cor original no meio
+    # da coxa) entra, sem invadir pele.
+    holes = ndimage.binary_fill_holes(pants) & ~pants & opaque & \
+        zone & ~edge_hand & ~top_pred
+    pants |= holes
+    pants = pants & ~edge_hand
+    # Ponta da jaqueta na lateral, na cor da blusa, não é calça.
+    pants = pants & ~(top_pred & (ys < waist + 0.08 * bh) &
+                      ((xs < x0 + 0.38 * bw) | (xs > x1 - 0.38 * bw)))
+    # A pintura não sobe além da calça (bug relatado pelo Daniel):
+    # a zona da cintura cortava reto e pegava a camisa (mostarda do
+    # Bartolomeu, cinza do Ekko), a barra do casaco e o cinto/bolsos
+    # do Bartolomeu. Na faixa do topo, só fica pixel da cor real da
+    # calça daquela folha (mais a fresta de contorno encostada nela);
+    # o contorno da calça passa a seguir o desenho, não a linha reta.
+    if slug == 'bartolomeu':
+        # Calça marrom clara; fora camisa mostarda (clara e saturada),
+        # cinto/bolsos de couro (escuros e saturados) e pele.
+        strict = rng(h, s, v, 14, 44, 0.10, 0.58, 0.16, 0.72) & \
+            (rgb[..., 0] >= rgb[..., 1]) & (rgb[..., 1] >= rgb[..., 2])
+    else:
+        # Jeans azul; fora camisa cinza (sem saturação) e jaqueta roxa.
+        strict = rng(h, s, v, 190, 262, 0.16, 1, 0.04, 0.85) & \
+            (rgb[..., 2] >= rgb[..., 1] + 4)
+    strict = opaque & strict & ~edge_hand
+    near_strict = ndimage.binary_dilation(strict, np.ones((3, 3)),
+                                          iterations=2)
+    top_band = ys < waist + 0.14 * bh
+    pants = pants & ~(top_band & ~near_strict)
+    # A barra da calça que a máscara antiga chamou de sapato volta
+    # para a calça; o resto do sapato fica, com buracos fechados.
+    shoes = shoes & ~pants
+    shoe_holes = ndimage.binary_fill_holes(shoes) & ~shoes & opaque & \
+        ~pants & ~skin_strong & (ys >= boot - 0.08 * bh)
+    labels, n = ndimage.label(shoe_holes, np.ones((3, 3)))
+    if n:
+        sizes = np.bincount(labels.ravel())
+        small = [i for i in range(1, n + 1) if sizes[i] <= 900]
+        if small:
+            shoes |= np.isin(labels, small)
+    out = np.where((cell_mask == 180) | (cell_mask == 240), 0, cell_mask)
+    out[pants] = 180
+    out[shoes] = 240
+    return out
+
+
 def build_mask(slug, hair_i, top_i, sheet_path, hair_pred, top_pred,
                top_key, protect_hair, hair_frac):
     pal = dict(palettes[slug])
@@ -173,6 +351,7 @@ def build_mask(slug, hair_i, top_i, sheet_path, hair_pred, top_pred,
         cell = sheet.crop((ox, oy, ox + CELL_W, oy + CELL_H))
         cell_mask = gm.mask_cell(cell, idx, pal, top_key, protect_hair,
                                  slug, name)
+        cell_mask = fix_pants_mask(slug, cell, cell_mask, idx, pal, top_key)
         # Só calça/sapato: cabelo (60) e blusa (120) são arte desenhada.
         mask[oy:oy + CELL_H, ox:ox + CELL_W] = np.where(
             (cell_mask == 180) | (cell_mask == 240), cell_mask, 0)
