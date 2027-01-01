@@ -1,997 +1,2328 @@
 {
-  "versao": 1,
-  "descricao": "Arte final do jogo Tela Inicial exportada para a versão baixável: folhas de poses originais (copiadas sem recriar, conferir pelo sha256), mapa da casa em imagem única pré-renderizada e a geometria exata usada no jogo (poses, mundo, início, portas e colisores).",
-  "folhasDePoses": [
-    {
-      "personagemId": "personagem-1",
-      "personagem": "Gregory",
-      "cabeloId": "cabelo-1",
-      "cabelo": "Preso",
-      "arquivo": "character-sheet.webp",
-      "bytes": 675862,
-      "sha256": "27ed3a975e6bf257f25a5150452b54470378771cd769fed4d655c160995bc319",
-      "larguraPx": 2460,
-      "alturaPx": 2280
-    },
-    {
-      "personagemId": "personagem-1",
-      "personagem": "Gregory",
-      "cabeloId": "cabelo-2",
-      "cabelo": "Curto",
-      "arquivo": "character-hair2-sheet.webp",
-      "bytes": 418246,
-      "sha256": "2959617008d9ea09b36e7df677fef31bcda690c4be178a4e4f93bf2f609f44db",
-      "larguraPx": 2460,
-      "alturaPx": 2280
-    },
-    {
-      "personagemId": "personagem-1",
-      "personagem": "Gregory",
-      "cabeloId": "cabelo-3",
-      "cabelo": "Solto",
-      "arquivo": "character-hair3-sheet.webp",
-      "bytes": 484440,
-      "sha256": "8ee78efa68b00a3554e4d484ad97cab5249680ebe627e51430f4402410dea44f",
-      "larguraPx": 2460,
-      "alturaPx": 2280
-    },
-    {
-      "personagemId": "personagem-2",
-      "personagem": "Jinx",
-      "cabeloId": null,
-      "cabelo": null,
-      "arquivo": "character2-sheet.webp",
-      "bytes": 510524,
-      "sha256": "28bf29f1db0f1b3ae026e62c9fde7ab6faa4b6f916e5eed3a712e15977532b48",
-      "larguraPx": 2460,
-      "alturaPx": 2280
-    },
-    {
-      "personagemId": "personagem-3",
-      "personagem": "Bartolomeu",
-      "cabeloId": null,
-      "cabelo": null,
-      "arquivo": "character3-sheet.webp",
-      "bytes": 475906,
-      "sha256": "ed023ccb8c1b8287f7985d6bbaa38d2cbf0877c4ee1372ecbbfeda11b36778df",
-      "larguraPx": 2460,
-      "alturaPx": 2280
-    },
-    {
-      "personagemId": "personagem-4",
-      "personagem": "Ekko",
-      "cabeloId": null,
-      "cabelo": null,
-      "arquivo": "character4-sheet.webp",
-      "bytes": 514102,
-      "sha256": "2fc395e9b60b5dc9802d8441a049273dbdea3d1e7ce55560c8a0399942f7cd78",
-      "larguraPx": 2460,
-      "alturaPx": 2280
-    },
-    {
-      "personagemId": "personagem-5",
-      "personagem": "Miracula",
-      "cabeloId": null,
-      "cabelo": null,
-      "arquivo": "character5-sheet.webp",
-      "bytes": 575294,
-      "sha256": "8ee1494c0e694c4fbd6c3cc32f62c7964a5ab9dd737880193e120d38846bd417",
-      "larguraPx": 2460,
-      "alturaPx": 2280
-    }
-  ],
-  "folha": {
-    "grade": {
-      "colunas": 6,
-      "linhas": 6,
-      "celulaLarguraPx": 410,
-      "celulaAlturaPx": 380,
-      "larguraPx": 2460,
-      "alturaPx": 2280,
-      "totalDePoses": 34,
-      "celulasVazias": [
-        34,
-        35
-      ],
-      "ordem": "linha a linha, da esquerda para a direita, de cima para baixo; coluna = indice % 6, linha = floor(indice / 6); recorte em px = (coluna*410, linha*380, 410, 380)"
-    },
-    "ancora": "pés na borda inferior da célula em todas as poses; quadros normais centrados na célula, quadros de pulo (mais largos, braços abertos) preenchendo a célula",
-    "desenhoNoJogo": {
-      "caixaDoPersonagem": "altura = charH (ver tamanhoDoPersonagem), largura = charH * 500/760; a caixa fica de pé sobre o ponto dos pés (centro inferior da caixa = posição dos pés na tela)",
-      "caixaDaFolha": "altura = charH, proporção 820/760 (= célula 410/380), centrada horizontalmente na caixa do personagem, pés na borda inferior",
-      "css": "background-size: 600% 600%; background-position: (coluna*20)% (linha*20)%; trocar de pose é só mover o background-position de um único elemento",
-      "sistemaAntBug": "uma única folha por personagem/variante, carregada e decodificada uma vez (prévia atrás do menu só da selecionada), conferida pose a pose na tela de carregamento e nunca trocada, redesenhada ou liberada durante a partida; sem camadas de desenho"
-    },
-    "conjuntos": {
-      "paradoFrente": [
-        0
-      ],
-      "andarFrente": [
-        1,
-        2,
-        3,
-        4
-      ],
-      "andarLado": [
-        5,
-        6,
-        7,
-        8
-      ],
-      "andarCostas": [
-        9,
-        10,
-        11,
-        12
-      ],
-      "agacharFrente": [
-        13,
-        14,
-        15,
-        16
-      ],
-      "agacharLado": [
-        17,
-        18,
-        19,
-        20
-      ],
-      "agacharCostas": [
-        21,
-        22,
-        23,
-        24
-      ],
-      "pularFrente": [
-        25,
-        26,
-        27
-      ],
-      "pularLado": [
-        28,
-        29,
-        30
-      ],
-      "pularCostas": [
-        31,
-        32,
-        33
-      ]
-    },
-    "poses": [
-      {
-        "indice": 0,
-        "conjunto": "parado",
-        "direcao": "frente",
-        "papel": "parado de frente (idle)",
-        "coluna": 0,
-        "linha": 0,
-        "recortePx": {
-          "x": 0,
-          "y": 0,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 1,
-        "conjunto": "andar",
-        "direcao": "frente",
-        "papel": "quadro 1 do ciclo de andar de frente",
-        "coluna": 1,
-        "linha": 0,
-        "recortePx": {
-          "x": 410,
-          "y": 0,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 2,
-        "conjunto": "andar",
-        "direcao": "frente",
-        "papel": "quadro 2 do ciclo de andar de frente",
-        "coluna": 2,
-        "linha": 0,
-        "recortePx": {
-          "x": 820,
-          "y": 0,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 3,
-        "conjunto": "andar",
-        "direcao": "frente",
-        "papel": "quadro 3 do ciclo de andar de frente",
-        "coluna": 3,
-        "linha": 0,
-        "recortePx": {
-          "x": 1230,
-          "y": 0,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 4,
-        "conjunto": "andar",
-        "direcao": "frente",
-        "papel": "quadro 4 do ciclo de andar de frente",
-        "coluna": 4,
-        "linha": 0,
-        "recortePx": {
-          "x": 1640,
-          "y": 0,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 5,
-        "conjunto": "andar",
-        "direcao": "lado",
-        "papel": "quadro 1 do ciclo de andar de lado",
-        "coluna": 5,
-        "linha": 0,
-        "recortePx": {
-          "x": 2050,
-          "y": 0,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 6,
-        "conjunto": "andar",
-        "direcao": "lado",
-        "papel": "quadro 2 do ciclo de andar de lado",
-        "coluna": 0,
-        "linha": 1,
-        "recortePx": {
-          "x": 0,
-          "y": 380,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 7,
-        "conjunto": "andar",
-        "direcao": "lado",
-        "papel": "quadro 3 do ciclo de andar de lado",
-        "coluna": 1,
-        "linha": 1,
-        "recortePx": {
-          "x": 410,
-          "y": 380,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 8,
-        "conjunto": "andar",
-        "direcao": "lado",
-        "papel": "quadro 4 do ciclo de andar de lado",
-        "coluna": 2,
-        "linha": 1,
-        "recortePx": {
-          "x": 820,
-          "y": 380,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 9,
-        "conjunto": "andar",
-        "direcao": "costas",
-        "papel": "quadro 1 do ciclo de andar de costas",
-        "coluna": 3,
-        "linha": 1,
-        "recortePx": {
-          "x": 1230,
-          "y": 380,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 10,
-        "conjunto": "andar",
-        "direcao": "costas",
-        "papel": "quadro 2 do ciclo de andar de costas",
-        "coluna": 4,
-        "linha": 1,
-        "recortePx": {
-          "x": 1640,
-          "y": 380,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 11,
-        "conjunto": "andar",
-        "direcao": "costas",
-        "papel": "quadro 3 do ciclo de andar de costas",
-        "coluna": 5,
-        "linha": 1,
-        "recortePx": {
-          "x": 2050,
-          "y": 380,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 12,
-        "conjunto": "andar",
-        "direcao": "costas",
-        "papel": "quadro 4 do ciclo de andar de costas",
-        "coluna": 0,
-        "linha": 2,
-        "recortePx": {
-          "x": 0,
-          "y": 760,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 13,
-        "conjunto": "agachar",
-        "direcao": "frente",
-        "papel": "agachado parado de frente",
-        "coluna": 1,
-        "linha": 2,
-        "recortePx": {
-          "x": 410,
-          "y": 760,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 14,
-        "conjunto": "agachar",
-        "direcao": "frente",
-        "papel": "passo agachado de frente",
-        "coluna": 2,
-        "linha": 2,
-        "recortePx": {
-          "x": 820,
-          "y": 760,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 15,
-        "conjunto": "agachar",
-        "direcao": "frente",
-        "papel": "passagem agachado de frente",
-        "coluna": 3,
-        "linha": 2,
-        "recortePx": {
-          "x": 1230,
-          "y": 760,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 16,
-        "conjunto": "agachar",
-        "direcao": "frente",
-        "papel": "passo oposto agachado de frente",
-        "coluna": 4,
-        "linha": 2,
-        "recortePx": {
-          "x": 1640,
-          "y": 760,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 17,
-        "conjunto": "agachar",
-        "direcao": "lado",
-        "papel": "agachado parado de lado",
-        "coluna": 5,
-        "linha": 2,
-        "recortePx": {
-          "x": 2050,
-          "y": 760,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 18,
-        "conjunto": "agachar",
-        "direcao": "lado",
-        "papel": "passo agachado de lado",
-        "coluna": 0,
-        "linha": 3,
-        "recortePx": {
-          "x": 0,
-          "y": 1140,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 19,
-        "conjunto": "agachar",
-        "direcao": "lado",
-        "papel": "passagem agachado de lado",
-        "coluna": 1,
-        "linha": 3,
-        "recortePx": {
-          "x": 410,
-          "y": 1140,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 20,
-        "conjunto": "agachar",
-        "direcao": "lado",
-        "papel": "passo oposto agachado de lado",
-        "coluna": 2,
-        "linha": 3,
-        "recortePx": {
-          "x": 820,
-          "y": 1140,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 21,
-        "conjunto": "agachar",
-        "direcao": "costas",
-        "papel": "agachado parado de costas",
-        "coluna": 3,
-        "linha": 3,
-        "recortePx": {
-          "x": 1230,
-          "y": 1140,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 22,
-        "conjunto": "agachar",
-        "direcao": "costas",
-        "papel": "passo agachado de costas",
-        "coluna": 4,
-        "linha": 3,
-        "recortePx": {
-          "x": 1640,
-          "y": 1140,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 23,
-        "conjunto": "agachar",
-        "direcao": "costas",
-        "papel": "passagem agachado de costas",
-        "coluna": 5,
-        "linha": 3,
-        "recortePx": {
-          "x": 2050,
-          "y": 1140,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 24,
-        "conjunto": "agachar",
-        "direcao": "costas",
-        "papel": "passo oposto agachado de costas",
-        "coluna": 0,
-        "linha": 4,
-        "recortePx": {
-          "x": 0,
-          "y": 1520,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 25,
-        "conjunto": "pular",
-        "direcao": "frente",
-        "papel": "subindo de frente",
-        "coluna": 1,
-        "linha": 4,
-        "recortePx": {
-          "x": 410,
-          "y": 1520,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 26,
-        "conjunto": "pular",
-        "direcao": "frente",
-        "papel": "topo do pulo de frente",
-        "coluna": 2,
-        "linha": 4,
-        "recortePx": {
-          "x": 820,
-          "y": 1520,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 27,
-        "conjunto": "pular",
-        "direcao": "frente",
-        "papel": "descendo de frente",
-        "coluna": 3,
-        "linha": 4,
-        "recortePx": {
-          "x": 1230,
-          "y": 1520,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 28,
-        "conjunto": "pular",
-        "direcao": "lado",
-        "papel": "subindo de lado",
-        "coluna": 4,
-        "linha": 4,
-        "recortePx": {
-          "x": 1640,
-          "y": 1520,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 29,
-        "conjunto": "pular",
-        "direcao": "lado",
-        "papel": "topo do pulo de lado",
-        "coluna": 5,
-        "linha": 4,
-        "recortePx": {
-          "x": 2050,
-          "y": 1520,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 30,
-        "conjunto": "pular",
-        "direcao": "lado",
-        "papel": "descendo de lado",
-        "coluna": 0,
-        "linha": 5,
-        "recortePx": {
-          "x": 0,
-          "y": 1900,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 31,
-        "conjunto": "pular",
-        "direcao": "costas",
-        "papel": "subindo de costas",
-        "coluna": 1,
-        "linha": 5,
-        "recortePx": {
-          "x": 410,
-          "y": 1900,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 32,
-        "conjunto": "pular",
-        "direcao": "costas",
-        "papel": "topo do pulo de costas",
-        "coluna": 2,
-        "linha": 5,
-        "recortePx": {
-          "x": 820,
-          "y": 1900,
-          "w": 410,
-          "h": 380
-        }
-      },
-      {
-        "indice": 33,
-        "conjunto": "pular",
-        "direcao": "costas",
-        "papel": "descendo de costas",
-        "coluna": 3,
-        "linha": 5,
-        "recortePx": {
-          "x": 1230,
-          "y": 1900,
-          "w": 410,
-          "h": 380
-        }
-      }
-    ],
-    "regrasDeUso": {
-      "direcoes": "frente = andando para o sul (descendo, y cresce); costas = norte (subindo); lado = leste/oeste, com espelhamento horizontal (scaleX = +1 para leste, -1 para oeste; frente/costas sempre scaleX = +1)",
-      "escolhaDaDirecao": "com histerese sobre o vetor normalizado do joystick (dirX, dirY): se a direção atual é lado, só sai dela se |dirY| > |dirX|*1.25 (vira frente se dirY>0, costas se dirY<0); se não é lado, vira lado se |dirX| > |dirY|*1.25, senão se |dirY| >= |dirX| vira frente (dirY>0) ou costas (dirY<0), senão mantém a direção atual. O lado (facing) só atualiza em direção lado com |dirX| > 0.2",
-      "parado": "frente: pose 0; lado: pose 6 (quadro de passagem do ciclo, espelhada conforme o lado); costas: pose 10. Parar mantém a direção que estava, sem virar para frente. Respiração sutil (scale/translate senoidal) é transform, não troca de pose",
-      "andar": "ciclo na ordem do conjunto (ex.: frente 1,2,3,4,1,...); stepIndex = floor(phase / (pi/2)), pose = conjunto[stepIndex % 4]; phase += dt * 9 * (velocidadeConfig/100) * moveFactor * speedFactor (cadência proporcional à velocidade real no chão)",
-      "agachar": "agachado parado: primeira pose do conjunto da direção (13/17/21); andando agachado: ordem de exibição [passo, passagem, passo oposto, passagem] = frente [14,15,16,15], lado [18,19,20,19], costas [22,23,24,23], com o mesmo stepIndex do andar. A pose agachada aparece quando crouchAmt > 0.5 (transição exponencial, tau 0.08s, com squash scaleY = 1 - 0.13*sin(pi*crouchAmt)); andando agachado moveFactor = 0.5 (metade da velocidade)",
-      "pular": "duração 0.62s (jumpT de 0 a 1); pose do conjunto da direção: jumpT < 0.36 subindo, < 0.64 topo, senão descendo; altura = sin(pi*jumpT), elevação do desenho = altura * charH * 0.34 (a sombra fica no chão, encolhendo/desbotando 1 - altura*0.45); poses de pulo desenhadas uniformemente 1.06x maiores (JUMP_SCALE), pivotando nos pés, sem squash; no ar mantém o moveFactor da decolagem",
-      "online": "o estado sincronizado carrega o índice exato da pose (0-33), mirror (+1/-1), jump e crouch (0-1), posição dos pés e velocidade; o outro aparelho desenha a mesma pose da folha do personagem/cabelo dele"
-    }
+ "versao": 2,
+ "descricao": "Arte do jogo Tela Inicial (versão baixável): 128 folhas de poses desenhadas aprovadas pelo Daniel (8 personagens x 4 cabelos x 4 blusas, conferir pelo sha256), mapa da casa em imagem única pré-renderizada e a geometria exata usada no jogo (poses, mundo, início, portas e colisores).",
+ "folhasDePoses": [
+  {
+   "personagemId": "personagem-1",
+   "personagem": "gregory",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-1",
+   "arquivo": "gregory-cabelo-1-blusa-1-sheet.webp",
+   "bytes": 578764,
+   "sha256": "63edddffe01a606fa53c0b31ea12aa502fc0b564f73790cf1e6af2681892203d",
+   "larguraPx": 2460,
+   "alturaPx": 2280
   },
-  "mapa": {
-    "arquivo": "casa.webp",
-    "bytes": 630456,
-    "sha256": "6242dee7666103206332ff3cd225fc80e393fe882014f37f9a62046212573816",
-    "larguraPx": 2496,
-    "alturaPx": 3180,
-    "pxPorUnidadeDoMundo": 240,
-    "descricao": "Imagem única pré-renderizada da casa inteira (sala embaixo ocupando toda a largura, corredor de largura total acima dela estendendo-se para a esquerda além da cozinha, cozinha no canto superior direito; portas da sala e da cozinha alinhadas, de frente uma para a outra através do corredor). No jogo ela é movida como um todo pela câmera, sem redesenhar nada por quadro",
-    "mundo": {
-      "largura": 10.4,
-      "altura": 13.25,
-      "unidade": "unidades do mundo",
-      "origem": "canto superior esquerdo da imagem; x cresce para leste (direita), y cresce para o sul (baixo); a imagem cobre o mundo inteiro, incluindo a margem ao redor da casa"
-    },
-    "inicio": {
-      "x": 5.2,
-      "y": 10.59,
-      "descricao": "sobre o tapete da sala, ao sul da mesa de centro, de frente para a sala (direção inicial: frente)"
-    },
-    "salaDy": 5.44,
-    "salaDyDescricao": "a sala foi desenhada nas coordenadas originais e deslocada 5.44 para o sul para caber corredor e cozinha acima; os colisores da sala abaixo já estão nas coordenadas finais do mundo (deslocamento aplicado)",
-    "comodosInteriores": [
-      {
-        "nome": "cozinha",
-        "x": 4.9,
-        "y": 1.04,
-        "w": 4.46,
-        "h": 3.26
-      },
-      {
-        "nome": "corredor",
-        "x": 1.04,
-        "y": 4.64,
-        "w": 8.32,
-        "h": 1.5
-      },
-      {
-        "nome": "sala",
-        "x": 1.04,
-        "y": 6.48,
-        "w": 8.32,
-        "h": 5.72
-      }
-    ],
-    "portas": [
-      {
-        "nome": "porta da cozinha (na parede norte do corredor)",
-        "x": 7.0,
-        "y": 4.3,
-        "w": 1.2,
-        "h": 0.34,
-        "descricao": "vão livre na parede, sem colisor; liga corredor (y 4.64-6.14) à cozinha"
-      },
-      {
-        "nome": "porta da sala (na parede norte da sala)",
-        "x": 7.0,
-        "y": 6.14,
-        "w": 1.2,
-        "h": 0.34,
-        "descricao": "vão livre na parede, sem colisor; alinhada de frente para a porta da cozinha através do corredor; liga corredor à sala"
-      }
-    ],
-    "colisores": [
-      {
-        "rotulo": "parede norte da cozinha",
-        "tipo": "parede",
-        "x": 4.56,
-        "y": 0.7,
-        "w": 5.14,
-        "h": 0.34
-      },
-      {
-        "rotulo": "parede oeste da cozinha",
-        "tipo": "parede",
-        "x": 4.56,
-        "y": 0.7,
-        "w": 0.34,
-        "h": 3.94
-      },
-      {
-        "rotulo": "parede leste da cozinha e do corredor",
-        "tipo": "parede",
-        "x": 9.36,
-        "y": 0.7,
-        "w": 0.34,
-        "h": 5.78
-      },
-      {
-        "rotulo": "parede norte do corredor, trecho oeste da porta da cozinha",
-        "tipo": "parede",
-        "x": 0.7,
-        "y": 4.3,
-        "w": 6.3,
-        "h": 0.34
-      },
-      {
-        "rotulo": "parede norte do corredor, trecho leste da porta da cozinha",
-        "tipo": "parede",
-        "x": 8.2,
-        "y": 4.3,
-        "w": 1.5,
-        "h": 0.34
-      },
-      {
-        "rotulo": "parede do fundo oeste do corredor",
-        "tipo": "parede",
-        "x": 0.7,
-        "y": 4.3,
-        "w": 0.34,
-        "h": 2.18
-      },
-      {
-        "rotulo": "parede norte da sala, trecho oeste da porta da sala",
-        "tipo": "parede",
-        "x": 0.7,
-        "y": 6.14,
-        "w": 6.3,
-        "h": 0.34
-      },
-      {
-        "rotulo": "parede norte da sala, trecho leste da porta da sala",
-        "tipo": "parede",
-        "x": 8.2,
-        "y": 6.14,
-        "w": 1.5,
-        "h": 0.34
-      },
-      {
-        "rotulo": "parede sul da sala",
-        "tipo": "parede",
-        "x": 0.7,
-        "y": 12.2,
-        "w": 9.0,
-        "h": 0.34
-      },
-      {
-        "rotulo": "parede oeste da sala",
-        "tipo": "parede",
-        "x": 0.7,
-        "y": 6.14,
-        "w": 0.34,
-        "h": 6.4
-      },
-      {
-        "rotulo": "parede leste da sala",
-        "tipo": "parede",
-        "x": 9.36,
-        "y": 6.14,
-        "w": 0.34,
-        "h": 6.4
-      },
-      {
-        "rotulo": "despensa e bancada norte com pia e fogão",
-        "tipo": "movel",
-        "x": 4.9,
-        "y": 1.04,
-        "w": 3.72,
-        "h": 0.64
-      },
-      {
-        "rotulo": "geladeira, canto nordeste da cozinha",
-        "tipo": "movel",
-        "x": 8.62,
-        "y": 1.04,
-        "w": 0.74,
-        "h": 0.74
-      },
-      {
-        "rotulo": "bancada oeste com prateleiras",
-        "tipo": "movel",
-        "x": 4.9,
-        "y": 1.68,
-        "w": 0.6,
-        "h": 1.9
-      },
-      {
-        "rotulo": "mesa e cadeiras da cozinha",
-        "tipo": "movel",
-        "x": 5.72,
-        "y": 2.14,
-        "w": 1.92,
-        "h": 1.72
-      },
-      {
-        "rotulo": "planta, canto sudoeste da cozinha",
-        "tipo": "movel",
-        "x": 4.92,
-        "y": 3.65,
-        "w": 0.6,
-        "h": 0.6
-      },
-      {
-        "rotulo": "balde de esfregão",
-        "tipo": "movel",
-        "x": 5.58,
-        "y": 3.78,
-        "w": 0.42,
-        "h": 0.42
-      },
-      {
-        "rotulo": "caixotes, fundo oeste do corredor",
-        "tipo": "movel",
-        "x": 1.12,
-        "y": 4.76,
-        "w": 0.92,
-        "h": 0.92
-      },
-      {
-        "rotulo": "barril do corredor",
-        "tipo": "movel",
-        "x": 1.98,
-        "y": 5.58,
-        "w": 0.54,
-        "h": 0.54
-      },
-      {
-        "rotulo": "planta, fundo leste do corredor",
-        "tipo": "movel",
-        "x": 8.74,
-        "y": 5.12,
-        "w": 0.56,
-        "h": 0.56
-      },
-      {
-        "rotulo": "estante de livros, noroeste da sala",
-        "tipo": "movel",
-        "x": 1.25,
-        "y": 6.56,
-        "w": 1.9,
-        "h": 0.48
-      },
-      {
-        "rotulo": "lareira, norte da sala",
-        "tipo": "movel",
-        "x": 4.35,
-        "y": 6.56,
-        "w": 1.7,
-        "h": 0.62
-      },
-      {
-        "rotulo": "estante, parede leste da sala",
-        "tipo": "movel",
-        "x": 8.82,
-        "y": 6.74,
-        "w": 0.48,
-        "h": 2.1
-      },
-      {
-        "rotulo": "sofá, oeste da sala",
-        "tipo": "movel",
-        "x": 1.45,
-        "y": 7.79,
-        "w": 1.0,
-        "h": 2.9
-      },
-      {
-        "rotulo": "mesa de centro da sala",
-        "tipo": "movel",
-        "x": 3.85,
-        "y": 8.99,
-        "w": 1.35,
-        "h": 0.75
-      },
-      {
-        "rotulo": "poltrona, leste da sala",
-        "tipo": "movel",
-        "x": 6.35,
-        "y": 8.79,
-        "w": 1.05,
-        "h": 1.15
-      },
-      {
-        "rotulo": "mesinha com abajur, sudoeste da sala",
-        "tipo": "movel",
-        "x": 1.5,
-        "y": 10.94,
-        "w": 0.62,
-        "h": 0.62
-      },
-      {
-        "rotulo": "abajur de chão, nordeste da sala",
-        "tipo": "movel",
-        "x": 8.15,
-        "y": 6.79,
-        "w": 0.5,
-        "h": 0.5
-      },
-      {
-        "rotulo": "mesa redonda, sudeste da sala",
-        "tipo": "movel",
-        "x": 7.35,
-        "y": 10.59,
-        "w": 1.25,
-        "h": 1.15
-      },
-      {
-        "rotulo": "baú, parede sul da sala",
-        "tipo": "movel",
-        "x": 4.6,
-        "y": 11.56,
-        "w": 1.25,
-        "h": 0.55
-      },
-      {
-        "rotulo": "planta ao lado da lareira",
-        "tipo": "movel",
-        "x": 6.35,
-        "y": 6.74,
-        "w": 0.55,
-        "h": 0.55
-      },
-      {
-        "rotulo": "planta, sul da sala",
-        "tipo": "movel",
-        "x": 2.28,
-        "y": 11.26,
-        "w": 0.55,
-        "h": 0.55
-      },
-      {
-        "rotulo": "planta, parede leste da sala",
-        "tipo": "movel",
-        "x": 8.72,
-        "y": 9.79,
-        "w": 0.58,
-        "h": 0.58
-      }
-    ],
-    "colisao": {
-      "caixaDosPes": "retângulo centrado na posição dos pés, mais estreito que o desenho: meia-largura hw = charUnits * 0.11, meia-profundidade hd = charUnits * 0.055, onde charUnits = charH / unitPx (altura do personagem em unidades do mundo); escala com a configuração de tamanho",
-      "teste": "sobreposição AABB estrita da caixa dos pés com cada colisor: x-hw < r.x+r.w && x+hw > r.x && y-hd < r.y+r.h && y+hd > r.y",
-      "resolucao": "mover um eixo por vez (desliza ao longo das paredes), em 2 subpassos por quadro para não atravessar parede fina; se um redimensionamento deixar os pés dentro de parede, sair para o ponto livre mais próximo (anéis de 0.08 até 1.2, 16 direções)",
-      "paredesEPortas": "paredes e móveis bloqueiam; as portas são os vãos sem colisor listados em portas"
-    },
-    "camera": {
-      "alturaVisivelUnidades": 4.5,
-      "unitPx": "alturaDoPalcoPx / 4.5 (pixels por unidade do mundo); o mapa é desenhado com largura 10.4*unitPx e altura 13.25*unitPx, transladado por (-cam.x*unitPx, -cam.y*unitPx)",
-      "alvo": "cam = clamp(posicaoDosPes - tamanhoVisivel/2, 0, mundo - tamanhoVisivel) por eixo, com suavização exponencial tau 0.09s; pés na tela = ((x-cam.x)*unitPx, (y-cam.y)*unitPx)"
-    },
-    "tamanhoDoPersonagem": {
-      "config": "20 a 120 (%), padrão 100; a casa e os móveis são proporcionados ao personagem a 30% (cerca de 1 unidade de altura: 0.30 * 0.72 * 4.5 = 0.97)",
-      "charH": "min(clamp(220px, 72vmin, 384px) * (config/100), 88vmin)"
-    },
-    "movimento": {
-      "joystick": "magnitude <= 0.12 = parado; speedFactor = min(1, (magnitude-0.12)/0.88); andando se speedFactor > 0.03; vetor suavizado exponencialmente (tau 0.06s)",
-      "velocidadeNoChao": "2.34 * (velocidadeConfig/100) * moveFactor * speedFactor unidades do mundo por segundo (= 0.52 alturas de palco/s), mesma em todas as direções (vetor normalizado); velocidadeConfig de 50 a 200, padrão 100"
-    }
+  {
+   "personagemId": "personagem-1",
+   "personagem": "gregory",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-2",
+   "arquivo": "gregory-cabelo-1-blusa-2-sheet.webp",
+   "bytes": 496844,
+   "sha256": "def0a506d35e2900cf563aca237fee81707d9b8d7d54948f4df2364fc24ae92c",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-1",
+   "personagem": "gregory",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-3",
+   "arquivo": "gregory-cabelo-1-blusa-3-sheet.webp",
+   "bytes": 508626,
+   "sha256": "b1dbb1c8c9ccf55b69f2b621e5090b8e1f1703833fafac068c0fc15a3a931aad",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-1",
+   "personagem": "gregory",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-4",
+   "arquivo": "gregory-cabelo-1-blusa-4-sheet.webp",
+   "bytes": 490468,
+   "sha256": "21bddbfebd0b877d532e9c56fc274aec2269881a44a5b11703c266ecaa9d5491",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-1",
+   "personagem": "gregory",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-1",
+   "arquivo": "gregory-cabelo-2-blusa-1-sheet.webp",
+   "bytes": 485944,
+   "sha256": "72b6894acca0c50c6ad70ce95f61248ba66827d5d210181604b57aab500fa335",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-1",
+   "personagem": "gregory",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-2",
+   "arquivo": "gregory-cabelo-2-blusa-2-sheet.webp",
+   "bytes": 383198,
+   "sha256": "992f8f30e653bc11fd42dceceb28a4106121019a341d5b24787a34bc436691b5",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-1",
+   "personagem": "gregory",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-3",
+   "arquivo": "gregory-cabelo-2-blusa-3-sheet.webp",
+   "bytes": 395202,
+   "sha256": "15f7c67a79912d636cbe1f11a362389b666cc62bbb2cc408d5e1a83ae9cdcc5e",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-1",
+   "personagem": "gregory",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-4",
+   "arquivo": "gregory-cabelo-2-blusa-4-sheet.webp",
+   "bytes": 399072,
+   "sha256": "28e9aa0666d234faff6d3acefa6f090b8469e645537b15021e6ba6ccdbb1ac2b",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-1",
+   "personagem": "gregory",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-1",
+   "arquivo": "gregory-cabelo-3-blusa-1-sheet.webp",
+   "bytes": 541962,
+   "sha256": "1cdcbfaa2ccdf81679e7470d9398905136f6bfe67d3ddf60f474c2d881455b30",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-1",
+   "personagem": "gregory",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-2",
+   "arquivo": "gregory-cabelo-3-blusa-2-sheet.webp",
+   "bytes": 559652,
+   "sha256": "560cf189dd5568f5c30bea25bfdda958f892388ab7b468d4f4ab0f754b0a9718",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-1",
+   "personagem": "gregory",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-3",
+   "arquivo": "gregory-cabelo-3-blusa-3-sheet.webp",
+   "bytes": 440530,
+   "sha256": "41b053c186e64928187e58675e0925fdbaed54df1b21796ba94fb880cea6dae4",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-1",
+   "personagem": "gregory",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-4",
+   "arquivo": "gregory-cabelo-3-blusa-4-sheet.webp",
+   "bytes": 539486,
+   "sha256": "ead5f73b0f44d2168b2eaee0d5603e750763465071101f3cf29d986e203e388e",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-1",
+   "personagem": "gregory",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-1",
+   "arquivo": "gregory-cabelo-4-blusa-1-sheet.webp",
+   "bytes": 525228,
+   "sha256": "082309e644f0a68b385ae40b10b2b13947196df495501a0133b3ac788572d142",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-1",
+   "personagem": "gregory",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-2",
+   "arquivo": "gregory-cabelo-4-blusa-2-sheet.webp",
+   "bytes": 395100,
+   "sha256": "b98d26835cea9dd00abd4d7cb754fdc23f7ef5818e0e933283fb8d10f549a788",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-1",
+   "personagem": "gregory",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-3",
+   "arquivo": "gregory-cabelo-4-blusa-3-sheet.webp",
+   "bytes": 425034,
+   "sha256": "2863bde09c339ca6ffb1c3b5d3e8a0c8c147d28cb64a62267981808b7d7eca9b",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-1",
+   "personagem": "gregory",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-4",
+   "arquivo": "gregory-cabelo-4-blusa-4-sheet.webp",
+   "bytes": 394520,
+   "sha256": "1fe6f81204e8b857888498b18e46fb9f069652cdf70b71cf814974d05d9ff16e",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-2",
+   "personagem": "jinx",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-1",
+   "arquivo": "jinx-cabelo-1-blusa-1-sheet.webp",
+   "bytes": 484616,
+   "sha256": "8ea3f26cfa43f42112b44ded0f21ad5e27ba85f34402153768a48b632ca667ca",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-2",
+   "personagem": "jinx",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-2",
+   "arquivo": "jinx-cabelo-1-blusa-2-sheet.webp",
+   "bytes": 453484,
+   "sha256": "f2223252aebb46f1b024c3d75736fe2117596188d3c11ad7e99df9ba4a99b2c3",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-2",
+   "personagem": "jinx",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-3",
+   "arquivo": "jinx-cabelo-1-blusa-3-sheet.webp",
+   "bytes": 456794,
+   "sha256": "82f6f7d4e8f19023824f0297f8b2bbeb49b5ae0d3d0b3895c925e47759077118",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-2",
+   "personagem": "jinx",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-4",
+   "arquivo": "jinx-cabelo-1-blusa-4-sheet.webp",
+   "bytes": 464890,
+   "sha256": "d568a3fe314a44d24a3b226b598d88320abb88c5db3e27d2c9360d6ab92b4bda",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-2",
+   "personagem": "jinx",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-1",
+   "arquivo": "jinx-cabelo-2-blusa-1-sheet.webp",
+   "bytes": 495272,
+   "sha256": "b2d922b5ccfa2118a0b722b165338302cb3d01c5d4767352e65705e23ed19c84",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-2",
+   "personagem": "jinx",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-2",
+   "arquivo": "jinx-cabelo-2-blusa-2-sheet.webp",
+   "bytes": 517824,
+   "sha256": "475da03fb9e49a514c669ae954569cebf27787ad7913a08af90ec34ba96ceb27",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-2",
+   "personagem": "jinx",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-3",
+   "arquivo": "jinx-cabelo-2-blusa-3-sheet.webp",
+   "bytes": 513424,
+   "sha256": "6a15524142606aeca9756adcf7f3cceb6844bec5d58f5c05421ac10ce9189fd0",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-2",
+   "personagem": "jinx",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-4",
+   "arquivo": "jinx-cabelo-2-blusa-4-sheet.webp",
+   "bytes": 520226,
+   "sha256": "8e38101de3697785c1551c8794c236c5244d230dafe47d878321b4253bd01d04",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-2",
+   "personagem": "jinx",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-1",
+   "arquivo": "jinx-cabelo-3-blusa-1-sheet.webp",
+   "bytes": 429048,
+   "sha256": "c54a4356997bbb08baf507c1f4884dec5b0b70c1e4783a5a46021415c2d08e93",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-2",
+   "personagem": "jinx",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-2",
+   "arquivo": "jinx-cabelo-3-blusa-2-sheet.webp",
+   "bytes": 458674,
+   "sha256": "fd7c91c83a89c8bedaf26d35479b56242db38b447ba5ad1fc7dc2da1557aa7a2",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-2",
+   "personagem": "jinx",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-3",
+   "arquivo": "jinx-cabelo-3-blusa-3-sheet.webp",
+   "bytes": 449518,
+   "sha256": "88c39b5c73b44dc69281e3ebf43855ba505c744d3c5bd81685ff896f0379c036",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-2",
+   "personagem": "jinx",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-4",
+   "arquivo": "jinx-cabelo-3-blusa-4-sheet.webp",
+   "bytes": 436034,
+   "sha256": "5c4eefaa5cbfdc11ef472433a6016c121b551a5e228ce3610fe9f4d9ea322129",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-2",
+   "personagem": "jinx",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-1",
+   "arquivo": "jinx-cabelo-4-blusa-1-sheet.webp",
+   "bytes": 452530,
+   "sha256": "a1a0c97dbfac3f0a8cc255603359f69c6563aa104a3843d1281694e80dfd42db",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-2",
+   "personagem": "jinx",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-2",
+   "arquivo": "jinx-cabelo-4-blusa-2-sheet.webp",
+   "bytes": 480172,
+   "sha256": "06ffea57b31dcb77232a460bdaec56bcf370ede3920dc2080b492e94c0db179d",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-2",
+   "personagem": "jinx",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-3",
+   "arquivo": "jinx-cabelo-4-blusa-3-sheet.webp",
+   "bytes": 480550,
+   "sha256": "de98e6fd81235755f2c3e225283c27b8448430cfb797d93ee572b4ab90ae5494",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-2",
+   "personagem": "jinx",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-4",
+   "arquivo": "jinx-cabelo-4-blusa-4-sheet.webp",
+   "bytes": 487092,
+   "sha256": "c6ad8b58d9f8992104209b38629d18fa58700228937b1474e4b104a16446d840",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-3",
+   "personagem": "bartolomeu",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-1",
+   "arquivo": "bartolomeu-cabelo-1-blusa-1-sheet.webp",
+   "bytes": 490550,
+   "sha256": "fe40d6e0aa862d5114be5b17e0b09be8512abc8a4f5bf90bd7c71981c1946e40",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-3",
+   "personagem": "bartolomeu",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-2",
+   "arquivo": "bartolomeu-cabelo-1-blusa-2-sheet.webp",
+   "bytes": 482494,
+   "sha256": "5a267f1628a46714bcf2d0338cc4dfc4bf3afa6de4882807894c496eae02422e",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-3",
+   "personagem": "bartolomeu",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-3",
+   "arquivo": "bartolomeu-cabelo-1-blusa-3-sheet.webp",
+   "bytes": 537460,
+   "sha256": "f6a682747f577bb963c385ebf2dd87fc45a5e95b860634018c30c85f2b7aac99",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-3",
+   "personagem": "bartolomeu",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-4",
+   "arquivo": "bartolomeu-cabelo-1-blusa-4-sheet.webp",
+   "bytes": 523156,
+   "sha256": "ffaff498ec1abb06dda70c960611a7fb09f91f3baaa718750c14a2e8deee1f69",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-3",
+   "personagem": "bartolomeu",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-1",
+   "arquivo": "bartolomeu-cabelo-2-blusa-1-sheet.webp",
+   "bytes": 509220,
+   "sha256": "f8c4ee9515d4852f92b09018b6ed0d251f4ff01b656853d0aa2d8b803520a2b6",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-3",
+   "personagem": "bartolomeu",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-2",
+   "arquivo": "bartolomeu-cabelo-2-blusa-2-sheet.webp",
+   "bytes": 500032,
+   "sha256": "9ef2b235b556eaec08da69008e459c85a5ab3f5a5fb58ca02b43c146f74924fa",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-3",
+   "personagem": "bartolomeu",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-3",
+   "arquivo": "bartolomeu-cabelo-2-blusa-3-sheet.webp",
+   "bytes": 534324,
+   "sha256": "196aef95575ddef5565c3be55b3cea5a0a089e8ec01d137cb18101258d281986",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-3",
+   "personagem": "bartolomeu",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-4",
+   "arquivo": "bartolomeu-cabelo-2-blusa-4-sheet.webp",
+   "bytes": 526726,
+   "sha256": "9dd72e78bfdd7b13e3ee45aab6ddeb1464d6a44b1edaa411d34f4d7a07da1a3d",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-3",
+   "personagem": "bartolomeu",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-1",
+   "arquivo": "bartolomeu-cabelo-3-blusa-1-sheet.webp",
+   "bytes": 493574,
+   "sha256": "97f1b2cb03aad0cf7560cd3a91500a80542932648e2ac6f29125ed621ef4659d",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-3",
+   "personagem": "bartolomeu",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-2",
+   "arquivo": "bartolomeu-cabelo-3-blusa-2-sheet.webp",
+   "bytes": 475360,
+   "sha256": "182325aa223ae65cb4e122d782146b95427d4980398d343568806d021acfa82b",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-3",
+   "personagem": "bartolomeu",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-3",
+   "arquivo": "bartolomeu-cabelo-3-blusa-3-sheet.webp",
+   "bytes": 506466,
+   "sha256": "ab6230a752e164343db4ef02c0ad85d363fe431483ebb6a1c92bb7d4ea17fbc1",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-3",
+   "personagem": "bartolomeu",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-4",
+   "arquivo": "bartolomeu-cabelo-3-blusa-4-sheet.webp",
+   "bytes": 509926,
+   "sha256": "6746891333724a0c90024d456033b9dfd8be9c839b5e1aacd4004bdce88820da",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-3",
+   "personagem": "bartolomeu",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-1",
+   "arquivo": "bartolomeu-cabelo-4-blusa-1-sheet.webp",
+   "bytes": 512584,
+   "sha256": "8acbeaf3c0ca9687acc465b23443f458331f98db1a1cd89b3ded7aadd8de623e",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-3",
+   "personagem": "bartolomeu",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-2",
+   "arquivo": "bartolomeu-cabelo-4-blusa-2-sheet.webp",
+   "bytes": 500852,
+   "sha256": "aa40c29900b44b5427f8ed97640b4b3a8fd6a8bd15ffea0c9a420638fb5c546d",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-3",
+   "personagem": "bartolomeu",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-3",
+   "arquivo": "bartolomeu-cabelo-4-blusa-3-sheet.webp",
+   "bytes": 478650,
+   "sha256": "575ffa7ade8407ea81257ad5d82a43e81f2373d58599712130be5cd26b93251f",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-3",
+   "personagem": "bartolomeu",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-4",
+   "arquivo": "bartolomeu-cabelo-4-blusa-4-sheet.webp",
+   "bytes": 487442,
+   "sha256": "12a4b84c0a975590dbe84ee09c82c9c40fc7d699db7cece7fd76ee8d6636059e",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-4",
+   "personagem": "ekko",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-1",
+   "arquivo": "ekko-cabelo-1-blusa-1-sheet.webp",
+   "bytes": 506678,
+   "sha256": "ef9860b928e8ab88f02d403511a32a5e15ec510ce9bf1a1f0cc19fa6fb0b2e1d",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-4",
+   "personagem": "ekko",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-2",
+   "arquivo": "ekko-cabelo-1-blusa-2-sheet.webp",
+   "bytes": 428846,
+   "sha256": "861b77817d18666b15e262c27776d2db01c32e077499286205d82c5c0afa422e",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-4",
+   "personagem": "ekko",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-3",
+   "arquivo": "ekko-cabelo-1-blusa-3-sheet.webp",
+   "bytes": 449508,
+   "sha256": "db6b6bc68ead4d7bb9a724d9c01b02d2e29ba287e68e71e986ce9a1367b3c345",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-4",
+   "personagem": "ekko",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-4",
+   "arquivo": "ekko-cabelo-1-blusa-4-sheet.webp",
+   "bytes": 437170,
+   "sha256": "eb134ccafcd6c93f72a97c69046cb40bd84c44ea2829090371cb9bd63ae458d8",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-4",
+   "personagem": "ekko",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-1",
+   "arquivo": "ekko-cabelo-2-blusa-1-sheet.webp",
+   "bytes": 393754,
+   "sha256": "fe7a7d5db7e2d7f677d41b0e50a74d1f84ad0822e24d51c47f4eee4de128bca9",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-4",
+   "personagem": "ekko",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-2",
+   "arquivo": "ekko-cabelo-2-blusa-2-sheet.webp",
+   "bytes": 398666,
+   "sha256": "5ec36a5b802b1ea7d9e1a5d3b54aa44f88f75ec5c358adb295c924610c3d8ec4",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-4",
+   "personagem": "ekko",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-3",
+   "arquivo": "ekko-cabelo-2-blusa-3-sheet.webp",
+   "bytes": 380590,
+   "sha256": "3125e59ace715dcbe8963e9a9ade6d8e1af11272925f858123e384211ce2d9d0",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-4",
+   "personagem": "ekko",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-4",
+   "arquivo": "ekko-cabelo-2-blusa-4-sheet.webp",
+   "bytes": 405254,
+   "sha256": "08284bdc36be4d6dcee625278fbb24a1d4be4d0cfcf2e13e45e075a346200dfa",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-4",
+   "personagem": "ekko",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-1",
+   "arquivo": "ekko-cabelo-3-blusa-1-sheet.webp",
+   "bytes": 399374,
+   "sha256": "48bc2791694eaeb1ef740770de0d903e72ce6ed97a885467b45ac5154fcdaeed",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-4",
+   "personagem": "ekko",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-2",
+   "arquivo": "ekko-cabelo-3-blusa-2-sheet.webp",
+   "bytes": 368074,
+   "sha256": "9119da8a717da3cacb4dd2b13e4984d56aa7bfd9ab602f83f540eb7044aaf39d",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-4",
+   "personagem": "ekko",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-3",
+   "arquivo": "ekko-cabelo-3-blusa-3-sheet.webp",
+   "bytes": 425276,
+   "sha256": "728e0805a7451f601a3bf116598c1750f1a7e9c886b50b8a9776abd095b07128",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-4",
+   "personagem": "ekko",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-4",
+   "arquivo": "ekko-cabelo-3-blusa-4-sheet.webp",
+   "bytes": 409384,
+   "sha256": "c0a9bdd117054fe4a3a593eb90184359962030c529d272c55dba2dd7c4611c75",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-4",
+   "personagem": "ekko",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-1",
+   "arquivo": "ekko-cabelo-4-blusa-1-sheet.webp",
+   "bytes": 420446,
+   "sha256": "14703a60e39676439f84a713f5531e003cdc679e78adfe46b21c9a204446bbc3",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-4",
+   "personagem": "ekko",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-2",
+   "arquivo": "ekko-cabelo-4-blusa-2-sheet.webp",
+   "bytes": 362008,
+   "sha256": "cf33ba2837639d09195d59d755a1eeb0acc69d10b6a47780e9d2778add146ac9",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-4",
+   "personagem": "ekko",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-3",
+   "arquivo": "ekko-cabelo-4-blusa-3-sheet.webp",
+   "bytes": 373988,
+   "sha256": "7aa5cdcb81a0b50b4e140823a3560833eb8c99c0c1f1ae9d26cde8f9f62f29aa",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-4",
+   "personagem": "ekko",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-4",
+   "arquivo": "ekko-cabelo-4-blusa-4-sheet.webp",
+   "bytes": 362200,
+   "sha256": "b3b368356d5fec6cb11c567f6fef2999135a2a4d459970d1310741f1690fc395",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-5",
+   "personagem": "miracula",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-1",
+   "arquivo": "miracula-cabelo-1-blusa-1-sheet.webp",
+   "bytes": 580350,
+   "sha256": "c9940aafe5478cb21468e8cd8df5a09720e6478c3a2e1c603fb97d2639949745",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-5",
+   "personagem": "miracula",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-2",
+   "arquivo": "miracula-cabelo-1-blusa-2-sheet.webp",
+   "bytes": 541648,
+   "sha256": "65a64c3e97961ecc50aa89fda7d4c438b06701e5d17c3b293899f4554f1aed47",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-5",
+   "personagem": "miracula",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-3",
+   "arquivo": "miracula-cabelo-1-blusa-3-sheet.webp",
+   "bytes": 508868,
+   "sha256": "2678e06dd0d5f50a695f7caa041cee7824a9c28e27097568ed419abec241100a",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-5",
+   "personagem": "miracula",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-4",
+   "arquivo": "miracula-cabelo-1-blusa-4-sheet.webp",
+   "bytes": 530556,
+   "sha256": "717575e4f38d99ed891b05c0c93068108714644291b0f8390ac7ba3a1d377ccf",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-5",
+   "personagem": "miracula",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-1",
+   "arquivo": "miracula-cabelo-2-blusa-1-sheet.webp",
+   "bytes": 407052,
+   "sha256": "7651327332b18889e3d2ce058bd088d457cff874bfaffed4e7566cd3199dff93",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-5",
+   "personagem": "miracula",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-2",
+   "arquivo": "miracula-cabelo-2-blusa-2-sheet.webp",
+   "bytes": 497232,
+   "sha256": "a61093967986229d55d7db720918b6eb729a13a0505d5df19ac8331c1a510275",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-5",
+   "personagem": "miracula",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-3",
+   "arquivo": "miracula-cabelo-2-blusa-3-sheet.webp",
+   "bytes": 480244,
+   "sha256": "3e66d591be4f75d5cd7718c8e1ab8bbbc149446351089e8d2a46841eae63bcb5",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-5",
+   "personagem": "miracula",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-4",
+   "arquivo": "miracula-cabelo-2-blusa-4-sheet.webp",
+   "bytes": 489902,
+   "sha256": "fcc799c114a9b792c56a3475aae9f382c9ee73ab64f41242c39c60ae6317a4b1",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-5",
+   "personagem": "miracula",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-1",
+   "arquivo": "miracula-cabelo-3-blusa-1-sheet.webp",
+   "bytes": 515334,
+   "sha256": "eb898236577adbdf546895672cc9910b31f6223eaab323cf42309058f92fca06",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-5",
+   "personagem": "miracula",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-2",
+   "arquivo": "miracula-cabelo-3-blusa-2-sheet.webp",
+   "bytes": 523168,
+   "sha256": "3a606aefb23fe075fcc0506ee72265ceddc85834b05fedc0fe724d8ca6f7b917",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-5",
+   "personagem": "miracula",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-3",
+   "arquivo": "miracula-cabelo-3-blusa-3-sheet.webp",
+   "bytes": 497958,
+   "sha256": "4a4d5b5707ac6312285e68938258b997132db936064b60c9c1945ffce55b3ef3",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-5",
+   "personagem": "miracula",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-4",
+   "arquivo": "miracula-cabelo-3-blusa-4-sheet.webp",
+   "bytes": 519630,
+   "sha256": "4d05558e5c567cf3b9850abd9afe9d93c0daa45b468e6cc21a2713da4ec0877e",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-5",
+   "personagem": "miracula",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-1",
+   "arquivo": "miracula-cabelo-4-blusa-1-sheet.webp",
+   "bytes": 472560,
+   "sha256": "0bad9d99e9872bb3a2493a1934daf1e7e6f99ebe74c7e6cdeead0fffcf32484b",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-5",
+   "personagem": "miracula",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-2",
+   "arquivo": "miracula-cabelo-4-blusa-2-sheet.webp",
+   "bytes": 491218,
+   "sha256": "f1c4b272b2a8a1a683eaba13dd9bf2ce2d270b18250d8c6475594cbbda3b3372",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-5",
+   "personagem": "miracula",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-3",
+   "arquivo": "miracula-cabelo-4-blusa-3-sheet.webp",
+   "bytes": 471304,
+   "sha256": "6c94105c927ff4fcf29032ed4495077a03f7599f65ad50e7e1171efa7616e5ab",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-5",
+   "personagem": "miracula",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-4",
+   "arquivo": "miracula-cabelo-4-blusa-4-sheet.webp",
+   "bytes": 488406,
+   "sha256": "a59398d5ee5cbbc3a49830eab27bf21b89d26f7653aa1f109a5cb714a4bc3327",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-6",
+   "personagem": "valeria",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-1",
+   "arquivo": "valeria-cabelo-1-blusa-1-sheet.webp",
+   "bytes": 416250,
+   "sha256": "37f71156fd6874c9c8a1b447f3d2bede6166ba0174a6196566e8792c3c342496",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-6",
+   "personagem": "valeria",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-2",
+   "arquivo": "valeria-cabelo-1-blusa-2-sheet.webp",
+   "bytes": 391852,
+   "sha256": "f58b5fa3922c57d3218c95b40a1a201e59513c71210b54a2ebfe58562dc8350f",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-6",
+   "personagem": "valeria",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-3",
+   "arquivo": "valeria-cabelo-1-blusa-3-sheet.webp",
+   "bytes": 387956,
+   "sha256": "98fea566d6feb0b1e5f6ff493d995ea346fa0ac6e819e5b43e3dadac056608e3",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-6",
+   "personagem": "valeria",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-4",
+   "arquivo": "valeria-cabelo-1-blusa-4-sheet.webp",
+   "bytes": 374938,
+   "sha256": "82bc375ce0386d5cdb63362bccf39726805804b1e14b94772cd9b3035600ddca",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-6",
+   "personagem": "valeria",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-1",
+   "arquivo": "valeria-cabelo-2-blusa-1-sheet.webp",
+   "bytes": 376924,
+   "sha256": "6b0fa9951d38285207ceb88dea3dc2ed3e457e1baf6d35dd5a4c05866ff4eca5",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-6",
+   "personagem": "valeria",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-2",
+   "arquivo": "valeria-cabelo-2-blusa-2-sheet.webp",
+   "bytes": 374348,
+   "sha256": "5bb4083d7edf3b7ff49763a817810885a9bfe1c4711611abebd6fa16bf006711",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-6",
+   "personagem": "valeria",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-3",
+   "arquivo": "valeria-cabelo-2-blusa-3-sheet.webp",
+   "bytes": 358744,
+   "sha256": "180cb29f5ae6818279d5957d54e3d6a42c7feec6abe5a51afc1fe2809ef814ec",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-6",
+   "personagem": "valeria",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-4",
+   "arquivo": "valeria-cabelo-2-blusa-4-sheet.webp",
+   "bytes": 336916,
+   "sha256": "13660bf605846bba43cbf9a4965c7d86f89bc4b9a33001a78ea1e77ba7422aaa",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-6",
+   "personagem": "valeria",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-1",
+   "arquivo": "valeria-cabelo-3-blusa-1-sheet.webp",
+   "bytes": 451988,
+   "sha256": "5ff1dec014d84d86413c1698f86619bab4b7fc174a0e9ac4b3fbfababff0fcfe",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-6",
+   "personagem": "valeria",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-2",
+   "arquivo": "valeria-cabelo-3-blusa-2-sheet.webp",
+   "bytes": 461998,
+   "sha256": "8a1a4125b95906717b6a7807f55394313309bc74da9d7f270ecb0e5120dca921",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-6",
+   "personagem": "valeria",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-3",
+   "arquivo": "valeria-cabelo-3-blusa-3-sheet.webp",
+   "bytes": 476146,
+   "sha256": "ff5da1aafad731288ead7330575d1e791b0776d16da5b5307ecbd98208a896a2",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-6",
+   "personagem": "valeria",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-4",
+   "arquivo": "valeria-cabelo-3-blusa-4-sheet.webp",
+   "bytes": 449294,
+   "sha256": "0b22a1b8212d538814881564612752fb8751367c68354019b39c061368def218",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-6",
+   "personagem": "valeria",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-1",
+   "arquivo": "valeria-cabelo-4-blusa-1-sheet.webp",
+   "bytes": 417126,
+   "sha256": "c781406c98cea96adf83f4eda7b17e55c5be7e7dc57574f6373291dc8c99ba93",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-6",
+   "personagem": "valeria",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-2",
+   "arquivo": "valeria-cabelo-4-blusa-2-sheet.webp",
+   "bytes": 411114,
+   "sha256": "6378c9ae4c307ae1b1905353e821b507b995dcd7d33b9ee973dfc1f0f1ac0e09",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-6",
+   "personagem": "valeria",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-3",
+   "arquivo": "valeria-cabelo-4-blusa-3-sheet.webp",
+   "bytes": 416104,
+   "sha256": "fd6d3de60e9aaf7769addc9755bbd96ed8c1a126cc479936e4738c5aeb4fb7f2",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-6",
+   "personagem": "valeria",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-4",
+   "arquivo": "valeria-cabelo-4-blusa-4-sheet.webp",
+   "bytes": 404450,
+   "sha256": "287d3ea4da10b8690aaace60cc486fff077df12304123fb58b766191aedd4dcb",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-7",
+   "personagem": "serena",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-1",
+   "arquivo": "serena-cabelo-1-blusa-1-sheet.webp",
+   "bytes": 565502,
+   "sha256": "5db7b3465d757a78dc4648e917747dbc14b1a55f9145fb815bef15898307ed1c",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-7",
+   "personagem": "serena",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-2",
+   "arquivo": "serena-cabelo-1-blusa-2-sheet.webp",
+   "bytes": 561724,
+   "sha256": "09a6f5dd00b64561ce0604a23424d2b002e90a50bf3b644d455d8497275cd225",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-7",
+   "personagem": "serena",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-3",
+   "arquivo": "serena-cabelo-1-blusa-3-sheet.webp",
+   "bytes": 544260,
+   "sha256": "5900241b9eef3d39b7fab130d8ff90407e9f773cd194872f49da89e54b20bf9d",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-7",
+   "personagem": "serena",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-4",
+   "arquivo": "serena-cabelo-1-blusa-4-sheet.webp",
+   "bytes": 538190,
+   "sha256": "222b2bd18dc9fc9399f817291122fc2c533440afc5c3fc27c14868fb201e9ceb",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-7",
+   "personagem": "serena",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-1",
+   "arquivo": "serena-cabelo-2-blusa-1-sheet.webp",
+   "bytes": 543432,
+   "sha256": "c13fd9fec3dd6c674dd3a8fca13a2a445ba6d0145661d38a8d97292d3b381bbb",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-7",
+   "personagem": "serena",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-2",
+   "arquivo": "serena-cabelo-2-blusa-2-sheet.webp",
+   "bytes": 566798,
+   "sha256": "f52703e06efdcfea152018534d5d42205f427bcf658c190423c80847f1b45d08",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-7",
+   "personagem": "serena",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-3",
+   "arquivo": "serena-cabelo-2-blusa-3-sheet.webp",
+   "bytes": 516626,
+   "sha256": "e1c407e4d67f4db78c12c013be04b3c8f2029ad07ae5f54ff4732b17a9c5d2d2",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-7",
+   "personagem": "serena",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-4",
+   "arquivo": "serena-cabelo-2-blusa-4-sheet.webp",
+   "bytes": 492672,
+   "sha256": "d6c64e6bf79d725addec2e5ff5efa746624abb6b14ce137ca54d781f7625adb6",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-7",
+   "personagem": "serena",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-1",
+   "arquivo": "serena-cabelo-3-blusa-1-sheet.webp",
+   "bytes": 590242,
+   "sha256": "2402c4d6714a7f19274546838f375da22f3c7a8cad371be67bebb677bd333bd1",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-7",
+   "personagem": "serena",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-2",
+   "arquivo": "serena-cabelo-3-blusa-2-sheet.webp",
+   "bytes": 565762,
+   "sha256": "9dbb02dd34601ea7b14a59fb7da5248892ccdcca43b388957f77c8088d0b3b76",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-7",
+   "personagem": "serena",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-3",
+   "arquivo": "serena-cabelo-3-blusa-3-sheet.webp",
+   "bytes": 587358,
+   "sha256": "73ca0ecf1223ab271672de78a3c735671f0762a0eccb5ae7486ad27cb3adf539",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-7",
+   "personagem": "serena",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-4",
+   "arquivo": "serena-cabelo-3-blusa-4-sheet.webp",
+   "bytes": 521186,
+   "sha256": "f862ebb5101e7045f3608eeabc23a719e6a84a307d9e2a1d866e535f2042b0f5",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-7",
+   "personagem": "serena",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-1",
+   "arquivo": "serena-cabelo-4-blusa-1-sheet.webp",
+   "bytes": 575196,
+   "sha256": "0f51abb5ac090507a8e559053429ffca0c45736338a6dbc839e53fc72d173e74",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-7",
+   "personagem": "serena",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-2",
+   "arquivo": "serena-cabelo-4-blusa-2-sheet.webp",
+   "bytes": 539386,
+   "sha256": "3972657c0cf22fae838555267047f3ef69b3154e9f7b846b2bf680ef4765d56f",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-7",
+   "personagem": "serena",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-3",
+   "arquivo": "serena-cabelo-4-blusa-3-sheet.webp",
+   "bytes": 538788,
+   "sha256": "0821edb5765718ebcd267403132c8c388734a95e7c2f8f319e65429d6a8e9405",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-7",
+   "personagem": "serena",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-4",
+   "arquivo": "serena-cabelo-4-blusa-4-sheet.webp",
+   "bytes": 503530,
+   "sha256": "b4a5ad59a0a252146c89cb7dc9d07f91a67af07fda25fa9bccc95875b963f5e2",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-8",
+   "personagem": "dante",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-1",
+   "arquivo": "dante-cabelo-1-blusa-1-sheet.webp",
+   "bytes": 432208,
+   "sha256": "5e472ac2af8ba610a721c30547a1168128bd023644bd7d292d4a3b09dc47e682",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-8",
+   "personagem": "dante",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-2",
+   "arquivo": "dante-cabelo-1-blusa-2-sheet.webp",
+   "bytes": 409848,
+   "sha256": "0f5812bb15cd4b4f86e93aa127139651394f7a61f369d72d43f5297280fe9b9e",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-8",
+   "personagem": "dante",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-3",
+   "arquivo": "dante-cabelo-1-blusa-3-sheet.webp",
+   "bytes": 422372,
+   "sha256": "c3f4a9f362d956638082ab57884c58abd5f8edd45cc982a9cd8c0ca7cfe02c51",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-8",
+   "personagem": "dante",
+   "cabeloId": "cabelo-1",
+   "blusaId": "blusa-4",
+   "arquivo": "dante-cabelo-1-blusa-4-sheet.webp",
+   "bytes": 420962,
+   "sha256": "de81bdc7b27d93136f8ae48995e2a44868b6001544462ee4ed7fec45b34aa9fc",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-8",
+   "personagem": "dante",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-1",
+   "arquivo": "dante-cabelo-2-blusa-1-sheet.webp",
+   "bytes": 448188,
+   "sha256": "e94d195336ed003000f05aa7a5e914686d29282369fcd0c14034dfb045745ca1",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-8",
+   "personagem": "dante",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-2",
+   "arquivo": "dante-cabelo-2-blusa-2-sheet.webp",
+   "bytes": 413730,
+   "sha256": "65038337a86950ebb7e579b1cff28f6e9dd02e1c8f8c71361b76c719f7d36151",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-8",
+   "personagem": "dante",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-3",
+   "arquivo": "dante-cabelo-2-blusa-3-sheet.webp",
+   "bytes": 428850,
+   "sha256": "badceb3f9328c4de894d1d9a81cc9caeafdf3c415dac1188663b864ca333d603",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-8",
+   "personagem": "dante",
+   "cabeloId": "cabelo-2",
+   "blusaId": "blusa-4",
+   "arquivo": "dante-cabelo-2-blusa-4-sheet.webp",
+   "bytes": 422740,
+   "sha256": "bfbac6672b05a872e4f19228e85255204b95bb8882f9d3794f9a064d6e53230c",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-8",
+   "personagem": "dante",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-1",
+   "arquivo": "dante-cabelo-3-blusa-1-sheet.webp",
+   "bytes": 490916,
+   "sha256": "55f51ccfaf655d856adac2f08d0e327ce296992065c04277ec29f541e1a3906c",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-8",
+   "personagem": "dante",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-2",
+   "arquivo": "dante-cabelo-3-blusa-2-sheet.webp",
+   "bytes": 477914,
+   "sha256": "9bd744db01c2297f9cfb7be01edf68e73dee82c7c07e334670045a88dd43b458",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-8",
+   "personagem": "dante",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-3",
+   "arquivo": "dante-cabelo-3-blusa-3-sheet.webp",
+   "bytes": 490742,
+   "sha256": "06d4b38e9f1bcce4e3197dfa769b5afa04f175bd59da78c49d3dcda9892aa68b",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-8",
+   "personagem": "dante",
+   "cabeloId": "cabelo-3",
+   "blusaId": "blusa-4",
+   "arquivo": "dante-cabelo-3-blusa-4-sheet.webp",
+   "bytes": 486422,
+   "sha256": "b3b3ba2d9fce8b7626bfb45f1e36f6867076ac61982527829793206f483fb214",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-8",
+   "personagem": "dante",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-1",
+   "arquivo": "dante-cabelo-4-blusa-1-sheet.webp",
+   "bytes": 524514,
+   "sha256": "b8b3b2df008d7476b78b3d609f2294012927e3ea3ce29231ae8270c6dc1ec00b",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-8",
+   "personagem": "dante",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-2",
+   "arquivo": "dante-cabelo-4-blusa-2-sheet.webp",
+   "bytes": 513402,
+   "sha256": "dca8df42434bf1e76a5c79471481973184a92f3d971091c4c32298cb41befcc4",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-8",
+   "personagem": "dante",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-3",
+   "arquivo": "dante-cabelo-4-blusa-3-sheet.webp",
+   "bytes": 529442,
+   "sha256": "b046cd6b8cb24c56bd535720c475da16be05d5b7acdac74fd0f0745d236662d5",
+   "larguraPx": 2460,
+   "alturaPx": 2280
+  },
+  {
+   "personagemId": "personagem-8",
+   "personagem": "dante",
+   "cabeloId": "cabelo-4",
+   "blusaId": "blusa-4",
+   "arquivo": "dante-cabelo-4-blusa-4-sheet.webp",
+   "bytes": 526614,
+   "sha256": "eed2e30ddfcb143a54e1df1f14d3f306769951518b1b57e95b39e954d97eb487",
+   "larguraPx": 2460,
+   "alturaPx": 2280
   }
+ ],
+ "folha": {
+  "grade": {
+   "colunas": 6,
+   "linhas": 6,
+   "celulaLarguraPx": 410,
+   "celulaAlturaPx": 380,
+   "larguraPx": 2460,
+   "alturaPx": 2280,
+   "totalDePoses": 34,
+   "celulasVazias": [
+    34,
+    35
+   ],
+   "ordem": "linha a linha, da esquerda para a direita, de cima para baixo; coluna = indice % 6, linha = floor(indice / 6); recorte em px = (coluna*410, linha*380, 410, 380)"
+  },
+  "ancora": "pés na borda inferior da célula em todas as poses; quadros normais centrados na célula, quadros de pulo (mais largos, braços abertos) preenchendo a célula",
+  "desenhoNoJogo": {
+   "caixaDoPersonagem": "altura = charH (ver tamanhoDoPersonagem), largura = charH * 500/760; a caixa fica de pé sobre o ponto dos pés (centro inferior da caixa = posição dos pés na tela)",
+   "caixaDaFolha": "altura = charH, proporção 820/760 (= célula 410/380), centrada horizontalmente na caixa do personagem, pés na borda inferior",
+   "css": "background-size: 600% 600%; background-position: (coluna*20)% (linha*20)%; trocar de pose é só mover o background-position de um único elemento",
+   "sistemaAntBug": "uma única folha por personagem/variante, carregada e decodificada uma vez (prévia atrás do menu só da selecionada), conferida pose a pose na tela de carregamento e nunca trocada, redesenhada ou liberada durante a partida; sem camadas de desenho"
+  },
+  "conjuntos": {
+   "paradoFrente": [
+    0
+   ],
+   "andarFrente": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "andarLado": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "andarCostas": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "agacharFrente": [
+    13,
+    14,
+    15,
+    16
+   ],
+   "agacharLado": [
+    17,
+    18,
+    19,
+    20
+   ],
+   "agacharCostas": [
+    21,
+    22,
+    23,
+    24
+   ],
+   "pularFrente": [
+    25,
+    26,
+    27
+   ],
+   "pularLado": [
+    28,
+    29,
+    30
+   ],
+   "pularCostas": [
+    31,
+    32,
+    33
+   ]
+  },
+  "poses": [
+   {
+    "indice": 0,
+    "conjunto": "parado",
+    "direcao": "frente",
+    "papel": "parado de frente (idle)",
+    "coluna": 0,
+    "linha": 0,
+    "recortePx": {
+     "x": 0,
+     "y": 0,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 1,
+    "conjunto": "andar",
+    "direcao": "frente",
+    "papel": "quadro 1 do ciclo de andar de frente",
+    "coluna": 1,
+    "linha": 0,
+    "recortePx": {
+     "x": 410,
+     "y": 0,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 2,
+    "conjunto": "andar",
+    "direcao": "frente",
+    "papel": "quadro 2 do ciclo de andar de frente",
+    "coluna": 2,
+    "linha": 0,
+    "recortePx": {
+     "x": 820,
+     "y": 0,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 3,
+    "conjunto": "andar",
+    "direcao": "frente",
+    "papel": "quadro 3 do ciclo de andar de frente",
+    "coluna": 3,
+    "linha": 0,
+    "recortePx": {
+     "x": 1230,
+     "y": 0,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 4,
+    "conjunto": "andar",
+    "direcao": "frente",
+    "papel": "quadro 4 do ciclo de andar de frente",
+    "coluna": 4,
+    "linha": 0,
+    "recortePx": {
+     "x": 1640,
+     "y": 0,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 5,
+    "conjunto": "andar",
+    "direcao": "lado",
+    "papel": "quadro 1 do ciclo de andar de lado",
+    "coluna": 5,
+    "linha": 0,
+    "recortePx": {
+     "x": 2050,
+     "y": 0,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 6,
+    "conjunto": "andar",
+    "direcao": "lado",
+    "papel": "quadro 2 do ciclo de andar de lado",
+    "coluna": 0,
+    "linha": 1,
+    "recortePx": {
+     "x": 0,
+     "y": 380,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 7,
+    "conjunto": "andar",
+    "direcao": "lado",
+    "papel": "quadro 3 do ciclo de andar de lado",
+    "coluna": 1,
+    "linha": 1,
+    "recortePx": {
+     "x": 410,
+     "y": 380,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 8,
+    "conjunto": "andar",
+    "direcao": "lado",
+    "papel": "quadro 4 do ciclo de andar de lado",
+    "coluna": 2,
+    "linha": 1,
+    "recortePx": {
+     "x": 820,
+     "y": 380,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 9,
+    "conjunto": "andar",
+    "direcao": "costas",
+    "papel": "quadro 1 do ciclo de andar de costas",
+    "coluna": 3,
+    "linha": 1,
+    "recortePx": {
+     "x": 1230,
+     "y": 380,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 10,
+    "conjunto": "andar",
+    "direcao": "costas",
+    "papel": "quadro 2 do ciclo de andar de costas",
+    "coluna": 4,
+    "linha": 1,
+    "recortePx": {
+     "x": 1640,
+     "y": 380,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 11,
+    "conjunto": "andar",
+    "direcao": "costas",
+    "papel": "quadro 3 do ciclo de andar de costas",
+    "coluna": 5,
+    "linha": 1,
+    "recortePx": {
+     "x": 2050,
+     "y": 380,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 12,
+    "conjunto": "andar",
+    "direcao": "costas",
+    "papel": "quadro 4 do ciclo de andar de costas",
+    "coluna": 0,
+    "linha": 2,
+    "recortePx": {
+     "x": 0,
+     "y": 760,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 13,
+    "conjunto": "agachar",
+    "direcao": "frente",
+    "papel": "agachado parado de frente",
+    "coluna": 1,
+    "linha": 2,
+    "recortePx": {
+     "x": 410,
+     "y": 760,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 14,
+    "conjunto": "agachar",
+    "direcao": "frente",
+    "papel": "passo agachado de frente",
+    "coluna": 2,
+    "linha": 2,
+    "recortePx": {
+     "x": 820,
+     "y": 760,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 15,
+    "conjunto": "agachar",
+    "direcao": "frente",
+    "papel": "passagem agachado de frente",
+    "coluna": 3,
+    "linha": 2,
+    "recortePx": {
+     "x": 1230,
+     "y": 760,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 16,
+    "conjunto": "agachar",
+    "direcao": "frente",
+    "papel": "passo oposto agachado de frente",
+    "coluna": 4,
+    "linha": 2,
+    "recortePx": {
+     "x": 1640,
+     "y": 760,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 17,
+    "conjunto": "agachar",
+    "direcao": "lado",
+    "papel": "agachado parado de lado",
+    "coluna": 5,
+    "linha": 2,
+    "recortePx": {
+     "x": 2050,
+     "y": 760,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 18,
+    "conjunto": "agachar",
+    "direcao": "lado",
+    "papel": "passo agachado de lado",
+    "coluna": 0,
+    "linha": 3,
+    "recortePx": {
+     "x": 0,
+     "y": 1140,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 19,
+    "conjunto": "agachar",
+    "direcao": "lado",
+    "papel": "passagem agachado de lado",
+    "coluna": 1,
+    "linha": 3,
+    "recortePx": {
+     "x": 410,
+     "y": 1140,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 20,
+    "conjunto": "agachar",
+    "direcao": "lado",
+    "papel": "passo oposto agachado de lado",
+    "coluna": 2,
+    "linha": 3,
+    "recortePx": {
+     "x": 820,
+     "y": 1140,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 21,
+    "conjunto": "agachar",
+    "direcao": "costas",
+    "papel": "agachado parado de costas",
+    "coluna": 3,
+    "linha": 3,
+    "recortePx": {
+     "x": 1230,
+     "y": 1140,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 22,
+    "conjunto": "agachar",
+    "direcao": "costas",
+    "papel": "passo agachado de costas",
+    "coluna": 4,
+    "linha": 3,
+    "recortePx": {
+     "x": 1640,
+     "y": 1140,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 23,
+    "conjunto": "agachar",
+    "direcao": "costas",
+    "papel": "passagem agachado de costas",
+    "coluna": 5,
+    "linha": 3,
+    "recortePx": {
+     "x": 2050,
+     "y": 1140,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 24,
+    "conjunto": "agachar",
+    "direcao": "costas",
+    "papel": "passo oposto agachado de costas",
+    "coluna": 0,
+    "linha": 4,
+    "recortePx": {
+     "x": 0,
+     "y": 1520,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 25,
+    "conjunto": "pular",
+    "direcao": "frente",
+    "papel": "subindo de frente",
+    "coluna": 1,
+    "linha": 4,
+    "recortePx": {
+     "x": 410,
+     "y": 1520,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 26,
+    "conjunto": "pular",
+    "direcao": "frente",
+    "papel": "topo do pulo de frente",
+    "coluna": 2,
+    "linha": 4,
+    "recortePx": {
+     "x": 820,
+     "y": 1520,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 27,
+    "conjunto": "pular",
+    "direcao": "frente",
+    "papel": "descendo de frente",
+    "coluna": 3,
+    "linha": 4,
+    "recortePx": {
+     "x": 1230,
+     "y": 1520,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 28,
+    "conjunto": "pular",
+    "direcao": "lado",
+    "papel": "subindo de lado",
+    "coluna": 4,
+    "linha": 4,
+    "recortePx": {
+     "x": 1640,
+     "y": 1520,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 29,
+    "conjunto": "pular",
+    "direcao": "lado",
+    "papel": "topo do pulo de lado",
+    "coluna": 5,
+    "linha": 4,
+    "recortePx": {
+     "x": 2050,
+     "y": 1520,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 30,
+    "conjunto": "pular",
+    "direcao": "lado",
+    "papel": "descendo de lado",
+    "coluna": 0,
+    "linha": 5,
+    "recortePx": {
+     "x": 0,
+     "y": 1900,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 31,
+    "conjunto": "pular",
+    "direcao": "costas",
+    "papel": "subindo de costas",
+    "coluna": 1,
+    "linha": 5,
+    "recortePx": {
+     "x": 410,
+     "y": 1900,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 32,
+    "conjunto": "pular",
+    "direcao": "costas",
+    "papel": "topo do pulo de costas",
+    "coluna": 2,
+    "linha": 5,
+    "recortePx": {
+     "x": 820,
+     "y": 1900,
+     "w": 410,
+     "h": 380
+    }
+   },
+   {
+    "indice": 33,
+    "conjunto": "pular",
+    "direcao": "costas",
+    "papel": "descendo de costas",
+    "coluna": 3,
+    "linha": 5,
+    "recortePx": {
+     "x": 1230,
+     "y": 1900,
+     "w": 410,
+     "h": 380
+    }
+   }
+  ],
+  "regrasDeUso": {
+   "direcoes": "frente = andando para o sul (descendo, y cresce); costas = norte (subindo); lado = leste/oeste, com espelhamento horizontal (scaleX = +1 para leste, -1 para oeste; frente/costas sempre scaleX = +1)",
+   "escolhaDaDirecao": "com histerese sobre o vetor normalizado do joystick (dirX, dirY): se a direção atual é lado, só sai dela se |dirY| > |dirX|*1.25 (vira frente se dirY>0, costas se dirY<0); se não é lado, vira lado se |dirX| > |dirY|*1.25, senão se |dirY| >= |dirX| vira frente (dirY>0) ou costas (dirY<0), senão mantém a direção atual. O lado (facing) só atualiza em direção lado com |dirX| > 0.2",
+   "parado": "frente: pose 0; lado: pose 6 (quadro de passagem do ciclo, espelhada conforme o lado); costas: pose 10. Parar mantém a direção que estava, sem virar para frente. Respiração sutil (scale/translate senoidal) é transform, não troca de pose",
+   "andar": "ciclo na ordem do conjunto (ex.: frente 1,2,3,4,1,...); stepIndex = floor(phase / (pi/2)), pose = conjunto[stepIndex % 4]; phase += dt * 9 * (velocidadeConfig/100) * moveFactor * speedFactor (cadência proporcional à velocidade real no chão)",
+   "agachar": "agachado parado: primeira pose do conjunto da direção (13/17/21); andando agachado: ordem de exibição [passo, passagem, passo oposto, passagem] = frente [14,15,16,15], lado [18,19,20,19], costas [22,23,24,23], com o mesmo stepIndex do andar. A pose agachada aparece quando crouchAmt > 0.5 (transição exponencial, tau 0.08s, com squash scaleY = 1 - 0.13*sin(pi*crouchAmt)); andando agachado moveFactor = 0.5 (metade da velocidade)",
+   "pular": "duração 0.62s (jumpT de 0 a 1); pose do conjunto da direção: jumpT < 0.36 subindo, < 0.64 topo, senão descendo; altura = sin(pi*jumpT), elevação do desenho = altura * charH * 0.34 (a sombra fica no chão, encolhendo/desbotando 1 - altura*0.45); poses de pulo desenhadas uniformemente 1.06x maiores (JUMP_SCALE), pivotando nos pés, sem squash; no ar mantém o moveFactor da decolagem",
+   "online": "o estado sincronizado carrega o índice exato da pose (0-33), mirror (+1/-1), jump e crouch (0-1), posição dos pés e velocidade; o outro aparelho desenha a mesma pose da folha do personagem/cabelo dele"
+  }
+ },
+ "mapa": {
+  "arquivo": "casa.webp",
+  "bytes": 630456,
+  "sha256": "6242dee7666103206332ff3cd225fc80e393fe882014f37f9a62046212573816",
+  "larguraPx": 2496,
+  "alturaPx": 3180,
+  "pxPorUnidadeDoMundo": 240,
+  "descricao": "Imagem única pré-renderizada da casa inteira (sala embaixo ocupando toda a largura, corredor de largura total acima dela estendendo-se para a esquerda além da cozinha, cozinha no canto superior direito; portas da sala e da cozinha alinhadas, de frente uma para a outra através do corredor). No jogo ela é movida como um todo pela câmera, sem redesenhar nada por quadro",
+  "mundo": {
+   "largura": 10.4,
+   "altura": 13.25,
+   "unidade": "unidades do mundo",
+   "origem": "canto superior esquerdo da imagem; x cresce para leste (direita), y cresce para o sul (baixo); a imagem cobre o mundo inteiro, incluindo a margem ao redor da casa"
+  },
+  "inicio": {
+   "x": 5.2,
+   "y": 10.59,
+   "descricao": "sobre o tapete da sala, ao sul da mesa de centro, de frente para a sala (direção inicial: frente)"
+  },
+  "salaDy": 5.44,
+  "salaDyDescricao": "a sala foi desenhada nas coordenadas originais e deslocada 5.44 para o sul para caber corredor e cozinha acima; os colisores da sala abaixo já estão nas coordenadas finais do mundo (deslocamento aplicado)",
+  "comodosInteriores": [
+   {
+    "nome": "cozinha",
+    "x": 4.9,
+    "y": 1.04,
+    "w": 4.46,
+    "h": 3.26
+   },
+   {
+    "nome": "corredor",
+    "x": 1.04,
+    "y": 4.64,
+    "w": 8.32,
+    "h": 1.5
+   },
+   {
+    "nome": "sala",
+    "x": 1.04,
+    "y": 6.48,
+    "w": 8.32,
+    "h": 5.72
+   }
+  ],
+  "portas": [
+   {
+    "nome": "porta da cozinha (na parede norte do corredor)",
+    "x": 7.0,
+    "y": 4.3,
+    "w": 1.2,
+    "h": 0.34,
+    "descricao": "vão livre na parede, sem colisor; liga corredor (y 4.64-6.14) à cozinha"
+   },
+   {
+    "nome": "porta da sala (na parede norte da sala)",
+    "x": 7.0,
+    "y": 6.14,
+    "w": 1.2,
+    "h": 0.34,
+    "descricao": "vão livre na parede, sem colisor; alinhada de frente para a porta da cozinha através do corredor; liga corredor à sala"
+   }
+  ],
+  "colisores": [
+   {
+    "rotulo": "parede norte da cozinha",
+    "tipo": "parede",
+    "x": 4.56,
+    "y": 0.7,
+    "w": 5.14,
+    "h": 0.34
+   },
+   {
+    "rotulo": "parede oeste da cozinha",
+    "tipo": "parede",
+    "x": 4.56,
+    "y": 0.7,
+    "w": 0.34,
+    "h": 3.94
+   },
+   {
+    "rotulo": "parede leste da cozinha e do corredor",
+    "tipo": "parede",
+    "x": 9.36,
+    "y": 0.7,
+    "w": 0.34,
+    "h": 5.78
+   },
+   {
+    "rotulo": "parede norte do corredor, trecho oeste da porta da cozinha",
+    "tipo": "parede",
+    "x": 0.7,
+    "y": 4.3,
+    "w": 6.3,
+    "h": 0.34
+   },
+   {
+    "rotulo": "parede norte do corredor, trecho leste da porta da cozinha",
+    "tipo": "parede",
+    "x": 8.2,
+    "y": 4.3,
+    "w": 1.5,
+    "h": 0.34
+   },
+   {
+    "rotulo": "parede do fundo oeste do corredor",
+    "tipo": "parede",
+    "x": 0.7,
+    "y": 4.3,
+    "w": 0.34,
+    "h": 2.18
+   },
+   {
+    "rotulo": "parede norte da sala, trecho oeste da porta da sala",
+    "tipo": "parede",
+    "x": 0.7,
+    "y": 6.14,
+    "w": 6.3,
+    "h": 0.34
+   },
+   {
+    "rotulo": "parede norte da sala, trecho leste da porta da sala",
+    "tipo": "parede",
+    "x": 8.2,
+    "y": 6.14,
+    "w": 1.5,
+    "h": 0.34
+   },
+   {
+    "rotulo": "parede sul da sala",
+    "tipo": "parede",
+    "x": 0.7,
+    "y": 12.2,
+    "w": 9.0,
+    "h": 0.34
+   },
+   {
+    "rotulo": "parede oeste da sala",
+    "tipo": "parede",
+    "x": 0.7,
+    "y": 6.14,
+    "w": 0.34,
+    "h": 6.4
+   },
+   {
+    "rotulo": "parede leste da sala",
+    "tipo": "parede",
+    "x": 9.36,
+    "y": 6.14,
+    "w": 0.34,
+    "h": 6.4
+   },
+   {
+    "rotulo": "despensa e bancada norte com pia e fogão",
+    "tipo": "movel",
+    "x": 4.9,
+    "y": 1.04,
+    "w": 3.72,
+    "h": 0.64
+   },
+   {
+    "rotulo": "geladeira, canto nordeste da cozinha",
+    "tipo": "movel",
+    "x": 8.62,
+    "y": 1.04,
+    "w": 0.74,
+    "h": 0.74
+   },
+   {
+    "rotulo": "bancada oeste com prateleiras",
+    "tipo": "movel",
+    "x": 4.9,
+    "y": 1.68,
+    "w": 0.6,
+    "h": 1.9
+   },
+   {
+    "rotulo": "mesa e cadeiras da cozinha",
+    "tipo": "movel",
+    "x": 5.72,
+    "y": 2.14,
+    "w": 1.92,
+    "h": 1.72
+   },
+   {
+    "rotulo": "planta, canto sudoeste da cozinha",
+    "tipo": "movel",
+    "x": 4.92,
+    "y": 3.65,
+    "w": 0.6,
+    "h": 0.6
+   },
+   {
+    "rotulo": "balde de esfregão",
+    "tipo": "movel",
+    "x": 5.58,
+    "y": 3.78,
+    "w": 0.42,
+    "h": 0.42
+   },
+   {
+    "rotulo": "caixotes, fundo oeste do corredor",
+    "tipo": "movel",
+    "x": 1.12,
+    "y": 4.76,
+    "w": 0.92,
+    "h": 0.92
+   },
+   {
+    "rotulo": "barril do corredor",
+    "tipo": "movel",
+    "x": 1.98,
+    "y": 5.58,
+    "w": 0.54,
+    "h": 0.54
+   },
+   {
+    "rotulo": "planta, fundo leste do corredor",
+    "tipo": "movel",
+    "x": 8.74,
+    "y": 5.12,
+    "w": 0.56,
+    "h": 0.56
+   },
+   {
+    "rotulo": "estante de livros, noroeste da sala",
+    "tipo": "movel",
+    "x": 1.25,
+    "y": 6.56,
+    "w": 1.9,
+    "h": 0.48
+   },
+   {
+    "rotulo": "lareira, norte da sala",
+    "tipo": "movel",
+    "x": 4.35,
+    "y": 6.56,
+    "w": 1.7,
+    "h": 0.62
+   },
+   {
+    "rotulo": "estante, parede leste da sala",
+    "tipo": "movel",
+    "x": 8.82,
+    "y": 6.74,
+    "w": 0.48,
+    "h": 2.1
+   },
+   {
+    "rotulo": "sofá, oeste da sala",
+    "tipo": "movel",
+    "x": 1.45,
+    "y": 7.79,
+    "w": 1.0,
+    "h": 2.9
+   },
+   {
+    "rotulo": "mesa de centro da sala",
+    "tipo": "movel",
+    "x": 3.85,
+    "y": 8.99,
+    "w": 1.35,
+    "h": 0.75
+   },
+   {
+    "rotulo": "poltrona, leste da sala",
+    "tipo": "movel",
+    "x": 6.35,
+    "y": 8.79,
+    "w": 1.05,
+    "h": 1.15
+   },
+   {
+    "rotulo": "mesinha com abajur, sudoeste da sala",
+    "tipo": "movel",
+    "x": 1.5,
+    "y": 10.94,
+    "w": 0.62,
+    "h": 0.62
+   },
+   {
+    "rotulo": "abajur de chão, nordeste da sala",
+    "tipo": "movel",
+    "x": 8.15,
+    "y": 6.79,
+    "w": 0.5,
+    "h": 0.5
+   },
+   {
+    "rotulo": "mesa redonda, sudeste da sala",
+    "tipo": "movel",
+    "x": 7.35,
+    "y": 10.59,
+    "w": 1.25,
+    "h": 1.15
+   },
+   {
+    "rotulo": "baú, parede sul da sala",
+    "tipo": "movel",
+    "x": 4.6,
+    "y": 11.56,
+    "w": 1.25,
+    "h": 0.55
+   },
+   {
+    "rotulo": "planta ao lado da lareira",
+    "tipo": "movel",
+    "x": 6.35,
+    "y": 6.74,
+    "w": 0.55,
+    "h": 0.55
+   },
+   {
+    "rotulo": "planta, sul da sala",
+    "tipo": "movel",
+    "x": 2.28,
+    "y": 11.26,
+    "w": 0.55,
+    "h": 0.55
+   },
+   {
+    "rotulo": "planta, parede leste da sala",
+    "tipo": "movel",
+    "x": 8.72,
+    "y": 9.79,
+    "w": 0.58,
+    "h": 0.58
+   }
+  ],
+  "colisao": {
+   "caixaDosPes": "retângulo centrado na posição dos pés, mais estreito que o desenho: meia-largura hw = charUnits * 0.11, meia-profundidade hd = charUnits * 0.055, onde charUnits = charH / unitPx (altura do personagem em unidades do mundo); escala com a configuração de tamanho",
+   "teste": "sobreposição AABB estrita da caixa dos pés com cada colisor: x-hw < r.x+r.w && x+hw > r.x && y-hd < r.y+r.h && y+hd > r.y",
+   "resolucao": "mover um eixo por vez (desliza ao longo das paredes), em 2 subpassos por quadro para não atravessar parede fina; se um redimensionamento deixar os pés dentro de parede, sair para o ponto livre mais próximo (anéis de 0.08 até 1.2, 16 direções)",
+   "paredesEPortas": "paredes e móveis bloqueiam; as portas são os vãos sem colisor listados em portas"
+  },
+  "camera": {
+   "alturaVisivelUnidades": 4.5,
+   "unitPx": "alturaDoPalcoPx / 4.5 (pixels por unidade do mundo); o mapa é desenhado com largura 10.4*unitPx e altura 13.25*unitPx, transladado por (-cam.x*unitPx, -cam.y*unitPx)",
+   "alvo": "cam = clamp(posicaoDosPes - tamanhoVisivel/2, 0, mundo - tamanhoVisivel) por eixo, com suavização exponencial tau 0.09s; pés na tela = ((x-cam.x)*unitPx, (y-cam.y)*unitPx)"
+  },
+  "tamanhoDoPersonagem": {
+   "config": "20 a 120 (%), padrão 100; a casa e os móveis são proporcionados ao personagem a 30% (cerca de 1 unidade de altura: 0.30 * 0.72 * 4.5 = 0.97)",
+   "charH": "min(clamp(220px, 72vmin, 384px) * (config/100), 88vmin)"
+  },
+  "movimento": {
+   "joystick": "magnitude <= 0.12 = parado; speedFactor = min(1, (magnitude-0.12)/0.88); andando se speedFactor > 0.03; vetor suavizado exponencialmente (tau 0.06s)",
+   "velocidadeNoChao": "2.34 * (velocidadeConfig/100) * moveFactor * speedFactor unidades do mundo por segundo (= 0.52 alturas de palco/s), mesma em todas as direções (vetor normalizado); velocidadeConfig de 50 a 200, padrão 100"
+  }
+ }
 }
