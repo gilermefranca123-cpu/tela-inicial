@@ -16,15 +16,17 @@ Servidor de jogo dedicado + pacote instalável (PWA), ao lado do jogo atual
   configurações, joystick/agachar/pular, pílula da sala com
   "conexão direta / direto parcial / conectando direto… / conexão reserva",
   outro personagem deslizando só entre posições reais, sem passar do ponto).
-- `client/assets/` — arte final ORIGINAL exportada do jogo atual pelo
-  builder do artefato (cópias byte a byte, sha256 em `assets.json`):
-  folha de poses única de cada personagem/variante (Gregory
-  Preso/Curto/Solto, Jinx, Bartolomeu, Ekko, Miracula; 34 poses),
-  mapa da casa em imagem única pré-renderizada (`casa.webp`,
-  sala+corredor+cozinha), geometria/colisores em `assets.json` e
-  miniaturas de avatar/quadradinhos em `assets/thumbs/`. Ant bug:
-  animar é só mover o background-position de um elemento, só o
-  personagem selecionado (e quem está na sala) carrega a folha,
+- `client/assets/` — arte dos personagens aprovada pelo Daniel,
+  personagem por personagem, nas folhas de contato das 16 combinações
+  cabelo x blusa (`artes-aprovacao/<personagem>/`, integradas por
+  `scripts/integrar-artes-aprovadas.py`): 128 folhas de poses desenhadas
+  prontas (8 personagens x 4 cabelos x 4 blusas, 34 poses cada,
+  sha256 em `assets.json`), mapa da casa em imagem única
+  pré-renderizada (`casa.webp`, sala+corredor+cozinha),
+  geometria/colisores em `assets.json`, miniaturas das 128 combinações
+  em `assets/thumbs/` e máscaras de calça/sapato em `assets/masks/`.
+  Ant bug: animar é só mover o background-position de um elemento, só
+  o personagem selecionado (e quem está na sala) carrega a folha,
   câmera só desliza a imagem do mapa, carregamento real conferindo
   as 34 poses antes de entrar.
 - Personagens e modificações: 8 personagens (Gregory, Jinx,
@@ -32,21 +34,14 @@ Servidor de jogo dedicado + pacote instalável (PWA), ao lado do jogo atual
   provisórios dos novos), todos com cabelo, blusa, calça e sapato em
   4 opções cada (a 1ª é a original), com prévia ao selecionar,
   salvamento por personagem no aparelho e outro jogador vendo a
-  modificação no online. Gregory ganhou o cabelo Trança e a 4ª opção
-  de cada roupa. A arte de cada estilo já vem desenhada numa folha
-  base (`scripts/processar-personagens.py` e
-  `scripts/processar-casaco-vinho.py`, sem contorno branco); variante
-  de cor é aplicada ao carregar, uma vez, só nos pixels da máscara
-  daquela peça (`scripts/gerar-mascaras.py`, rosto/pele fora da
-  máscara), compondo uma folha única — 2.048 combinações cobertas
-  sem camadas no jogo. Casacos vinho/verde do Gregory (4 cabelos,
-  Trança incluída) e calça/sapato já aprovados continuam nas
-  folhas/sobreposições desenhadas; o Curto + Casaco verde é derivado
-  da folha vinho só pelos pixels da máscara do casaco. Máscara v2
-  (2026-12-31): direção da pose (frente/lado/costas), limpeza por
-  componente, pele/rosto/mão protegidos e barra do casaco longo fora
-  da calça/sapato — corrigiu rosto tingido, cabelo voltando à cor
-  atrás, peça em pedaços e mancha na barra.
+  modificação no online. Cabelo x blusa são as folhas desenhadas
+  aprovadas — nenhuma sai por máscara/repintura, que tingia rosto e
+  cabelo. Calça/sapato seguem o caminho atual: cor aplicada ao
+  carregar, uma vez, só nos pixels da máscara daquela peça naquela
+  folha (`scripts/gerar-mascaras.py`: direção da pose, componente,
+  pele/rosto/cabelo protegidos, barra do casaco longo fora da calça),
+  compondo uma folha única — 2.048 combinações cobertas sem camadas
+  no jogo.
 - `test/` — testes locais (`npm test`): servidor/online e arte final.
 - `Dockerfile` e `render.yaml` — prontos para hospedar.
 
