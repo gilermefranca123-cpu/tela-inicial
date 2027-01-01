@@ -1,6 +1,6 @@
 // Atualização simples: ao abrir com internet, busca a versão nova;
 // sem internet, abre a última guardada. O jogo online sempre usa a rede.
-const CACHE = 'tela-inicial-v17';
+const CACHE = 'tela-inicial-v18';
 // Miniaturas das 128 combinações aprovadas (avatar/quadradinho/prévia)
 // e máscaras de calça/sapato delas; folha de poses só a selecionada
 // carrega (e fica no cache de uso), ant bug.
