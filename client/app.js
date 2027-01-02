@@ -1,138 +1,67 @@
 'use strict';
-/* Tela Inicial — pacote instalável com a arte final portada do jogo atual.
-   Ant bug: folha de poses única por personagem/variante (animar é só mover
-   o background-position de um elemento), só o selecionado (e quem está na
-   sala) carrega, mapa em imagem única que a câmera só desliza,
-   carregamento real conferindo as 34 poses antes de entrar.
+/* Tela Inicial — pacote instalável (v19).
+   Ant bug: folha de poses única por personagem (animar é só mover o
+   background-position de um elemento), só o selecionado (e quem está na
+   sala) carrega a folha, mapa em imagem única que a câmera só desliza,
+   carregamento real conferindo as 63 poses antes de entrar.
    Online: movimento direto entre aparelhos (WebRTC, STUN liberado);
    reserva pelo servidor em conexão permanente (WebSocket).
    Outro personagem: desliza só entre posições reais, nunca passa do ponto.
 
-   Personagens e modificações: 8 personagens, todos com cabelo, blusa,
-   calça e sapato em 4 opções cada (a 1ª é a original). Cabelo x blusa
-   são folhas desenhadas prontas aprovadas pelo Daniel, uma por
-   combinação (16 por personagem, scripts/integrar-artes-aprovadas.py):
-   nenhuma sai por máscara/repintura, que tingia rosto e cabelo.
-   Calça/sapato seguem o caminho atual: variante de cor aplicada ao
-   carregar, uma vez, só nos pixels da máscara daquela peça naquela
-   folha (rosto/cabelo/casaco fora dela), compondo uma folha única —
-   sem camadas no jogo e só a combinação selecionada carrega. */
-// Cor alvo de calça/sapato: [matiz, saturação, escala de luz, soma de
-// luz, teto de luz]. Cores dessaturadas no tom sombrio da arte.
-const C = {
-  vinho: [348, 0.42, 0.95, 0.01],
-  azul: [212, 0.4, 0.82, 0.01, 0.5], preto: [230, 0.05, 0.34, 0, 0.3],
-  marrom: [25, 0.42, 1.0, 0.01], cinza: [220, 0.06, 1.2, 0.04, 0.62],
-};
+   Personagens: 33, só o visual padrão — sem modificações. Cada um tem
+   uma folha 9x7 (63 poses, célula 410x380) e uma miniatura. Os nomes
+   dos 25 novos são provisórios. */
 const CHARACTERS = [
-  { id: 'personagem-1', name: 'Gregory', slug: 'gregory',
-    hairs: ['Preso', 'Curto', 'Solto', 'Trança'],
-    tops: ['Colete', 'Casaco vinho', 'Casaco verde', 'Casaco azul'],
-    pants: ['Preta', 'Marrom', 'Azul escura', 'Cinza'],
-    shoes: ['Bota preta', 'Bota marrom', 'Bota vinho', 'Bota azul'],
-    colors: { pants: [null, C.marrom, C.azul, C.cinza],
-      shoes: [null, C.marrom, C.vinho, C.azul] } },
-  { id: 'personagem-2', name: 'Jinx', slug: 'jinx',
-    hairs: ['Curto cobre', 'Longo cobre', 'Curto preto', 'Longo preto'],
-    tops: ['Casaco preto', 'Casaco vinho', 'Casaco verde', 'Casaco azul'],
-    pants: ['Preta', 'Marrom', 'Azul', 'Cinza'],
-    shoes: ['Bota preta', 'Bota marrom', 'Bota vinha', 'Bota azul'],
-    colors: { pants: [null, C.marrom, C.azul, C.cinza],
-      shoes: [null, C.marrom, C.vinho, C.azul] } },
-  { id: 'personagem-3', name: 'Bartolomeu', slug: 'bartolomeu',
-    hairs: ['Careca', 'Curto grisalho', 'Barba castanha', 'Curto castanho'],
-    tops: ['Jaqueta verde-azulada', 'Jaqueta vinha', 'Jaqueta marrom', 'Jaqueta azul'],
-    pants: ['Marrom', 'Preta', 'Azul', 'Cinza'],
-    shoes: ['Bota marrom', 'Bota preta', 'Bota vinha', 'Bota azul'],
-    colors: { pants: [null, C.preto, C.azul, C.cinza],
-      shoes: [null, C.preto, C.vinho, C.azul] } },
-  { id: 'personagem-4', name: 'Ekko', slug: 'ekko',
-    hairs: ['Bagunçado loiro', 'Preso loiro', 'Bagunçado preto', 'Preso preto'],
-    tops: ['Jaqueta roxa', 'Jaqueta verde', 'Jaqueta vinha', 'Jaqueta azul'],
-    pants: ['Azul', 'Preta', 'Marrom', 'Cinza'],
-    shoes: ['Bota cinza', 'Bota preta', 'Bota marrom', 'Bota vinha'],
-    colors: { pants: [null, C.preto, C.marrom, C.cinza],
-      shoes: [null, C.preto, C.marrom, C.vinho] } },
-  { id: 'personagem-5', name: 'Miracula', slug: 'miracula',
-    hairs: ['Longo prateado', 'Curto prateado', 'Longo preto', 'Curto preto'],
-    tops: ['Jaqueta verde', 'Jaqueta vinha', 'Jaqueta preta', 'Jaqueta azul'],
-    pants: ['Saia preta', 'Saia marrom', 'Saia azul', 'Saia vinha'],
-    shoes: ['Bota preta', 'Bota marrom', 'Bota vinha', 'Bota azul'],
-    colors: { pants: [null, C.marrom, C.azul, C.vinho],
-      shoes: [null, C.marrom, C.vinho, C.azul] } },
-  // Nomes provisórios dos novos (Daniel nomeia depois).
-  { id: 'personagem-6', name: 'Valéria', slug: 'valeria',
-    hairs: ['Tranças pretas', 'Curto cacheado', 'Tranças vermelhas', 'Curto ruivo'],
-    tops: ['Jaqueta vinha', 'Jaqueta verde', 'Jaqueta azul', 'Jaqueta preta'],
-    pants: ['Preta', 'Marrom', 'Azul', 'Cinza'],
-    shoes: ['Bota preta', 'Bota marrom', 'Bota vinha', 'Bota azul'],
-    colors: { pants: [null, C.marrom, C.azul, C.cinza],
-      shoes: [null, C.marrom, C.vinho, C.azul] } },
-  { id: 'personagem-7', name: 'Serena', slug: 'serena',
-    hairs: ['Solto preto', 'Preso preto', 'Solto prateado', 'Preso prateado'],
-    tops: ['Casaco verde-azulado', 'Casaco vinho', 'Casaco roxo', 'Casaco preto'],
-    pants: ['Preta', 'Marrom', 'Azul', 'Cinza'],
-    shoes: ['Bota preta', 'Bota marrom', 'Bota vinho', 'Bota azul'],
-    colors: { pants: [null, C.marrom, C.azul, C.cinza],
-      shoes: [null, C.marrom, C.vinho, C.azul] } },
-  { id: 'personagem-8', name: 'Dante', slug: 'dante',
-    hairs: ['Curto preto', 'Solto preto', 'Curto grisalho', 'Solto grisalho'],
-    tops: ['Jaqueta marrom', 'Jaqueta preta', 'Jaqueta verde', 'Jaqueta vinha'],
-    pants: ['Preta', 'Marrom', 'Azul', 'Cinza'],
-    shoes: ['Bota preta', 'Bota marrom', 'Bota vinha', 'Bota azul'],
-    colors: { pants: [null, C.marrom, C.azul, C.cinza],
-      shoes: [null, C.marrom, C.vinho, C.azul] } },
+  { id: 'personagem-1', name: 'Gregory', slug: 'gregory' },
+  { id: 'personagem-2', name: 'Jinx', slug: 'jinx' },
+  { id: 'personagem-3', name: 'Bartolomeu', slug: 'bartolomeu' },
+  { id: 'personagem-4', name: 'Ekko', slug: 'ekko' },
+  { id: 'personagem-5', name: 'Miracula', slug: 'miracula' },
+  { id: 'personagem-6', name: 'Valéria', slug: 'valeria' },
+  { id: 'personagem-7', name: 'Serena', slug: 'serena' },
+  { id: 'personagem-8', name: 'Dante', slug: 'dante' },
+  { id: 'personagem-9', name: 'Valentina', slug: 'valentina' },
+  { id: 'personagem-10', name: 'Rafaela', slug: 'rafaela' },
+  { id: 'personagem-11', name: 'Yasmin', slug: 'yasmin' },
+  { id: 'personagem-12', name: 'Giovanna', slug: 'giovanna' },
+  { id: 'personagem-13', name: 'Larissa', slug: 'larissa' },
+  { id: 'personagem-14', name: 'Helena', slug: 'helena' },
+  { id: 'personagem-15', name: 'Alice', slug: 'alice' },
+  { id: 'personagem-16', name: 'Sofia', slug: 'sofia' },
+  { id: 'personagem-17', name: 'Manuela', slug: 'manuela' },
+  { id: 'personagem-18', name: 'Clara', slug: 'clara' },
+  { id: 'personagem-19', name: 'Teresa', slug: 'teresa' },
+  { id: 'personagem-20', name: 'Aurora', slug: 'aurora' },
+  { id: 'personagem-21', name: 'Isabela', slug: 'isabela' },
+  { id: 'personagem-22', name: 'Bruno', slug: 'bruno' },
+  { id: 'personagem-23', name: 'Rafael', slug: 'rafael' },
+  { id: 'personagem-24', name: 'Diego', slug: 'diego' },
+  { id: 'personagem-25', name: 'André', slug: 'andre' },
+  { id: 'personagem-26', name: 'Lucas', slug: 'lucas' },
+  { id: 'personagem-27', name: 'Pedro', slug: 'pedro' },
+  { id: 'personagem-28', name: 'Thiago', slug: 'thiago' },
+  { id: 'personagem-29', name: 'Felipe', slug: 'felipe' },
+  { id: 'personagem-30', name: 'Gustavo', slug: 'gustavo' },
+  { id: 'personagem-31', name: 'Enzo', slug: 'enzo' },
+  { id: 'personagem-32', name: 'Caio', slug: 'caio' },
+  { id: 'personagem-33', name: 'Rex', slug: 'rex' },
 ];
 const charDef = (id) => CHARACTERS.find((c) => c.id === id) || CHARACTERS[0];
-const OPTION_KEYS = [
-  { key: 'hair', label: 'Cabelo', prefix: 'cabelo', names: 'hairs' },
-  { key: 'top', label: 'Blusa/casaco', prefix: 'blusa', names: 'tops' },
-  { key: 'pants', label: 'Calça', prefix: 'calca', names: 'pants' },
-  { key: 'shoes', label: 'Sapato', prefix: 'sapato', names: 'shoes' },
-];
-const optionId = (prefix, i) => prefix + '-' + (i + 1);
-const optionIndex = (id) => {
-  const n = parseInt(String(id || '').split('-')[1], 10);
-  return n >= 1 && n <= 4 ? n - 1 : 0;
+const validCharId = (id) =>
+  CHARACTERS.some((c) => c.id === id) ? id : 'personagem-1';
+const sheetFile = (character) => `${charDef(character).slug}-sheet.webp`;
+const thumbFile = (character) => `thumbs/${charDef(character).slug}.webp`;
+
+// ---------- poses (folha 9x7, 63 poses; mais frames, ant bug) ----------
+const poseRange = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const POSES = {
+  idle: { front: [0, 1], side: [2, 3], back: [4, 5] },
+  crouchIdle: { front: 6, side: 7, back: 8 },
+  walk: { front: poseRange(9, 16), side: poseRange(18, 25), back: poseRange(27, 34) },
+  crouchWalk: { front: poseRange(36, 41), side: poseRange(45, 50), back: poseRange(54, 59) },
+  jump: { front: [17, 26, 35, 42], side: [43, 44, 51, 52], back: [53, 60, 61, 62] },
 };
-// Modificação válida de um personagem (valor salvo/antigo fora da lista
-// volta para a original, sem quebrar).
-const outfitOf = (character, src) => {
-  const o = src && typeof src === 'object' ? src : {};
-  return {
-    hair: optionId('cabelo', optionIndex(o.hair)),
-    top: optionId('blusa', optionIndex(o.top)),
-    pants: optionId('calca', optionIndex(o.pants)),
-    shoes: optionId('sapato', optionIndex(o.shoes)),
-  };
-};
-const outfitName = (character, key, id) => {
-  const def = OPTION_KEYS.find((k) => k.key === key);
-  return charDef(character)[def.names][optionIndex(id)] || '';
-};
-// Cabelo x blusa: folha desenhada pronta aprovada por combinação
-// (16 por personagem); nenhuma sai por máscara. Só a selecionada carrega.
-function sheetFile(character, hair, outfit) {
-  const def = charDef(character);
-  return `${def.slug}-cabelo-${optionIndex(hair) + 1}-blusa-${optionIndex(outfit?.top) + 1}-sheet.webp`;
-}
-function thumbFile(character, hair, outfit) {
-  const def = charDef(character);
-  return `${def.slug}-cabelo-${optionIndex(hair) + 1}-blusa-${optionIndex(outfit?.top) + 1}.webp`;
-}
-const maskFile = (sheet) => 'masks/' + sheet.replace('-sheet.webp', '-mask.webp');
-const thumbMaskFile = (thumb) => 'masks/thumbs/' + thumb.replace('.webp', '-mask.webp');
-// Calça/sapato pelo caminho atual: cor aplicada só na máscara da peça
-// daquela folha (180 calça, 240 sapato; rosto/cabelo/casaco fora dela).
-function maskTransforms(character, hair, outfit) {
-  const def = charDef(character);
-  const t = {};
-  const pantsIdx = optionIndex(outfit.pants);
-  const shoesIdx = optionIndex(outfit.shoes);
-  if (pantsIdx > 0) t[180] = def.colors.pants[pantsIdx];
-  if (shoesIdx > 0) t[240] = def.colors.shoes[shoesIdx];
-  return t;
-}
+const posePos = (idx) => `${(idx % 9) * 12.5}% ${Math.floor(idx / 9) * (100 / 6)}%`;
 const $ = (id) => document.getElementById(id);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -142,21 +71,16 @@ const store = {
   set(k, v) { try { localStorage.setItem('ti-' + k, JSON.stringify(v)); } catch {} },
 };
 const settings = Object.assign(
-  { character: 'personagem-1', hair: 'cabelo-1', top: 'blusa-1', pants: 'calca-1', shoes: 'sapato-1',
-    outfits: {}, charSize: 35, speed: 80, joySize: 120,
+  { character: 'personagem-1', charSize: 35, speed: 80, joySize: 120,
     crouchSize: 80, jumpSize: 80,
     joy: [0.12, 0.78], crouch: [0.75, 0.82], jump: [0.9, 0.83] },
   store.get('settings', {}));
-if (!CHARACTERS.some((c) => c.id === settings.character)) settings.character = 'personagem-1';
-// Modificação salva por personagem; formato antigo (só Gregory) migra.
-if (!settings.outfits || typeof settings.outfits !== 'object') settings.outfits = {};
-if (!settings.outfits['personagem-1'])
-  settings.outfits['personagem-1'] = outfitOf('personagem-1', settings);
-for (const c of CHARACTERS)
-  settings.outfits[c.id] = outfitOf(c.id, settings.outfits[c.id]);
-const myOutfit = () => settings.outfits[settings.character];
-const syncLegacyOutfit = () => Object.assign(settings, myOutfit());
-syncLegacyOutfit();
+settings.character = validCharId(settings.character);
+// Migração v19: as modificações saíram. Settings antigos podem trazer
+// outfit/cabelo/blusa/calça/sapato salvos — ignora e apaga sem quebrar;
+// o personagem salvo continua valendo.
+delete settings.outfits; delete settings.hair; delete settings.top;
+delete settings.pants; delete settings.shoes;
 settings.charSize = clamp(+settings.charSize || 35, 20, 120);
 settings.speed = clamp(+settings.speed || 80, 50, 200);
 settings.joySize = clamp(+settings.joySize || 120, 96, 224);
@@ -235,136 +159,12 @@ function loadImage(file, onProgress) {
   imageCache.set(file, entry);
   return entry.promise;
 }
-// Folha composta (base desenhada aprovada + cor de calça/sapato pela
-// máscara) guardada por combinação: compõe uma vez ao carregar, depois
-// é uma imagem só, como sempre foi. Sem calça/sapato novos, a folha
-// desenhada entra direto, sem compor nada.
-const composedCache = new Map(); // chave -> {url, promise}
-const composedKey = (character, hair, outfit) =>
-  [character, hair, outfit.top, outfit.pants, outfit.shoes].join('|');
-// Recolore só os pixels da máscara de cada peça (rosto/pele fora dela),
-// preservando luz e sombra do desenho.
-function applyMaskColors(ctx, width, height, maskImg, transforms) {
-  const cats = Object.keys(transforms);
-  if (!cats.length) return;
-  const img = ctx.getImageData(0, 0, width, height);
-  const d = img.data;
-  const mc = document.createElement('canvas');
-  mc.width = width; mc.height = height;
-  const mctx = mc.getContext('2d', { willReadFrequently: true });
-  mctx.drawImage(maskImg, 0, 0, width, height);
-  const m = mctx.getImageData(0, 0, width, height).data;
-  for (let i = 0; i < d.length; i += 4) {
-    const target = transforms[m[i]];
-    if (!target || d[i + 3] < 20) continue;
-    const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255;
-    const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
-    let l = (mx + mn) / 2;
-    l = Math.min(target[4] ?? 0.62, l * target[2] + target[3]);
-    const h = target[0] / 360, s = target[1];
-    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-    const pp = 2 * l - q;
-    const hue2rgb = (t) => {
-      if (t < 0) t += 1; if (t > 1) t -= 1;
-      if (t < 1 / 6) return pp + (q - pp) * 6 * t;
-      if (t < 1 / 2) return q;
-      if (t < 2 / 3) return pp + (q - pp) * (2 / 3 - t) * 6;
-      return pp;
-    };
-    d[i] = Math.round(hue2rgb(h + 1 / 3) * 255);
-    d[i + 1] = Math.round(hue2rgb(h) * 255);
-    d[i + 2] = Math.round(hue2rgb(h - 1 / 3) * 255);
-  }
-  ctx.putImageData(img, 0, 0);
-}
-async function composeSheet(character, hair, outfit, onProgress) {
-  const base = sheetFile(character, hair, outfit);
-  const transforms = maskTransforms(character, hair, outfit);
-  if (!Object.keys(transforms).length) {
-    await loadImage(base, onProgress);
-    return 'assets/' + base;
-  }
-  const key = composedKey(character, hair, outfit);
-  const hit = composedCache.get(key);
-  if (hit && hit.url) { if (onProgress) onProgress(1); return hit.url; }
-  if (hit && hit.promise) return hit.promise;
-  const entry = { url: null, promise: null };
-  entry.promise = (async () => {
-    const mask = Object.keys(transforms).length ? maskFile(base) : null;
-    const files = [base, mask];
-    let done = 0;
-    const imgs = await Promise.all(files.map((f) =>
-      loadImage(f, (pr) => { if (onProgress) onProgress((done + pr) / files.length); })
-        .then((img) => { done++; if (onProgress) onProgress(done / files.length); return img; })));
-    const canvas = document.createElement('canvas');
-    canvas.width = imgs[0].naturalWidth; canvas.height = imgs[0].naturalHeight;
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(imgs[0], 0, 0);
-    applyMaskColors(ctx, canvas.width, canvas.height, imgs[1], transforms);
-    const blob = await new Promise((resolve) =>
-      canvas.toBlob(resolve, 'image/webp', 0.92));
-    if (!blob) throw new Error('compor folha');
-    const url = URL.createObjectURL(blob);
-    const check = new Image(); check.src = url;
-    try { await check.decode(); } catch { /* onload decide abaixo */ }
-    if (!check.naturalWidth) throw new Error('folha composta');
-    entry.url = url;
-    if (onProgress) onProgress(1);
-    return url;
-  })().catch((e) => { composedCache.delete(key); throw e; });
-  composedCache.set(key, entry);
-  return entry.promise;
-}
-// Miniatura composta (avatar/quadradinho/prévia): mesma composição da
-// folha, em miniatura, uma vez por combinação.
-const thumbCache = new Map();
-function composeThumb(character, hair, outfit) {
-  const thumb = thumbFile(character, hair, outfit);
-  const transforms = maskTransforms(character, hair, outfit);
-  if (!Object.keys(transforms).length)
-    return Promise.resolve('assets/thumbs/' + thumb);
-  const key = composedKey(character, hair, outfit);
-  if (!thumbCache.has(key)) {
-    thumbCache.set(key, (async () => {
-      const files = ['thumbs/' + thumb, thumbMaskFile(thumb)];
-      const imgs = await Promise.all(files.map((f) => loadImage(f)));
-      const canvas = document.createElement('canvas');
-      canvas.width = imgs[0].naturalWidth; canvas.height = imgs[0].naturalHeight;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(imgs[0], 0, 0);
-      applyMaskColors(ctx, canvas.width, canvas.height, imgs[1], transforms);
-      return canvas.toDataURL('image/webp', 0.9);
-    })().catch(() => 'assets/thumbs/' + thumb));
-  }
-  return thumbCache.get(key);
-}
-// Aplica a miniatura com a modificação escolhida; mostra a base na hora
-// e troca pela composta quando pronta (sem piscar nem ficar vazia).
-function applyThumb(img, character, hair, outfit) {
-  const key = composedKey(character, hair, outfit);
-  img.dataset.thumbKey = key;
-  img.src = 'assets/thumbs/' + thumbFile(character, hair, outfit);
-  composeThumb(character, hair, outfit).then((url) => {
-    if (img.isConnected && img.dataset.thumbKey === key) img.src = url;
-  });
-}
 // Pré-carrega no menu só o selecionado (+ mapa), reaproveitando o cache.
 function preloadSelected() {
   loadAssetsJson().catch(() => {});
-  composeSheet(settings.character, myOutfit().hair, myOutfit()).catch(() => {});
+  loadImage(sheetFile(settings.character)).catch(() => {});
   loadImage('casa.webp').catch(() => {});
 }
-
-// ---------- poses (folha 6x6, 34 poses; ordem do jogo atual) ----------
-const POSES = {
-  idleFront: 0,
-  walk: { front: [1, 2, 3, 4], side: [5, 6, 7, 8], back: [9, 10, 11, 12] },
-  crouchWalk: { front: [14, 15, 16, 15], side: [18, 19, 20, 19], back: [22, 23, 24, 23] },
-  crouchIdle: { front: 13, side: 17, back: 21 },
-  idle: { front: 0, side: 6, back: 10 },
-  jump: { front: [25, 26, 27], side: [28, 29, 30], back: [31, 32, 33] },
-};
-const posePos = (idx) => `${(idx % 6) * 20}% ${Math.floor(idx / 6) * 20}%`;
 
 // ---------- estado do jogo ----------
 const player = {
@@ -372,7 +172,7 @@ const player = {
   crouch: false, crouchAmt: 0, jumpT: -1, jumpMove: 1,
   poseIdx: 0, mirror: 1, jumpH: 0, moving: false,
 };
-const remotes = new Map(); // id -> {name, character, hair, samples, lastSeq, el, sheet}
+const remotes = new Map(); // id -> {name, character, samples, lastSeq, el, size}
 let mode = 'menu'; // menu | loading | solo | online
 let seq = 0;
 const cam = { x: 0, y: 0, init: false };
@@ -388,16 +188,11 @@ function makeCharEl() {
   return { root, shadow, sprite, name, sheet: null, poseIdx: -1 };
 }
 let myEl = null;
-function setSheet(el, character, hair, outfitSrc) {
-  const outfit = outfitOf(character, { ...outfitSrc, hair });
-  const key = composedKey(character, hair, outfit);
-  if (el.sheet === key) return;
-  el.sheet = key;
-  // Base na hora (nunca vazio); folha composta troca uma vez, já pronta.
-  el.sprite.style.backgroundImage = `url('assets/${sheetFile(character, hair, outfit)}')`;
-  composeSheet(character, hair, outfit).then((url) => {
-    if (el.sheet === key) el.sprite.style.backgroundImage = `url('${url}')`;
-  }).catch(() => {});
+function setSheet(el, character) {
+  const id = validCharId(character);
+  if (el.sheet === id) return;
+  el.sheet = id;
+  el.sprite.style.backgroundImage = `url('assets/${sheetFile(id)}')`;
 }
 function setPose(el, idx) {
   if (el.poseIdx === idx) return;
@@ -516,12 +311,12 @@ function addRemote(p) {
   let r = remotes.get(p.id);
   if (!r) {
     r = { samples: [], lastSeq: -1, el: makeCharEl(), name: p.name,
-      character: p.character, hair: p.hair, outfit: outfitOf(p.character, p), size: settings.charSize };
+      character: validCharId(p.character), size: settings.charSize };
     remotes.set(p.id, r);
   }
-  r.name = p.name || r.name; r.character = p.character || r.character; r.hair = p.hair || r.hair;
-  r.outfit = outfitOf(r.character, { ...r.outfit, ...p });
-  setSheet(r.el, r.character, r.hair, r.outfit);
+  r.name = p.name || r.name;
+  if (p.character) r.character = validCharId(p.character);
+  setSheet(r.el, r.character);
   r.el.name.textContent = r.name || '';
   if (p.state) onRemoteState(p.id, p.state);
 }
@@ -530,15 +325,16 @@ function onRemoteState(id, s) {
   if (typeof s.seq === 'number' && s.seq <= r.lastSeq) return; // atrasado não volta
   r.lastSeq = s.seq;
   r.samples.push({ t: performance.now(), x: s.x, y: s.y,
-    poseIdx: typeof s.poseIdx === 'number' ? s.poseIdx : 0,
+    poseIdx: clamp(Math.round(+s.poseIdx) || 0, 0, 62),
     mirror: s.mirror === -1 ? -1 : 1,
     jumpH: clamp(+s.jumpH || 0, 0, 1), crouchAmt: clamp(+s.crouchAmt || 0, 0, 1) });
   if (r.samples.length > 30) r.samples.splice(0, r.samples.length - 30);
   if (s.name) { r.name = s.name; r.el.name.textContent = s.name; }
-  if (s.character || s.hair || s.top || s.pants || s.shoes) {
-    r.character = s.character || r.character; r.hair = s.hair || r.hair;
-    r.outfit = outfitOf(r.character, { ...r.outfit, ...s });
-    setSheet(r.el, r.character, r.hair, r.outfit);
+  // Só o personagem troca a folha; campos antigos de modificação
+  // (cabelo/blusa/calça/sapato de cliente velho) são ignorados.
+  if (s.character) {
+    r.character = validCharId(s.character);
+    setSheet(r.el, r.character);
   }
   if (s.size) r.size = clamp(+s.size, 20, 120);
 }
@@ -603,7 +399,7 @@ function sendState(now) {
   const s = { seq: ++seq, sentAt: Date.now(), x: player.x, y: player.y,
     poseIdx: player.poseIdx, mirror: player.mirror, jumpH: player.jumpH,
     crouchAmt: player.crouchAmt, size: settings.charSize,
-    name: me().name, character: settings.character, ...myOutfit() };
+    name: me().name, character: settings.character };
   let needRelay = false;
   for (const [id, peer] of peers) {
     if (peer.open && peer.dc.readyState === 'open') peer.dc.send(JSON.stringify(s));
@@ -654,8 +450,7 @@ async function enterGame(m) {
   show('loadRetry', false); show('loadBack', false);
   $('loadMsg').textContent = '';
   const sprite = $('loadSprite');
-  sprite.style.backgroundImage = `url('assets/${sheetFile(settings.character, myOutfit().hair, myOutfit())}')`;
-  let composedUrl = null;
+  sprite.style.backgroundImage = `url('assets/${sheetFile(settings.character)}')`;
   const setPct = (p) => {
     const v = Math.round(clamp(p, 0, 1) * 100);
     $('loadBar').value = v; $('loadPct').textContent = v + '%';
@@ -667,16 +462,13 @@ async function enterGame(m) {
     let sheetP = 0, mapP = 0;
     const upd = () => setPct(0.05 + 0.75 * (sheetP * 0.7 + mapP * 0.3));
     await Promise.all([
-      composeSheet(settings.character, myOutfit().hair, myOutfit(),
-        (p) => { sheetP = p; upd(); }).then((url) => { composedUrl = url; }),
+      loadImage(sheetFile(settings.character), (p) => { sheetP = p; upd(); }),
       loadImage('casa.webp', (p) => { mapP = p; upd(); }),
     ]);
-    // A conferência das 34 poses é na folha composta, a que entra no jogo.
-    if (composedUrl) sprite.style.backgroundImage = `url('${composedUrl}')`;
-    // Confere pose a pose (34) na folha já decodificada antes de entrar.
-    for (let i = 0; i < 34; i++) {
+    // Confere pose a pose (63) na folha já decodificada antes de entrar.
+    for (let i = 0; i < 63; i++) {
       sprite.style.backgroundPosition = posePos(i);
-      setPct(0.8 + 0.2 * (i + 1) / 34);
+      setPct(0.8 + 0.2 * (i + 1) / 63);
       await new Promise((r) => requestAnimationFrame(r));
     }
     setPct(1);
@@ -687,7 +479,7 @@ async function enterGame(m) {
   }
   mode = m;
   if (!myEl) myEl = makeCharEl();
-  setSheet(myEl, settings.character, myOutfit().hair, myOutfit());
+  setSheet(myEl, settings.character);
   myEl.name.textContent = me().name;
   cam.init = false;
   show('loading', false); show('game', true);
@@ -709,65 +501,29 @@ function backToMenu() {
 
 // ---------- menu / personagens / configurações ----------
 function renderAvatar() {
-  applyThumb($('avatarFace'), settings.character, myOutfit().hair, myOutfit());
+  $('avatarFace').src = 'assets/' + thumbFile(settings.character);
   $('avatarName').textContent = me().name;
 }
-// Prévia de modificação (todos os personagens): prévia maior com a
-// combinação escolhida e, em cada opção, a miniatura já com aquela
-// opção aplicada sobre a combinação atual do personagem.
-const thumbAttrs = (character, outfit) =>
-  `data-thumb-char="${character}" data-thumb-hair="${outfit.hair}" data-thumb-top="${outfit.top}" data-thumb-pants="${outfit.pants}" data-thumb-shoes="${outfit.shoes}"`;
-function characterPicker() {
-  const def = me();
-  const outfit = myOutfit();
-  const rows = OPTION_KEYS.map((k) => ({ ...k, selected: outfit[k.key],
-    options: def[k.names].map((name, i) => [optionId(k.prefix, i), name]) }));
-  const summary = def.name + ' — '
-    + OPTION_KEYS.map((k) => outfitName(def.id, k.key, outfit[k.key])).join(' · ');
-  return '<div class="hairBox">'
-    + `<div class="hairPreview"><img alt="" ${thumbAttrs(def.id, outfit)}>`
-    + `<span>Prévia: ${summary}</span></div>`
-    + '<div class="hairOptions">'
-    + rows.map((row) => `<span>${row.label}:</span><div class="hairBtns">`
-        + row.options.map(([id, name]) => {
-            const oOutfit = { ...outfit, [row.key]: id };
-            return `<button class="hairBtn ${row.selected === id ? 'sel' : ''}" data-opt="${row.key}:${id}" aria-pressed="${row.selected === id}">`
-              + `<img alt="" ${thumbAttrs(def.id, oOutfit)}><span>${name}</span></button>`;
-          }).join('')
-        + '</div>').join('')
-    + '</div></div>';
-}
+// Seletor: 33 quadradinhos roláveis, nome embaixo de cada um. Só a
+// miniatura entra aqui; a folha só carrega a do selecionado.
 function renderChars() {
   const panel = $('charPanel');
   panel.innerHTML = '<div class="slots">' + CHARACTERS.map((c) =>
-    `<button class="slot ${c.id === settings.character ? 'sel' : ''}" data-char="${c.id}">
-       <span class="box"><img alt="" ${thumbAttrs(c.id, settings.outfits[c.id])}></span>
-       <span class="slotName">${c.name}</span></button>`).join('') + '</div>'
-    + characterPicker();
-  panel.querySelectorAll('img[data-thumb-char]').forEach((img) =>
-    applyThumb(img, img.dataset.thumbChar, img.dataset.thumbHair, outfitOf(img.dataset.thumbChar, {
-      hair: img.dataset.thumbHair, top: img.dataset.thumbTop,
-      pants: img.dataset.thumbPants, shoes: img.dataset.thumbShoes })));
-  const changed = () => {
-    syncLegacyOutfit();
+    `<button class="slot ${c.id === settings.character ? 'sel' : ''}" data-char="${c.id}" aria-pressed="${c.id === settings.character}">
+       <span class="box"><img alt="" draggable="false" src="assets/${thumbFile(c.id)}"></span>
+       <span class="slotName">${c.name}</span></button>`).join('') + '</div>';
+  panel.querySelectorAll('[data-char]').forEach((b) => b.onclick = () => {
+    if (settings.character === b.dataset.char) return;
+    settings.character = b.dataset.char;
     saveSettings(); renderAvatar(); renderChars(); preloadSelected();
     wsSend({ type: 'identity', player: identity() });
-  };
-  panel.querySelectorAll('[data-char]').forEach((b) => b.onclick = () => {
-    settings.character = b.dataset.char; changed();
-  });
-  panel.querySelectorAll('[data-opt]').forEach((b) => b.onclick = () => {
-    const [key, id] = b.dataset.opt.split(':');
-    if (myOutfit()[key] === id) return; // já é essa: prévia já está nela
-    settings.outfits[settings.character] = { ...myOutfit(), [key]: id };
-    changed();
   });
 }
 // Toque direto no pointerdown (não espera o clique sintetizado, que em
 // tela girada pode se perder), com trava para o clique seguinte não
 // abrir e fechar de novo no mesmo toque.
 function bindTap(el, fn) {
-  let last = 0;
+  let last = -1000; // primeiro toque logo ao abrir também vale
   const run = (e) => {
     const now = performance.now();
     if (now - last < 600) return;
@@ -776,7 +532,14 @@ function bindTap(el, fn) {
   el.addEventListener('pointerdown', run);
   el.addEventListener('click', run);
 }
-bindTap($('avatarBtn'), () => { const p = $('charPanel'); p.hidden = !p.hidden; if (!p.hidden) renderChars(); });
+bindTap($('avatarBtn'), () => {
+  const p = $('charPanel'); p.hidden = !p.hidden;
+  if (!p.hidden) {
+    renderChars();
+    const sel = p.querySelector('.slot.sel');
+    if (sel) sel.scrollIntoView({ block: 'nearest' });
+  }
+});
 bindTap($('gearBtn'), () => {
   const p = $('settingsPanel'); p.hidden = !p.hidden;
   $('menuCenter').style.visibility = p.hidden ? '' : 'hidden'; // Jogar some nas configurações
@@ -805,7 +568,7 @@ $('playBtn').onclick = () => enterGame('solo');
 $('onlineBtn').onclick = () => show('onlinePanel', true);
 $('onlineBack').onclick = () => show('onlinePanel', false);
 $('backBtn').onclick = backToMenu;
-const identity = () => ({ id: myId, name: me().name, character: settings.character, ...myOutfit() });
+const identity = () => ({ id: myId, name: me().name, character: settings.character });
 $('createBtn').onclick = async () => {
   setMsg('Criando sala…');
   try { await connect(); wsSend({ type: 'create', player: identity() }); }
@@ -969,7 +732,7 @@ bindJoystick();
 addEventListener('resize', () => { layoutWorld(); layoutControls(); });
 
 // ---------- movimento + desenho (câmera desliza a imagem única do mapa) ----------
-function updatePlayer(dt, unitPx) {
+function updatePlayer(dt, unitPx, now) {
   const mag = Math.hypot(joyVec.x, joyVec.y);
   const speedFactor = mag <= 0.12 ? 0 : Math.min(1, (mag - 0.12) / 0.88);
   player.moving = speedFactor > 0.03;
@@ -996,16 +759,21 @@ function updatePlayer(dt, unitPx) {
     if (player.jumpT >= 1) { player.jumpT = -1; player.jumpH = 0; }
     else player.jumpH = Math.sin(Math.PI * player.jumpT);
   }
-  const step = Math.floor(player.phase / (Math.PI / 2)) % 4;
   if (player.jumpT >= 0) {
+    // Pulo: 4 frames, um por quarto do tempo do pulo.
     const set = POSES.jump[player.dirKind];
-    player.poseIdx = set[player.jumpT < 0.36 ? 0 : player.jumpT < 0.64 ? 1 : 2];
+    player.poseIdx = set[Math.min(3, Math.floor(player.jumpT * 4))];
   } else if (player.crouchAmt > 0.5) {
+    // Agachado andando: 6 frames no mesmo ciclo (passo a cada pi/3).
+    const step = Math.floor(player.phase / (Math.PI / 3)) % 6;
     player.poseIdx = player.moving ? POSES.crouchWalk[player.dirKind][step] : POSES.crouchIdle[player.dirKind];
   } else if (player.moving) {
+    // Andando: 8 frames no mesmo ciclo de antes (passo a cada pi/4).
+    const step = Math.floor(player.phase / (Math.PI / 4)) % 8;
     player.poseIdx = POSES.walk[player.dirKind][step];
   } else {
-    player.poseIdx = POSES.idle[player.dirKind]; // parado mantém a direção
+    // Parado mantém a direção e alterna a respiração a cada ~0,8s.
+    player.poseIdx = POSES.idle[player.dirKind][Math.floor(now / 800) % 2];
   }
   player.mirror = player.dirKind === 'side' ? player.facing : 1;
 }
@@ -1035,7 +803,7 @@ function frame(now) {
   const dt = Math.min(0.05, Math.max(0, (now - lastT) / 1000)); lastT = now;
   if (mode !== 'solo' && mode !== 'online') return;
   const unitPx = layoutWorld();
-  updatePlayer(dt, unitPx);
+  updatePlayer(dt, unitPx, now);
   sendState(now);
   // câmera: segue os pés com suavização, presa aos limites do mundo
   const { w, h } = stageSize();

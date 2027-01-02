@@ -20,30 +20,19 @@ button:active{filter:brightness(1.25)}
 #charPanel,#onlinePanel,#settingsPanel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,26,34,.96);border:1px solid #46536a;border-radius:18px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;width:min(96%,720px);max-width:96%;max-height:96%;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;z-index:10;pointer-events:auto}
 #onlinePanel,#settingsPanel{width:min(94%,460px)}
 [hidden]{display:none!important}
-.slots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.slot{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;padding:0;font-size:.78rem}
-.slot .box{width:42px;height:52px;border:2px solid #46536a;border-radius:12px;overflow:hidden;background:#1d2634;display:block}
-.slot .box img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+/* Seletor de personagem: grade de 33 quadradinhos rolável (o painel
+   rola na vertical), nome embaixo de cada um. */
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px 6px;width:100%}
+.slot{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;padding:0;font-size:.72rem}
+.slot .box{width:50px;height:62px;border:2px solid #46536a;border-radius:12px;overflow:hidden;background:#1d2634;display:block}
+.slot .box img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;pointer-events:none}
+.slot .slotName{max-width:100%;line-height:1.1;overflow-wrap:anywhere;pointer-events:none}
 .slot.sel .box{border-color:#4a90e2}
 .slot.sel .slotName{color:#7db8f0}
-/* Prévia de modificação do Gregory (cabelo/blusa/calça/sapato): imagem
-   maior da combinação escolhida ao lado das opções, cada uma já com a
-   miniatura daquela opção aplicada. */
-/* Prévia fixa à esquerda sem empurrar as opções; cada linha é
-   rótulo + 4 opções lado a lado, tudo dentro da largura do painel. */
-.hairBox{display:flex;align-items:flex-start;justify-content:center;gap:10px;width:100%;min-width:0}
-.hairPreview{flex:0 0 92px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.75rem;line-height:1.25;text-align:center;color:#7db8f0}
-.hairPreview img{width:68px;height:86px;object-fit:cover;object-position:top center;display:block;border:2px solid #4a90e2;border-radius:14px;background:#1d2634}
-.hairOptions{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px;row-gap:4px;font-size:.82rem}
-.hairBtns{display:flex;gap:6px;flex-wrap:nowrap;min-width:0}
-.hairBtn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 4px;border-radius:12px;font-size:.72rem;line-height:1.15;white-space:normal}
-.hairBtn img{width:26px;height:33px;object-fit:cover;object-position:top center;display:block;border-radius:8px;background:#1d2634;pointer-events:none}
-.hairBtn span{pointer-events:none}
-.hairBtn.sel{border-color:#4a90e2;background:rgba(74,144,226,.25);color:#7db8f0}
 input{background:#0d1117;color:#eee;border:1px solid #46536a;border-radius:10px;padding:.6em;width:100%}
 label{display:flex;flex-direction:column;gap:6px}
 #loading{display:grid;place-content:center;gap:10px;text-align:center;justify-items:center}
-#loadSprite{width:162px;height:150px;background-size:600% 600%;background-repeat:no-repeat}
+#loadSprite{width:162px;height:150px;background-size:900% 700%;background-repeat:no-repeat}
 #game{background:#0d1117;overflow:hidden}
 /* Mapa: imagem única pré-renderizada; a câmera só desliza o #world. */
 #world{position:absolute;left:0;top:0;background-image:url('assets/casa.webp');background-size:100% 100%;background-repeat:no-repeat;will-change:transform}
@@ -51,7 +40,7 @@ label{display:flex;flex-direction:column;gap:6px}
 .char{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
 .char .shadow{position:absolute;border-radius:50%;background:rgba(0,0,0,.38)}
 /* Folha de poses única: animar é só mover o background-position. */
-.char .sprite{position:absolute;background-size:600% 600%;background-repeat:no-repeat;transform-origin:50% 100%;will-change:transform}
+.char .sprite{position:absolute;background-size:900% 700%;background-repeat:no-repeat;transform-origin:50% 100%;will-change:transform}
 .char .name{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap;font-size:.85rem;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;pointer-events:none}
 #backBtn{position:absolute;top:12px;left:12px;width:52px;height:52px;border-radius:50%;z-index:10}
 #pill{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(13,17,23,.8);border:1px solid #46536a;border-radius:999px;padding:.35em 1em;font-size:.9rem;white-space:nowrap;z-index:10}
