@@ -1,4 +1,4 @@
-# Tela Inicial — versão baixável (etapa 2: arte final portada)
+# Tela Inicial — versão baixável (v19: 33 personagens padrão, 63 poses)
 
 Servidor de jogo dedicado + pacote instalável (PWA), ao lado do jogo atual
 (artefato `tela-inicial-2`, que não foi alterado).
@@ -12,36 +12,37 @@ Servidor de jogo dedicado + pacote instalável (PWA), ao lado do jogo atual
   Também serve o pacote instalável e `/health`.
 - `client/` — pacote instalável: `index.html`, `manifest.webmanifest`,
   `sw.js` (atualização simples ao abrir; offline abre a última versão),
-  ícones, `app.js` (menu, Jogar, Jogar online, 8 personagens com modificações,
-  configurações, joystick/agachar/pular, pílula da sala com
+  ícones, `app.js` (menu, Jogar, Jogar online, 33 personagens padrão
+  sem modificações, configurações, joystick/agachar/pular, pílula da sala com
   "conexão direta / direto parcial / conectando direto… / conexão reserva",
   outro personagem deslizando só entre posições reais, sem passar do ponto).
-- `client/assets/` — arte dos personagens aprovada pelo Daniel,
-  personagem por personagem, nas folhas de contato das 16 combinações
-  cabelo x blusa (`artes-aprovacao/<personagem>/`, integradas por
-  `scripts/integrar-artes-aprovadas.py`): 128 folhas de poses desenhadas
-  prontas (8 personagens x 4 cabelos x 4 blusas, 34 poses cada,
-  sha256 em `assets.json`), mapa da casa em imagem única
-  pré-renderizada (`casa.webp`, sala+corredor+cozinha),
-  geometria/colisores em `assets.json`, miniaturas das 128 combinações
-  em `assets/thumbs/` e máscaras de calça/sapato em `assets/masks/`.
-  Ant bug: animar é só mover o background-position de um elemento, só
-  o personagem selecionado (e quem está na sala) carrega a folha,
-  câmera só desliza a imagem do mapa, carregamento real conferindo
-  as 34 poses antes de entrar.
-- Personagens e modificações: 8 personagens (Gregory, Jinx,
-  Bartolomeu, Ekko, Miracula + Valéria, Serena e Dante, nomes
-  provisórios dos novos), todos com cabelo, blusa, calça e sapato em
-  4 opções cada (a 1ª é a original), com prévia ao selecionar,
-  salvamento por personagem no aparelho e outro jogador vendo a
-  modificação no online. Cabelo x blusa são as folhas desenhadas
-  aprovadas — nenhuma sai por máscara/repintura, que tingia rosto e
-  cabelo. Calça/sapato seguem o caminho atual: cor aplicada ao
-  carregar, uma vez, só nos pixels da máscara daquela peça naquela
-  folha (`scripts/gerar-mascaras.py`: direção da pose, componente,
-  pele/rosto/cabelo protegidos, barra do casaco longo fora da calça),
-  compondo uma folha única — 2.048 combinações cobertas sem camadas
-  no jogo.
+- `client/assets/` — arte dos personagens v19: uma folha de poses por
+  personagem (`<slug>-sheet.webp`, grade 9x7 = 63 poses, célula
+  410x380) e uma miniatura por personagem (`thumbs/<slug>.webp`),
+  mapa da casa em imagem única pré-renderizada (`casa.webp`,
+  sala+corredor+cozinha) e geometria/colisores em `assets.json`.
+  Ant bug: animar é só mover o background-position de um elemento,
+  só o personagem selecionado (e quem está na sala) carrega a folha,
+  as miniaturas dos 33 entram no precache, câmera só desliza a imagem
+  do mapa, carregamento real conferindo as 63 poses antes de entrar.
+  A arte v19 fica guardada em `artes-v19/` e integrada em
+  `client/assets/` (folhas + miniaturas dos 33).
+- Personagens (v19): 33 no total, só o visual padrão — as
+  modificações de cabelo/blusa/calça/sapato saíram. Gregory, Jinx,
+  Bartolomeu, Ekko, Miracula, Valéria, Serena, Dante, Valentina,
+  Rafaela, Yasmin, Giovanna, Larissa, Helena, Alice, Sofia, Manuela,
+  Clara, Teresa, Aurora, Isabela, Bruno, Rafael, Diego, André,
+  Lucas, Pedro, Thiago, Felipe, Gustavo, Enzo, Caio e Rex (nomes dos
+  25 novos provisórios). Seletor com 33 quadradinhos roláveis e nome
+  embaixo, avatar com a miniatura do selecionado, personagem salvo
+  no aparelho (settings antigos com modificação são ignorados sem
+  quebrar e o personagem salvo continua). Mais frames, ant bug:
+  parado alterna a respiração a cada ~0,8s, andando 8 frames no
+  mesmo ciclo de antes, agachado andando 6 frames, pulo 4 frames
+  por quartos do tempo. No online vai só o personagem (além de
+  pose/espelho/pulo do movimento); o servidor valida
+  `personagem-1`..`personagem-33` e ignora campos antigos de
+  modificação de cliente velho.
 - `test/` — testes locais (`npm test`): servidor/online e arte final.
 - `Dockerfile` e `render.yaml` — prontos para hospedar.
 
