@@ -1,4 +1,4 @@
-# Tela Inicial — versão baixável (v22: 35 personagens padrão, 34 poses, arte versionada)
+# Tela Inicial — versão baixável (v23: 35 personagens padrão, 34 poses, sem contorno branco)
 
 Servidor de jogo dedicado + pacote instalável (PWA), ao lado do jogo atual
 (artefato `tela-inicial-2`, que não foi alterado).
@@ -16,7 +16,7 @@ Servidor de jogo dedicado + pacote instalável (PWA), ao lado do jogo atual
   sem modificações, configurações, joystick/agachar/pular, pílula da sala com
   "conexão direta / direto parcial / conectando direto… / conexão reserva",
   outro personagem deslizando só entre posições reais, sem passar do ponto).
-- `client/assets/` — arte dos personagens v21: uma folha de poses por
+- `client/assets/` — arte dos personagens v23: uma folha de poses por
   personagem (`<slug>-sheet.webp`, grade 6x6 = 34 poses, célula
   410x380) e uma miniatura por personagem (`thumbs/<slug>.webp`),
   mapa da casa em imagem única pré-renderizada (`casa.webp`,
@@ -40,6 +40,20 @@ Servidor de jogo dedicado + pacote instalável (PWA), ao lado do jogo atual
   duplicada/esticada com cabeças embaixo, foto do Daniel). Ao trocar
   arte numa publicação nova, subir a versão em index, sw, ASSET_V
   (app.js) e styles.css juntos — teste amarra as quatro.
+  v23 (relato do Daniel na v22): contorno branco dos novos fora —
+  a borda semitransparente guardava a cor do fundo branco; agora
+  ela leva a cor da própria figura e sai 1px de franja clara nos
+  novos, sem comer cabelo/mãos/pele/roupa clara. Andar de costas
+  alternando a perna: 23 dos 27 novos levantavam a mesma perna nas
+  células 9 e 11; a 11 recebeu as pernas da 9 espelhadas abaixo da
+  barra da roupa e a 12 a passagem da 10 espelhada (isabela,
+  gustavo e rex já alternavam; diego só a 12). Configurações
+  sem precisar rolar: as 8 opções vão em 2 colunas e cabem
+  inteiras na paisagem (deitada ou girada), com botão Fechar no
+  painel; a rolagem continua de reserva, filhos do painel não
+  encolhem mais no flex e o touch-action:none saiu de html/body
+  (jogo e controles mantêm o deles). Arte `?v=23`
+  (`scripts/processar-v23.py`, antes/folhas/prévias em `artes-v23/`).
 - Personagens (v21): 35 no total, só o visual padrão — as
   modificações de cabelo/blusa/calça/sapato saíram. Gregory, Jinx,
   Bartolomeu, Ekko, Miracula, Valéria, Serena, Dante, Valentina,
