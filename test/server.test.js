@@ -49,7 +49,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // criar + entrar (mensagem colada) + STUN liberado
   const a = await client(port), b = await client(port);
-  a.sendObj({ type: 'create', player: { id: 'a', name: 'Gregory', character: 'personagem-1', hair: 'cabelo-3' } });
+  // Cliente antigo mandando modificação: servidor ignora os campos.
+  a.sendObj({ type: 'create', player: { id: 'a', name: 'Rex', character: 'personagem-33', hair: 'cabelo-3', top: 'blusa-2', pants: 'calca-3', shoes: 'sapato-2' } });
   const joinedA = await a.waitFor((m) => m.type === 'joined');
   assert.match(joinedA.code, /^[A-Z0-9]{5}$/);
   assert.ok(joinedA.iceServers.some((s) => String(s.urls).includes('stun:')),
@@ -58,6 +59,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     player: { id: 'b', name: 'Jinx', character: 'personagem-2' } });
   const joinedB = await b.waitFor((m) => m.type === 'joined');
   assert.strictEqual(joinedB.players.length, 2);
+  const pa = joinedB.players.find((p) => p.id === 'a');
+  assert.strictEqual(pa.character, 'personagem-33', 'personagem 33 chega pra quem entra');
+  assert.deepStrictEqual([pa.hair, pa.top, pa.pants, pa.shoes],
+    [undefined, undefined, undefined, undefined],
+    'campos antigos de modificação ignorados');
   await a.waitFor((m) => m.type === 'player-joined' && m.player.id === 'b');
   ok('criar sala, entrar colando a mensagem, STUN liberado, os dois se veem');
 
@@ -73,11 +79,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // relay de reserva + envio atrasado não sobrescreve
   a.sendObj({ type: 'state', seq: 5, sentAt: Date.now(), x: 6, y: 10,
-    poseIdx: 29, mirror: -1, jumpH: 0.8, crouchAmt: 0.5, size: 90 });
+    poseIdx: 62, mirror: -1, jumpH: 0.8, crouchAmt: 0.5, size: 90 });
   const st = await b.waitFor((m) => m.type === 'state');
   assert.strictEqual(st.state.x, 6);
   // A pose exata atravessa a reserva: andar/pular/agachar no outro aparelho.
-  assert.strictEqual(st.state.poseIdx, 29);
+  assert.strictEqual(st.state.poseIdx, 62);
+  assert.strictEqual(st.state.character, 'personagem-33');
   assert.strictEqual(st.state.mirror, -1);
   assert.strictEqual(st.state.jumpH, 0.8);
   assert.strictEqual(st.state.crouchAmt, 0.5);
@@ -100,8 +107,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const extras = [];
   for (let i = 0; i < 3; i++) {
     const e = await client(port); extras.push(e);
-    e.sendObj({ type: 'join', code: joinedA.code, player: { id: 'e' + i } });
-    await e.waitFor((m) => m.type === 'joined');
+    // Um deles manda personagem fora da lista (34): volta pro 1.
+    e.sendObj({ type: 'join', code: joinedA.code,
+      player: { id: 'e' + i, character: i === 0 ? 'personagem-34' : 'personagem-9' } });
+    const joinedE = await e.waitFor((m) => m.type === 'joined');
+    const selfE = joinedE.players.find((pl) => pl.id === 'e' + i);
+    assert.strictEqual(selfE.character, i === 0 ? 'personagem-1' : 'personagem-9',
+      'personagem validado contra a lista de 33');
   }
   const sixth = await client(port);
   sixth.sendObj({ type: 'join', code: joinedA.code, player: { id: 'sixth' } });
@@ -120,6 +132,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   a.sendObj({ type: 'state', seq: 6, sentAt: Date.now(), x: 6.2, y: 10, pose: 'walk' });
   await b2.waitFor((m) => m.type === 'state');
   ok('sair/reentrar; fechamento atrasado não derruba quem voltou');
+
+  // identidade: trocar de personagem na sala avisa os outros
+  a.sendObj({ type: 'identity', player: { id: 'a', name: 'Valentina', character: 'personagem-9', hair: 'cabelo-2' } });
+  const ident = await b2.waitFor((m) => m.type === 'player-joined' && m.player.id === 'a');
+  assert.strictEqual(ident.player.character, 'personagem-9');
+  assert.strictEqual(ident.player.hair, undefined);
+  ok('troca de personagem na sala chega pros outros, sem modificação');
 
   // ping/pong
   a.sendObj({ type: 'ping', t: 42 });

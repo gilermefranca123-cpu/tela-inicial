@@ -56,7 +56,7 @@ ok('arrastar livre sem sair da tela, delta convertido do giro');
 for (const f of ['poseIdx: player.poseIdx', 'mirror: player.mirror',
   'jumpH: player.jumpH', 'crouchAmt: player.crouchAmt'])
   assert.ok(app.includes(f), f);
-for (const f of ['poseIdx: Math.round(num(msg.poseIdx, 0, 33, 0))',
+for (const f of ['poseIdx: Math.round(num(msg.poseIdx, 0, 62, 0))',
   'mirror: msg.mirror === -1 ? -1 : 1',
   'jumpH: num(msg.jumpH, 0, 1, 0)',
   'crouchAmt: num(msg.crouchAmt, 0, 1, 0)'])

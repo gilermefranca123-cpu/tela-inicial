@@ -1,5 +1,8 @@
-// Testes da arte final portada: arquivos originais íntegros (sha256 do
-// assets.json exportado do jogo), geometria e ligação no cliente.
+// Arte v19: 33 personagens padrão, uma folha 9x7 (63 poses, célula
+// 410x380) e uma miniatura por personagem em client/assets/, mapa em
+// imagem única com a geometria real e ligação no cliente (ant bug).
+// Enquanto a arte v19 não for integrada em client/assets/, as
+// verificações de folha/miniatura falham dizendo o arquivo que falta.
 const assert = require('assert');
 const crypto = require('crypto');
 const fs = require('fs');
@@ -14,14 +17,20 @@ const ok = (name) => { passed++; console.log('  ok -', name); };
 const sha = (file) => crypto.createHash('sha256')
   .update(fs.readFileSync(path.join(assetsDir, file))).digest('hex');
 
-// 128 folhas desenhadas aprovadas (8 personagens x 4 cabelos x 4 blusas)
-assert.strictEqual(meta.folhasDePoses.length, 128);
-for (const f of meta.folhasDePoses) {
-  assert.strictEqual(fs.statSync(path.join(assetsDir, f.arquivo)).size, f.bytes, f.arquivo);
-  assert.strictEqual(sha(f.arquivo), f.sha256, 'sha256 ' + f.arquivo);
-  assert.strictEqual(f.larguraPx, 2460); assert.strictEqual(f.alturaPx, 2280);
+// Dimensões de um WebP (VP8X/VP8/VP8L) sem dependência.
+function webpSize(file) {
+  const b = fs.readFileSync(file);
+  assert.strictEqual(b.toString('ascii', 0, 4), 'RIFF', file);
+  assert.strictEqual(b.toString('ascii', 8, 12), 'WEBP', file);
+  const fmt = b.toString('ascii', 12, 16);
+  if (fmt === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  if (fmt === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  if (fmt === 'VP8L') {
+    const n = b.readUInt32LE(21);
+    return [1 + (n & 0x3fff), 1 + ((n >> 14) & 0x3fff)];
+  }
+  throw new Error('WebP desconhecido: ' + file);
 }
-ok('128 folhas aprovadas íntegras pelo sha256 (8 x 4 cabelos x 4 blusas)');
 
 // mapa em imagem única + geometria real
 assert.strictEqual(sha(meta.mapa.arquivo), meta.mapa.sha256);
@@ -33,37 +42,48 @@ assert.strictEqual(meta.mapa.portas.length, 2);
 assert.ok(meta.mapa.portas.every((p) => p.x === 7.0 && p.w === 1.2), 'portas alinhadas');
 ok('mapa casa.webp íntegro, mundo/início/portas/33 colisores da geometria real');
 
-// 34 poses, conjuntos completos
-assert.strictEqual(meta.folha.poses.length, 34);
-const conjuntos = Object.values(meta.folha.conjuntos).flat();
-assert.strictEqual(new Set(conjuntos).size, 34);
-assert.ok(conjuntos.every((i) => i >= 0 && i < 34));
-ok('34 poses em conjuntos de parado/andar/agachar/pular por direção');
+const SLUGS = ['gregory', 'jinx', 'bartolomeu', 'ekko', 'miracula', 'valeria',
+  'serena', 'dante', 'valentina', 'rafaela', 'yasmin', 'giovanna', 'larissa',
+  'helena', 'alice', 'sofia', 'manuela', 'clara', 'teresa', 'aurora', 'isabela',
+  'bruno', 'rafael', 'diego', 'andre', 'lucas', 'pedro', 'thiago', 'felipe',
+  'gustavo', 'enzo', 'caio', 'rex'];
+assert.strictEqual(SLUGS.length, 33);
 
-// miniaturas das 128 combinações (avatar/quadradinho/prévia)
-for (const slug of ['gregory', 'jinx', 'bartolomeu', 'ekko', 'miracula',
-  'valeria', 'serena', 'dante'])
-  for (let h = 1; h <= 4; h++)
-    for (let t = 1; t <= 4; t++) {
-      const p = path.join(assetsDir, 'thumbs', `${slug}-cabelo-${h}-blusa-${t}.webp`);
-      assert.ok(fs.statSync(p).size > 1000, p);
-    }
-ok('miniaturas das 128 combinações presentes');
+// Uma folha por personagem: 9x7 células de 410x380 = 3690x2660, 63 poses.
+for (const slug of SLUGS) {
+  const file = slug + '-sheet.webp';
+  const p = path.join(assetsDir, file);
+  assert.ok(fs.existsSync(p),
+    'arte v19 ainda não integrada em client/assets/: ' + file);
+  assert.ok(fs.statSync(p).size > 50000, file + ' tamanho');
+  assert.deepStrictEqual(webpSize(p), [3690, 2660], file + ' 9x7 de 410x380');
+}
+ok('33 folhas 9x7 (63 poses) presentes em client/assets/');
 
-// ligação no cliente (ant bug): folha única por background-position,
-// mapa deslizando, carregamento real, colisão pelos colisores exportados
+// Uma miniatura por personagem (avatar/quadradinho do seletor).
+for (const slug of SLUGS) {
+  const file = 'thumbs/' + slug + '.webp';
+  const p = path.join(assetsDir, file);
+  assert.ok(fs.existsSync(p),
+    'arte v19 ainda não integrada em client/assets/: ' + file);
+  assert.ok(fs.statSync(p).size > 500, file + ' tamanho');
+  const [w, h] = webpSize(p);
+  assert.ok(w > 0 && h > 0, file + ' dimensões');
+}
+ok('33 miniaturas presentes em client/assets/thumbs/');
+
+// Ligação no cliente (ant bug): folha única por background-position,
+// mapa deslizando, carregamento real das 63 poses, sem canvas.
 const app = fs.readFileSync(path.join(client, 'app.js'), 'utf8');
 for (const needle of ['backgroundPosition', "'casa.webp'", 'loadAssetsJson',
-  'COLLIDERS', 'posePos', 'sheetFile', 'i < 34']) {
+  'COLLIDERS', 'posePos', 'sheetFile', 'i < 63']) {
   assert.ok(app.includes(needle), 'app.js contém ' + needle);
 }
-assert.ok(!app.includes('drawHouse'), 'desenho simples da etapa 1 removido');
-// Canvas só compõe a folha de roupas uma vez ao carregar (composeSheet/
-// composeThumb); o jogo em si continua um elemento com background-position.
-assert.strictEqual((app.match(/getContext\('2d'/g) || []).length, 3,
-  'canvas só na composição folha/miniatura/máscara, nunca desenhando o jogo');
+assert.ok(!app.includes("getContext('2d'"), 'sem canvas: nada de compor folha');
 const css = fs.readFileSync(path.join(client, 'styles.css'), 'utf8');
-assert.ok(css.includes("url('assets/casa.webp')") && css.includes('background-size:600% 600%'));
-ok('cliente ligado à arte final no formato ant bug, sem o desenho simples');
+assert.ok(css.includes("url('assets/casa.webp')"));
+assert.strictEqual((css.match(/background-size:900% 700%/g) || []).length, 2,
+  'folha 9x7 no sprite e no carregamento');
+ok('cliente ligado à arte v19 no formato ant bug');
 
 console.log(`art.test.js: ${passed} verificações passando`);

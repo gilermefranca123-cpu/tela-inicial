@@ -43,18 +43,23 @@ ok('painéis de personagem/configurações acima e começam escondidos');
 // engrenagem abre/fecha configurações e esconde o Jogar.
 assert.ok(app.includes("bindTap($('avatarBtn')"));
 assert.ok(app.includes("addEventListener('pointerdown'"));
-assert.ok(app.includes('p.hidden = !p.hidden; if (!p.hidden) renderChars()'));
+assert.ok(app.includes('p.hidden = !p.hidden;'));
+assert.ok(app.includes('renderChars();') && app.includes("sel.scrollIntoView({ block: 'nearest' })"),
+  'abre o seletor já mostrando o selecionado');
 assert.ok(app.includes("bindTap($('gearBtn')"));
 assert.ok(app.includes("$('menuCenter').style.visibility"));
 ok('app.js: avatar e engrenagem ligados aos painéis');
 
-// Seleção: 5 personagens com nomes e cabelos do Gregory.
-for (const name of ['Gregory', 'Jinx', 'Bartolomeu', 'Ekko', 'Miracula'])
+// Seleção v19: 33 personagens nomeados, só o padrão (sem modificações).
+for (const name of ['Gregory', 'Jinx', 'Bartolomeu', 'Ekko', 'Miracula', 'Valéria',
+  'Serena', 'Dante', 'Valentina', 'Rafaela', 'Yasmin', 'Giovanna', 'Larissa',
+  'Helena', 'Alice', 'Sofia', 'Manuela', 'Clara', 'Teresa', 'Aurora', 'Isabela',
+  'Bruno', 'Rafael', 'Diego', 'André', 'Lucas', 'Pedro', 'Thiago', 'Felipe',
+  'Gustavo', 'Enzo', 'Caio', 'Rex'])
   assert.ok(app.includes(`name: '${name}'`), name);
-for (const hair of ['Preso', 'Curto', 'Solto'])
-  assert.ok(app.includes(`'${hair}'`), hair);
-assert.ok(app.includes('data-char=') && app.includes('data-hair='));
-ok('seleção: 5 quadradinhos nomeados + cabelos do Gregory');
+assert.ok(app.includes('data-char=') && app.includes('slotName'));
+assert.ok(!app.includes('data-opt='), 'sem opções de modificação');
+ok('seleção: 33 quadradinhos nomeados, sem modificações');
 
 console.log(`menu.test.js: ${passed} verificações passando`);
 
