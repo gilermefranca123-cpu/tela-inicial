@@ -1,4 +1,4 @@
-# Tela Inicial — versão baixável (v21: 35 personagens padrão, 34 poses)
+# Tela Inicial — versão baixável (v22: 35 personagens padrão, 34 poses, arte versionada)
 
 Servidor de jogo dedicado + pacote instalável (PWA), ao lado do jogo atual
 (artefato `tela-inicial-2`, que não foi alterado).
@@ -33,6 +33,13 @@ Servidor de jogo dedicado + pacote instalável (PWA), ao lado do jogo atual
   (`scripts/processar-v21.py`, brutas/folhas/prévias em `artes-v21/`).
   Musculosos (Bruno, Rafael, Diego, André) menos exagerados e TioBag
   no estilo/câmera dos outros, a pedido do Daniel.
+  v22: endereço de toda arte leva `?v=22` (folha, miniatura, mapa,
+  geometria) e o carregamento confere a folha 2460x2280. Na v21 a
+  folha tinha o mesmo nome da v19 e o aparelho reaproveitou a folha
+  velha 9x7 guardada no cache, desenhada como 6x6 (personagem
+  duplicada/esticada com cabeças embaixo, foto do Daniel). Ao trocar
+  arte numa publicação nova, subir a versão em index, sw, ASSET_V
+  (app.js) e styles.css juntos — teste amarra as quatro.
 - Personagens (v21): 35 no total, só o visual padrão — as
   modificações de cabelo/blusa/calça/sapato saíram. Gregory, Jinx,
   Bartolomeu, Ekko, Miracula, Valéria, Serena, Dante, Valentina,
