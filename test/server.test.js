@@ -109,11 +109,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const e = await client(port); extras.push(e);
     // Um deles manda personagem fora da lista (35): volta pro 1.
     e.sendObj({ type: 'join', code: joinedA.code,
-      player: { id: 'e' + i, character: i === 0 ? 'personagem-35' : 'personagem-9' } });
+      player: { id: 'e' + i, character: i === 0 ? 'personagem-36' : 'personagem-9' } });
     const joinedE = await e.waitFor((m) => m.type === 'joined');
     const selfE = joinedE.players.find((pl) => pl.id === 'e' + i);
     assert.strictEqual(selfE.character, i === 0 ? 'personagem-1' : 'personagem-9',
-      'personagem validado contra a lista de 34');
+      'personagem validado contra a lista de 35');
   }
   const sixth = await client(port);
   sixth.sendObj({ type: 'join', code: joinedA.code, player: { id: 'sixth' } });

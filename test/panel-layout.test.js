@@ -1,4 +1,4 @@
-// Layout do seletor de personagem v20: grade de 34 quadradinhos
+// Layout do seletor de personagem v21: grade de 35 quadradinhos
 // rolável dentro do painel, na paisagem do celular.
 const fs = require('fs'); const assert = require('assert');
 const css = fs.readFileSync(__dirname + '/../client/styles.css', 'utf8');
@@ -11,7 +11,7 @@ ok(!/min-width:min\(560px/.test(css), 'sem min-width 560');
 ok(/width:min\(96%,720px\)/.test(css) && /max-height:96%/.test(css), 'painel limitado à tela');
 ok(/overflow-y:auto/.test(css) && /touch-action:pan-y/.test(css), 'rolagem vertical com toque');
 
-// Grade dos 34: colunas automáticas, quadradinho com nome embaixo,
+// Grade dos 35: colunas automáticas, quadradinho com nome embaixo,
 // miniatura sem bloquear o toque/rolagem.
 ok(/\.slots\{display:grid;grid-template-columns:repeat\(auto-fill,minmax\(62px,1fr\)\)/.test(css),
   'grade automática de quadradinhos');
@@ -22,14 +22,14 @@ ok(/\.slot\.sel \.box\{border-color:#4a90e2\}/.test(css), 'selecionado destacado
 
 // Conta de largura em paisagem típica: painel de até 720px (96% de
 // 800 = 768, teto 720), padding 24 => 696 úteis; colunas de no
-// mínimo 62px + respiro 6 => 10 colunas, 34 personagens em 4 linhas,
+// mínimo 62px + respiro 6 => 10 colunas, 35 personagens em 4 linhas,
 // o resto rola dentro do painel (max-height 96%).
 const colunas = Math.floor((696 + 6) / (62 + 6));
 ok(colunas >= 8, 'colunas na paisagem: ' + colunas);
-ok(Math.ceil(34 / colunas) <= 5, 'linhas com rolagem: ' + Math.ceil(34 / colunas));
+ok(Math.ceil(35 / colunas) <= 5, 'linhas com rolagem: ' + Math.ceil(35 / colunas));
 
 // Sem o painel de modificações da versão anterior.
 ok(!css.includes('.hairBox') && !css.includes('.hairBtn'), 'sem prévia de modificação');
-ok(html.includes('styles.css?v=20') && html.includes('app.js?v=20')
-  && sw.includes('tela-inicial-v20'), 'versão v20');
+ok(html.includes('styles.css?v=21') && html.includes('app.js?v=21')
+  && sw.includes('tela-inicial-v21'), 'versão v21');
 console.log('panel-layout: ' + n + ' verificações ok');

@@ -1,7 +1,7 @@
-// Arte v20: 34 personagens padrão, uma folha 6x6 (34 poses, célula
+// Arte v21: 35 personagens padrão, uma folha 6x6 (34 poses, célula
 // 410x380) e uma miniatura por personagem em client/assets/, mapa em
 // imagem única com a geometria real e ligação no cliente (ant bug).
-// Enquanto a arte v20 não for integrada em client/assets/, as
+// Enquanto a arte v21 não for integrada em client/assets/, as
 // verificações de folha/miniatura falham dizendo o arquivo que falta.
 const assert = require('assert');
 const crypto = require('crypto');
@@ -46,31 +46,31 @@ const SLUGS = ['gregory', 'jinx', 'bartolomeu', 'ekko', 'miracula', 'valeria',
   'serena', 'dante', 'valentina', 'rafaela', 'yasmin', 'giovanna', 'larissa',
   'helena', 'alice', 'sofia', 'manuela', 'clara', 'teresa', 'aurora', 'isabela',
   'bruno', 'rafael', 'diego', 'andre', 'lucas', 'pedro', 'thiago', 'felipe',
-  'gustavo', 'enzo', 'caio', 'rex', 'tiobag'];
-assert.strictEqual(SLUGS.length, 34);
+  'gustavo', 'enzo', 'caio', 'rex', 'tiobag', 'kn'];
+assert.strictEqual(SLUGS.length, 35);
 
 // Uma folha por personagem: 6x6 células de 410x380 = 2460x2280, 34 poses.
 for (const slug of SLUGS) {
   const file = slug + '-sheet.webp';
   const p = path.join(assetsDir, file);
   assert.ok(fs.existsSync(p),
-    'arte v20 ainda não integrada em client/assets/: ' + file);
+    'arte v21 ainda não integrada em client/assets/: ' + file);
   assert.ok(fs.statSync(p).size > 50000, file + ' tamanho');
   assert.deepStrictEqual(webpSize(p), [2460, 2280], file + ' 6x6 de 410x380');
 }
-ok('34 folhas 6x6 (34 poses) presentes em client/assets/');
+ok('35 folhas 6x6 (34 poses) presentes em client/assets/');
 
 // Uma miniatura por personagem (avatar/quadradinho do seletor).
 for (const slug of SLUGS) {
   const file = 'thumbs/' + slug + '.webp';
   const p = path.join(assetsDir, file);
   assert.ok(fs.existsSync(p),
-    'arte v20 ainda não integrada em client/assets/: ' + file);
+    'arte v21 ainda não integrada em client/assets/: ' + file);
   assert.ok(fs.statSync(p).size > 500, file + ' tamanho');
   const [w, h] = webpSize(p);
   assert.ok(w > 0 && h > 0, file + ' dimensões');
 }
-ok('34 miniaturas presentes em client/assets/thumbs/');
+ok('35 miniaturas presentes em client/assets/thumbs/');
 
 // Ligação no cliente (ant bug): folha única por background-position,
 // mapa deslizando, carregamento real das 34 poses, sem canvas.
@@ -84,6 +84,6 @@ const css = fs.readFileSync(path.join(client, 'styles.css'), 'utf8');
 assert.ok(css.includes("url('assets/casa.webp')"));
 assert.strictEqual((css.match(/background-size:600% 600%/g) || []).length, 2,
   'folha 6x6 no sprite e no carregamento');
-ok('cliente ligado à arte v20 no formato ant bug');
+ok('cliente ligado à arte v21 no formato ant bug');
 
 console.log(`art.test.js: ${passed} verificações passando`);

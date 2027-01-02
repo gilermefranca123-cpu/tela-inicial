@@ -1,4 +1,4 @@
-// v20: 34 personagens só com o visual padrão (sem modificações),
+// v21: 35 personagens só com o visual padrão (sem modificações),
 // folha 6x6 com 34 poses no formato de animação da v18 (ant bug),
 // migração dos settings antigos e online só com o personagem.
 const assert = require('assert');
@@ -28,6 +28,7 @@ const ROSTER = [
   ['André', 'andre'], ['Lucas', 'lucas'], ['Pedro', 'pedro'],
   ['Thiago', 'thiago'], ['Felipe', 'felipe'], ['Gustavo', 'gustavo'],
   ['Enzo', 'enzo'], ['Caio', 'caio'], ['Rex', 'rex'], ['TioBag', 'tiobag'],
+  ['KN', 'kn'],
 ];
 
 // Executa o topo real do app (roster, arquivos, poses).
@@ -35,7 +36,7 @@ const topSrc = app.slice(0, app.indexOf('const $ ='));
 const { CHARACTERS, POSES, posePos, sheetFile, thumbFile, validCharId } =
   eval(topSrc + '\n({ CHARACTERS, POSES, posePos, sheetFile, thumbFile, validCharId })');
 
-assert.strictEqual(CHARACTERS.length, 34, '34 personagens');
+assert.strictEqual(CHARACTERS.length, 35, '35 personagens');
 CHARACTERS.forEach((c, i) => {
   assert.deepStrictEqual(Object.keys(c), ['id', 'name', 'slug'],
     c.name + ' só id/name/slug, sem modificação');
@@ -46,9 +47,10 @@ CHARACTERS.forEach((c, i) => {
   assert.strictEqual(thumbFile(c.id), 'thumbs/' + c.slug + '.webp');
 });
 assert.strictEqual(validCharId('personagem-34'), 'personagem-34');
-assert.strictEqual(validCharId('personagem-35'), 'personagem-1');
+assert.strictEqual(validCharId('personagem-35'), 'personagem-35');
+assert.strictEqual(validCharId('personagem-36'), 'personagem-1');
 assert.strictEqual(validCharId('lixo'), 'personagem-1');
-ok('roster 34 na ordem, só id/name/slug, folha/miniatura por slug');
+ok('roster 35 na ordem, só id/name/slug, folha/miniatura por slug');
 
 // Poses 6x6 (formato v18): conjuntos exatos, 34 poses únicas.
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
@@ -152,32 +154,32 @@ assert.strictEqual((css.match(/background-size:600% 600%/g) || []).length, 2,
   'sprite e loadSprite em 600% 600%');
 assert.ok(/\.slots\{display:grid;grid-template-columns:repeat\(auto-fill,minmax\(62px,1fr\)\)/.test(css),
   'grade rolável do seletor');
-assert.ok(html.includes('styles.css?v=20') && html.includes('app.js?v=20'));
-assert.ok(sw.includes("const CACHE = 'tela-inicial-v20'"));
+assert.ok(html.includes('styles.css?v=21') && html.includes('app.js?v=21'));
+assert.ok(sw.includes("const CACHE = 'tela-inicial-v21'"));
 assert.ok(sw.includes("'assets/casa.webp'"), 'sw precache casa');
 for (const [, slug] of ROSTER)
   assert.ok(sw.includes(`'assets/thumbs/${slug}.webp'`), 'sw precache thumb ' + slug);
 assert.ok(!sw.includes('-cabelo-') && !sw.includes('masks/'),
   'sw sem miniaturas de combinação nem máscaras');
-ok('sem modificações no cliente; v20 no index/sw; precache 34 thumbs + casa');
+ok('sem modificações no cliente; v21 no index/sw; precache 35 thumbs + casa');
 
 // Online: cliente manda só o personagem (além do movimento); servidor
-// valida 1..34, ignora campos antigos e repassa pose até 33.
+// valida 1..35, ignora campos antigos e repassa pose até 33.
 assert.ok(app.includes(
   "const identity = () => ({ id: myId, name: me().name, character: settings.character });"));
 assert.ok(app.includes('name: me().name, character: settings.character };'),
   'sendState só com character');
 assert.ok(app.includes('setSheet(r.el, r.character)'),
   'remoto troca a folha ao trocar de personagem');
-assert.ok(server.includes('/^personagem-([1-9]|[12][0-9]|3[0-4])$/'),
-  'servidor valida personagem 1..34');
+assert.ok(server.includes('/^personagem-([1-9]|[12][0-9]|3[0-5])$/'),
+  'servidor valida personagem 1..35');
 assert.ok(server.includes('poseIdx: Math.round(num(msg.poseIdx, 0, 33, 0))'));
 assert.ok(!/\b(hair|top|pants|shoes)\s*:/.test(server),
   'servidor sem campos de modificação');
-ok('online só com character+poseIdx+mirror+jumpH, servidor 1..34/pose 33');
+ok('online só com character+poseIdx+mirror+jumpH, servidor 1..35/pose 33');
 
 // App inteiro com settings antigos: outfit salvo não quebra, o
-// personagem salvo continua, avatar/seletor mostram os 34.
+// personagem salvo continua, avatar/seletor mostram os 35.
 function runApp(savedSettings) {
   const els = new Map();
   const makeEl = () => {
@@ -242,8 +244,8 @@ function runApp(savedSettings) {
   // Abre o seletor pelo toque no avatar.
   els.get('avatarBtn').listeners.pointerdown[0]({ preventDefault() {} });
   const panel = els.get('charPanel');
-  assert.strictEqual((panel.innerHTML.match(/data-char=/g) || []).length, 34,
-    '34 quadradinhos');
+  assert.strictEqual((panel.innerHTML.match(/data-char=/g) || []).length, 35,
+    '35 quadradinhos');
   assert.ok(!panel.innerHTML.includes('data-opt'), 'sem opções de modificação');
   for (const [name, slug] of ROSTER) {
     assert.ok(panel.innerHTML.includes(`<span class="slotName">${name}</span>`),
@@ -287,6 +289,6 @@ function runApp(savedSettings) {
   const fresh = runApp(null);
   assert.strictEqual(fresh.els.get('avatarFace').src, 'assets/thumbs/gregory.webp');
 }
-ok('migração: outfit antigo ignorado, personagem salvo fica, seletor 34');
+ok('migração: outfit antigo ignorado, personagem salvo fica, seletor 35');
 
 console.log(`characters.test.js: ${passed} verificações passando`);
