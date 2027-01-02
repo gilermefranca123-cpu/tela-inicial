@@ -1,5 +1,5 @@
 'use strict';
-/* Tela Inicial — pacote instalável (v21).
+/* Tela Inicial — pacote instalável (v22).
    Ant bug: folha de poses única por personagem (animar é só mover o
    background-position de um elemento), só o selecionado (e quem está na
    sala) carrega a folha, mapa em imagem única que a câmera só desliza,
@@ -14,6 +14,11 @@
    os dois das fotos do Daniel. Folhas dos novos desenhadas pose a
    pose no molde das folhas aprovadas dos 8 (v21; a v20 montava os
    novos de células reaproveitadas e continuou bugada).
+   v22: endereço de TODA arte leva ?v=22. Na v21 a folha tinha o mesmo
+   nome da v19 e o aparelho reaproveitou a folha velha 9x7 guardada no
+   cache (max-age=3600), desenhada com o código 6x6: duas figuras e
+   cabeças embaixo. Nome igual + cache = folha velha; versionar o
+   endereço força baixar a folha desta versão.
    Animação no formato aprovado da v18: ciclo de 4 frames andando,
    agachado andando [a,b,c,b], pulo em 3 poses, parado em pose única.
    (A v19 tinha 63 poses com frames repetidos/sem alternância trocando
@@ -60,6 +65,11 @@ const validCharId = (id) =>
   CHARACTERS.some((c) => c.id === id) ? id : 'personagem-1';
 const sheetFile = (character) => `${charDef(character).slug}-sheet.webp`;
 const thumbFile = (character) => `thumbs/${charDef(character).slug}.webp`;
+// Versão das artes: subir JUNTO com index (?v=), sw (CACHE) e styles.css
+// a cada publicação que trocar folha/miniatura/mapa, senão o aparelho
+// reaproveita a arte velha guardada no cache com o mesmo nome.
+const ASSET_V = '22';
+const assetUrl = (file) => `assets/${file}?v=${ASSET_V}`;
 
 // ---------- poses (folha 6x6, 34 poses; formato aprovado da v18) ----------
 const POSES = {
@@ -111,7 +121,7 @@ let COLLIDERS = [];
 let assetsReady = null;
 function loadAssetsJson() {
   if (!assetsReady) {
-    assetsReady = fetch('assets/assets.json').then((r) => {
+    assetsReady = fetch(assetUrl('assets.json')).then((r) => {
       if (!r.ok) throw new Error('assets.json ' + r.status);
       return r.json();
     }).then((d) => {
@@ -133,7 +143,7 @@ function loadImage(file, onProgress) {
   if (hit && hit.promise) return hit.promise;
   const entry = { img: null, promise: null };
   entry.promise = (async () => {
-    const url = 'assets/' + file;
+    const url = assetUrl(file);
     let blob = null;
     try {
       const res = await fetch(url);
@@ -152,7 +162,7 @@ function loadImage(file, onProgress) {
     } catch (e) {
       imageCache.delete(file); throw e;
     }
-    const img = new Image();
+    let img = new Image();
     img.src = URL.createObjectURL(blob);
     try { await img.decode(); } catch { /* decode falhou: onload abaixo decide */ }
     if (!img.naturalWidth) {
@@ -160,6 +170,23 @@ function loadImage(file, onProgress) {
         img.onload = resolve; img.onerror = () => reject(new Error(file));
         if (img.complete && img.naturalWidth) resolve();
       });
+    }
+    // Trava ant bug: folha tem que ser 2460x2280 (6x6). Outro tamanho é
+    // arte velha de outra versão vinda do cache (foi o bug da v21:
+    // folha 9x7 da v19 desenhada como 6x6). Busca de novo furando o
+    // cache; se ainda vier errada, o carregamento falha com retry em
+    // vez de entrar no jogo com a personagem duplicada/esticada.
+    if (file.endsWith('-sheet.webp') &&
+        (img.naturalWidth !== 2460 || img.naturalHeight !== 2280)) {
+      const res2 = await fetch(url + '&r=' + Date.now(), { cache: 'reload' });
+      if (!res2.ok) throw new Error(file + ' ' + res2.status);
+      img = new Image();
+      img.src = URL.createObjectURL(await res2.blob());
+      try { await img.decode(); } catch {}
+      if (img.naturalWidth !== 2460 || img.naturalHeight !== 2280) {
+        imageCache.delete(file);
+        throw new Error(file + ' tamanho ' + img.naturalWidth + 'x' + img.naturalHeight);
+      }
     }
     entry.img = img;
     if (onProgress) onProgress(1);
@@ -201,7 +228,7 @@ function setSheet(el, character) {
   const id = validCharId(character);
   if (el.sheet === id) return;
   el.sheet = id;
-  el.sprite.style.backgroundImage = `url('assets/${sheetFile(id)}')`;
+  el.sprite.style.backgroundImage = `url('${assetUrl(sheetFile(id))}')`;
 }
 function setPose(el, idx) {
   if (el.poseIdx === idx) return;
@@ -459,7 +486,7 @@ async function enterGame(m) {
   show('loadRetry', false); show('loadBack', false);
   $('loadMsg').textContent = '';
   const sprite = $('loadSprite');
-  sprite.style.backgroundImage = `url('assets/${sheetFile(settings.character)}')`;
+  sprite.style.backgroundImage = `url('${assetUrl(sheetFile(settings.character))}')`;
   const setPct = (p) => {
     const v = Math.round(clamp(p, 0, 1) * 100);
     $('loadBar').value = v; $('loadPct').textContent = v + '%';
@@ -510,7 +537,7 @@ function backToMenu() {
 
 // ---------- menu / personagens / configurações ----------
 function renderAvatar() {
-  $('avatarFace').src = 'assets/' + thumbFile(settings.character);
+  $('avatarFace').src = assetUrl(thumbFile(settings.character));
   $('avatarName').textContent = me().name;
 }
 // Seletor: 35 quadradinhos roláveis, nome embaixo de cada um. Só a
@@ -519,7 +546,7 @@ function renderChars() {
   const panel = $('charPanel');
   panel.innerHTML = '<div class="slots">' + CHARACTERS.map((c) =>
     `<button class="slot ${c.id === settings.character ? 'sel' : ''}" data-char="${c.id}" aria-pressed="${c.id === settings.character}">
-       <span class="box"><img alt="" draggable="false" src="assets/${thumbFile(c.id)}"></span>
+       <span class="box"><img alt="" draggable="false" src="${assetUrl(thumbFile(c.id))}"></span>
        <span class="slotName">${c.name}</span></button>`).join('') + '</div>';
   panel.querySelectorAll('[data-char]').forEach((b) => b.onclick = () => {
     if (settings.character === b.dataset.char) return;
