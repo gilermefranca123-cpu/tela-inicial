@@ -50,16 +50,16 @@ assert.ok(app.includes("bindTap($('gearBtn')"));
 assert.ok(app.includes("$('menuCenter').style.visibility"));
 ok('app.js: avatar e engrenagem ligados aos painéis');
 
-// Seleção v19: 33 personagens nomeados, só o padrão (sem modificações).
+// Seleção v20: 34 personagens nomeados, só o padrão (sem modificações).
 for (const name of ['Gregory', 'Jinx', 'Bartolomeu', 'Ekko', 'Miracula', 'Valéria',
   'Serena', 'Dante', 'Valentina', 'Rafaela', 'Yasmin', 'Giovanna', 'Larissa',
   'Helena', 'Alice', 'Sofia', 'Manuela', 'Clara', 'Teresa', 'Aurora', 'Isabela',
   'Bruno', 'Rafael', 'Diego', 'André', 'Lucas', 'Pedro', 'Thiago', 'Felipe',
-  'Gustavo', 'Enzo', 'Caio', 'Rex'])
+  'Gustavo', 'Enzo', 'Caio', 'Rex', 'TioBag'])
   assert.ok(app.includes(`name: '${name}'`), name);
 assert.ok(app.includes('data-char=') && app.includes('slotName'));
 assert.ok(!app.includes('data-opt='), 'sem opções de modificação');
-ok('seleção: 33 quadradinhos nomeados, sem modificações');
+ok('seleção: 34 quadradinhos nomeados, sem modificações');
 
 console.log(`menu.test.js: ${passed} verificações passando`);
 

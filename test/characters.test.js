@@ -1,5 +1,5 @@
-// v19: 33 personagens só com o visual padrão (sem modificações),
-// folha 9x7 com 63 poses e mais frames (ant bug), seletor rolável,
+// v20: 34 personagens só com o visual padrão (sem modificações),
+// folha 6x6 com 34 poses no formato de animação da v18 (ant bug),
 // migração dos settings antigos e online só com o personagem.
 const assert = require('assert');
 const fs = require('fs');
@@ -27,7 +27,7 @@ const ROSTER = [
   ['Bruno', 'bruno'], ['Rafael', 'rafael'], ['Diego', 'diego'],
   ['André', 'andre'], ['Lucas', 'lucas'], ['Pedro', 'pedro'],
   ['Thiago', 'thiago'], ['Felipe', 'felipe'], ['Gustavo', 'gustavo'],
-  ['Enzo', 'enzo'], ['Caio', 'caio'], ['Rex', 'rex'],
+  ['Enzo', 'enzo'], ['Caio', 'caio'], ['Rex', 'rex'], ['TioBag', 'tiobag'],
 ];
 
 // Executa o topo real do app (roster, arquivos, poses).
@@ -35,7 +35,7 @@ const topSrc = app.slice(0, app.indexOf('const $ ='));
 const { CHARACTERS, POSES, posePos, sheetFile, thumbFile, validCharId } =
   eval(topSrc + '\n({ CHARACTERS, POSES, posePos, sheetFile, thumbFile, validCharId })');
 
-assert.strictEqual(CHARACTERS.length, 33, '33 personagens');
+assert.strictEqual(CHARACTERS.length, 34, '34 personagens');
 CHARACTERS.forEach((c, i) => {
   assert.deepStrictEqual(Object.keys(c), ['id', 'name', 'slug'],
     c.name + ' só id/name/slug, sem modificação');
@@ -45,35 +45,35 @@ CHARACTERS.forEach((c, i) => {
   assert.strictEqual(sheetFile(c.id), c.slug + '-sheet.webp');
   assert.strictEqual(thumbFile(c.id), 'thumbs/' + c.slug + '.webp');
 });
-assert.strictEqual(validCharId('personagem-33'), 'personagem-33');
-assert.strictEqual(validCharId('personagem-34'), 'personagem-1');
+assert.strictEqual(validCharId('personagem-34'), 'personagem-34');
+assert.strictEqual(validCharId('personagem-35'), 'personagem-1');
 assert.strictEqual(validCharId('lixo'), 'personagem-1');
-ok('roster 33 na ordem, só id/name/slug, folha/miniatura por slug');
+ok('roster 34 na ordem, só id/name/slug, folha/miniatura por slug');
 
-// Poses 9x7: conjuntos exatos e as 63 células cobertas uma vez só.
+// Poses 6x6 (formato v18): conjuntos exatos, 34 poses únicas.
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-assert.deepStrictEqual(POSES.idle, { front: [0, 1], side: [2, 3], back: [4, 5] });
-assert.deepStrictEqual(POSES.crouchIdle, { front: 6, side: 7, back: 8 });
+assert.deepStrictEqual(POSES.idle, { front: 0, side: 6, back: 10 });
+assert.deepStrictEqual(POSES.crouchIdle, { front: 13, side: 17, back: 21 });
 assert.deepStrictEqual(POSES.walk,
-  { front: range(9, 16), side: range(18, 25), back: range(27, 34) });
+  { front: [1, 2, 3, 4], side: [5, 6, 7, 8], back: [9, 10, 11, 12] });
 assert.deepStrictEqual(POSES.crouchWalk,
-  { front: range(36, 41), side: range(45, 50), back: range(54, 59) });
+  { front: [14, 15, 16, 15], side: [18, 19, 20, 19], back: [22, 23, 24, 23] });
 assert.deepStrictEqual(POSES.jump,
-  { front: [17, 26, 35, 42], side: [43, 44, 51, 52], back: [53, 60, 61, 62] });
-const all = [...Object.values(POSES.idle).flat(), ...Object.values(POSES.crouchIdle),
-  ...Object.values(POSES.walk).flat(), ...Object.values(POSES.crouchWalk).flat(),
-  ...Object.values(POSES.jump).flat()];
-assert.strictEqual(all.length, 63);
-assert.deepStrictEqual([...all].sort((a, b) => a - b), range(0, 62),
-  '63 poses, cada célula uma vez');
+  { front: [25, 26, 27], side: [28, 29, 30], back: [31, 32, 33] });
+const all = [...Object.values(POSES.walk).flat(),
+  ...Object.values(POSES.crouchIdle),
+  ...[14, 15, 16, 18, 19, 20, 22, 23, 24],
+  ...Object.values(POSES.jump).flat(), 0];
+assert.deepStrictEqual([...new Set(all)].sort((a, b) => a - b), range(0, 33),
+  '34 poses, cada célula uma vez');
 const pos = (i) => posePos(i).split(' ').map((v) => parseFloat(v));
 assert.deepStrictEqual(pos(0), [0, 0]);
-assert.deepStrictEqual(pos(8), [100, 0]);
-assert.ok(Math.abs(pos(9)[0] - 0) < 1e-9 && Math.abs(pos(9)[1] - 100 / 6) < 1e-9);
-assert.ok(Math.abs(pos(62)[0] - 100) < 1e-9 && Math.abs(pos(62)[1] - 100) < 1e-9);
-assert.ok(app.includes('for (let i = 0; i < 63; i++)'),
-  'carregamento real confere as 63 poses');
-ok('poses 9x7 exatas, posePos x=(idx%9)*12.5% y=linha*(100/6)%');
+assert.deepStrictEqual(pos(5), [100, 0]);
+assert.deepStrictEqual(pos(6), [0, 20]);
+assert.deepStrictEqual(pos(33), [60, 100]);
+assert.ok(app.includes('for (let i = 0; i < 34; i++)'),
+  'carregamento real confere as 34 poses');
+ok('poses 6x6 exatas (v18), posePos x=(idx%6)*20% y=linha*20%');
 
 // Animação de verdade: executa updatePlayer com o POSES real.
 const updMatch = app.match(/function updatePlayer\(dt, unitPx, now\) \{[\s\S]*?\n\}\n/);
@@ -90,24 +90,24 @@ function simulate() {
     POSES, clamp, joyVec, { charSize: 35, speed: 100 }, player, () => {});
   return { player, joyVec, updatePlayer };
 }
-{ // andando: 8 frames, passo a cada pi/4 (mesmo ciclo de antes)
+{ // andando: 4 frames, passo a cada pi/2 (ciclo aprovado da v18)
   const { player, joyVec, updatePlayer } = simulate();
   for (const [dir, jx, jy] of [['front', 0, 1], ['side', 1, 0], ['back', 0, -1]]) {
     joyVec.x = jx; joyVec.y = jy; player.dirKind = dir;
-    for (let k = 0; k < 8; k++) {
-      player.phase = k * Math.PI / 4 + 0.01;
+    for (let k = 0; k < 4; k++) {
+      player.phase = k * Math.PI / 2 + 0.01;
       updatePlayer(0, 100, 0);
       assert.strictEqual(player.poseIdx, POSES.walk[dir][k], `andar ${dir} frame ${k}`);
     }
   }
 }
-{ // agachado andando: 6 frames; agachado parado: pose única por direção
+{ // agachado andando: ciclo [a,b,c,b] de 4; agachado parado: pose única por direção
   const { player, joyVec, updatePlayer } = simulate();
   player.crouch = true; player.crouchAmt = 1;
   for (const [dir, jx, jy] of [['front', 0, 1], ['side', 1, 0], ['back', 0, -1]]) {
     joyVec.x = jx; joyVec.y = jy; player.dirKind = dir;
-    for (let k = 0; k < 6; k++) {
-      player.phase = k * Math.PI / 3 + 0.01;
+    for (let k = 0; k < 4; k++) {
+      player.phase = k * Math.PI / 2 + 0.01;
       updatePlayer(0, 100, 0);
       assert.strictEqual(player.poseIdx, POSES.crouchWalk[dir][k],
         `agachado andando ${dir} frame ${k}`);
@@ -117,11 +117,11 @@ function simulate() {
     assert.strictEqual(player.poseIdx, POSES.crouchIdle[dir], `agachado parado ${dir}`);
   }
 }
-{ // pulo: 4 frames por quartos do tempo
+{ // pulo: 3 poses (subir/topo/descer)
   const { player, updatePlayer } = simulate();
   for (const dir of ['front', 'side', 'back']) {
     player.dirKind = dir;
-    [[0, 0], [0.24, 0], [0.25, 1], [0.49, 1], [0.5, 2], [0.74, 2], [0.75, 3], [0.99, 3]]
+    [[0, 0], [0.35, 0], [0.36, 1], [0.63, 1], [0.64, 2], [0.99, 2]]
       .forEach(([t, frame]) => {
         player.jumpT = t;
         updatePlayer(0, 100, 0);
@@ -129,17 +129,17 @@ function simulate() {
       });
   }
 }
-{ // parado: respiração alterna a cada ~0,8s, mantendo a direção
+{ // parado: pose única mantendo a direção (sem alternar respiração)
   const { player, updatePlayer } = simulate();
   for (const dir of ['front', 'side', 'back']) {
     player.dirKind = dir;
-    [[0, 0], [799, 0], [800, 1], [1599, 1], [1600, 0]].forEach(([now, frame]) => {
+    for (const now of [0, 800, 1600, 5000]) {
       updatePlayer(0, 100, now);
-      assert.strictEqual(player.poseIdx, POSES.idle[dir][frame], `parado ${dir} now=${now}`);
-    });
+      assert.strictEqual(player.poseIdx, POSES.idle[dir], `parado ${dir} now=${now}`);
+    }
   }
 }
-ok('animação: andar 8 (pi/4), agachado 6, pulo 4 quartos, respiração 0,8s');
+ok('animação v18: andar 4 (pi/2), agachado [a,b,c,b], pulo 3 poses, parado único');
 
 // Sem modificações no código: nada de composição/máscara/prévia/opções.
 for (const gone of ['composeSheet', 'composeThumb', 'applyMaskColors',
@@ -148,36 +148,36 @@ for (const gone of ['composeSheet', 'composeThumb', 'applyMaskColors',
   assert.ok(!app.includes(gone), 'app.js sem ' + gone);
 for (const gone of ['.hairBox', '.hairPreview', '.hairBtn'])
   assert.ok(!css.includes(gone), 'styles.css sem ' + gone);
-assert.strictEqual((css.match(/background-size:900% 700%/g) || []).length, 2,
-  'sprite e loadSprite em 900% 700%');
+assert.strictEqual((css.match(/background-size:600% 600%/g) || []).length, 2,
+  'sprite e loadSprite em 600% 600%');
 assert.ok(/\.slots\{display:grid;grid-template-columns:repeat\(auto-fill,minmax\(62px,1fr\)\)/.test(css),
   'grade rolável do seletor');
-assert.ok(html.includes('styles.css?v=19') && html.includes('app.js?v=19'));
-assert.ok(sw.includes("const CACHE = 'tela-inicial-v19'"));
+assert.ok(html.includes('styles.css?v=20') && html.includes('app.js?v=20'));
+assert.ok(sw.includes("const CACHE = 'tela-inicial-v20'"));
 assert.ok(sw.includes("'assets/casa.webp'"), 'sw precache casa');
 for (const [, slug] of ROSTER)
   assert.ok(sw.includes(`'assets/thumbs/${slug}.webp'`), 'sw precache thumb ' + slug);
 assert.ok(!sw.includes('-cabelo-') && !sw.includes('masks/'),
   'sw sem miniaturas de combinação nem máscaras');
-ok('sem modificações no cliente; v19 no index/sw; precache 33 thumbs + casa');
+ok('sem modificações no cliente; v20 no index/sw; precache 34 thumbs + casa');
 
 // Online: cliente manda só o personagem (além do movimento); servidor
-// valida 1..33, ignora campos antigos e repassa pose até 62.
+// valida 1..34, ignora campos antigos e repassa pose até 33.
 assert.ok(app.includes(
   "const identity = () => ({ id: myId, name: me().name, character: settings.character });"));
 assert.ok(app.includes('name: me().name, character: settings.character };'),
   'sendState só com character');
 assert.ok(app.includes('setSheet(r.el, r.character)'),
   'remoto troca a folha ao trocar de personagem');
-assert.ok(server.includes('/^personagem-([1-9]|[12][0-9]|3[0-3])$/'),
-  'servidor valida personagem 1..33');
-assert.ok(server.includes('poseIdx: Math.round(num(msg.poseIdx, 0, 62, 0))'));
+assert.ok(server.includes('/^personagem-([1-9]|[12][0-9]|3[0-4])$/'),
+  'servidor valida personagem 1..34');
+assert.ok(server.includes('poseIdx: Math.round(num(msg.poseIdx, 0, 33, 0))'));
 assert.ok(!/\b(hair|top|pants|shoes)\s*:/.test(server),
   'servidor sem campos de modificação');
-ok('online só com character+poseIdx+mirror+jumpH, servidor 1..33/pose 62');
+ok('online só com character+poseIdx+mirror+jumpH, servidor 1..34/pose 33');
 
 // App inteiro com settings antigos: outfit salvo não quebra, o
-// personagem salvo continua, avatar/seletor mostram os 33.
+// personagem salvo continua, avatar/seletor mostram os 34.
 function runApp(savedSettings) {
   const els = new Map();
   const makeEl = () => {
@@ -242,8 +242,8 @@ function runApp(savedSettings) {
   // Abre o seletor pelo toque no avatar.
   els.get('avatarBtn').listeners.pointerdown[0]({ preventDefault() {} });
   const panel = els.get('charPanel');
-  assert.strictEqual((panel.innerHTML.match(/data-char=/g) || []).length, 33,
-    '33 quadradinhos');
+  assert.strictEqual((panel.innerHTML.match(/data-char=/g) || []).length, 34,
+    '34 quadradinhos');
   assert.ok(!panel.innerHTML.includes('data-opt'), 'sem opções de modificação');
   for (const [name, slug] of ROSTER) {
     assert.ok(panel.innerHTML.includes(`<span class="slotName">${name}</span>`),
@@ -287,6 +287,6 @@ function runApp(savedSettings) {
   const fresh = runApp(null);
   assert.strictEqual(fresh.els.get('avatarFace').src, 'assets/thumbs/gregory.webp');
 }
-ok('migração: outfit antigo ignorado, personagem salvo fica, seletor 33');
+ok('migração: outfit antigo ignorado, personagem salvo fica, seletor 34');
 
 console.log(`characters.test.js: ${passed} verificações passando`);
