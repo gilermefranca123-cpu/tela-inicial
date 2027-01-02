@@ -1,4 +1,4 @@
-# Tela Inicial — versão baixável (v20: 34 personagens padrão, 34 poses)
+# Tela Inicial — versão baixável (v21: 35 personagens padrão, 34 poses)
 
 Servidor de jogo dedicado + pacote instalável (PWA), ao lado do jogo atual
 (artefato `tela-inicial-2`, que não foi alterado).
@@ -12,29 +12,35 @@ Servidor de jogo dedicado + pacote instalável (PWA), ao lado do jogo atual
   Também serve o pacote instalável e `/health`.
 - `client/` — pacote instalável: `index.html`, `manifest.webmanifest`,
   `sw.js` (atualização simples ao abrir; offline abre a última versão),
-  ícones, `app.js` (menu, Jogar, Jogar online, 34 personagens padrão
+  ícones, `app.js` (menu, Jogar, Jogar online, 35 personagens padrão
   sem modificações, configurações, joystick/agachar/pular, pílula da sala com
   "conexão direta / direto parcial / conectando direto… / conexão reserva",
   outro personagem deslizando só entre posições reais, sem passar do ponto).
-- `client/assets/` — arte dos personagens v20: uma folha de poses por
+- `client/assets/` — arte dos personagens v21: uma folha de poses por
   personagem (`<slug>-sheet.webp`, grade 6x6 = 34 poses, célula
   410x380) e uma miniatura por personagem (`thumbs/<slug>.webp`),
   mapa da casa em imagem única pré-renderizada (`casa.webp`,
   sala+corredor+cozinha) e geometria/colisores em `assets.json`.
   Ant bug: animar é só mover o background-position de um elemento,
   só o personagem selecionado (e quem está na sala) carrega a folha,
-  as miniaturas dos 34 entram no precache, câmera só desliza a imagem
+  as miniaturas dos 35 entram no precache, câmera só desliza a imagem
   do mapa, carregamento real conferindo as 34 poses antes de entrar.
-  A arte v19 (63 poses) fica guardada em `artes-v19/`; a v20 volta ao
-  formato de animação aprovado da v18 porque a v19 ficou bugada
-  (frames repetidos/sem alternância trocando rápido demais).
-- Personagens (v20): 34 no total, só o visual padrão — as
+  A arte v19 (63 poses) fica guardada em `artes-v19/`. A v20 voltou ao
+  formato da v18 mas montou os novos de células reaproveitadas da folha
+  de 63 e continuou bugada; na v21 cada personagem novo tem folha
+  própria desenhada pose a pose no molde exato das folhas aprovadas
+  dos 8 originais, ancorada na altura/base de cada célula do molde
+  (`scripts/processar-v21.py`, brutas/folhas/prévias em `artes-v21/`).
+  Musculosos (Bruno, Rafael, Diego, André) menos exagerados e TioBag
+  no estilo/câmera dos outros, a pedido do Daniel.
+- Personagens (v21): 35 no total, só o visual padrão — as
   modificações de cabelo/blusa/calça/sapato saíram. Gregory, Jinx,
   Bartolomeu, Ekko, Miracula, Valéria, Serena, Dante, Valentina,
   Rafaela, Yasmin, Giovanna, Larissa, Helena, Alice, Sofia, Manuela,
   Clara, Teresa, Aurora, Isabela, Bruno, Rafael, Diego, André,
-  Lucas, Pedro, Thiago, Felipe, Gustavo, Enzo, Caio, Rex e TioBag
-  (da foto do Daniel; nomes dos 25 novos provisórios). Seletor com 34 quadradinhos roláveis e nome
+  Lucas, Pedro, Thiago, Felipe, Gustavo, Enzo, Caio, Rex, TioBag
+  e KN (TioBag e KN das fotos do Daniel; nomes dos 25 novos
+  provisórios). Seletor com 35 quadradinhos roláveis e nome
   embaixo, avatar com a miniatura do selecionado, personagem salvo
   no aparelho (settings antigos com modificação são ignorados sem
   quebrar e o personagem salvo continua). Animação no formato
