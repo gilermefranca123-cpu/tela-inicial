@@ -1,11 +1,11 @@
 // Atualização simples: ao abrir com internet, busca a versão nova;
 // sem internet, abre a última guardada. O jogo online sempre usa a rede.
-const CACHE = 'tela-inicial-v19';
-// Miniaturas dos 33 personagens (avatar/quadradinho do seletor) e o mapa
+const CACHE = 'tela-inicial-v20';
+// Miniaturas dos 34 personagens (avatar/quadradinho do seletor) e o mapa
 // entram no precache; folha de poses só a do selecionado (e de quem está
 // na sala) carrega e fica no cache de uso, ant bug.
 const ASSETS = [
-  './', 'index.html', 'styles.css?v=19', 'app.js?v=19',
+  './', 'index.html', 'styles.css?v=20', 'app.js?v=20',
   'manifest.webmanifest', 'icon.svg', 'assets/assets.json', 'assets/casa.webp',
   'assets/thumbs/gregory.webp', 'assets/thumbs/jinx.webp', 'assets/thumbs/bartolomeu.webp', 'assets/thumbs/ekko.webp',
   'assets/thumbs/miracula.webp', 'assets/thumbs/valeria.webp', 'assets/thumbs/serena.webp', 'assets/thumbs/dante.webp',
@@ -15,7 +15,7 @@ const ASSETS = [
   'assets/thumbs/isabela.webp', 'assets/thumbs/bruno.webp', 'assets/thumbs/rafael.webp', 'assets/thumbs/diego.webp',
   'assets/thumbs/andre.webp', 'assets/thumbs/lucas.webp', 'assets/thumbs/pedro.webp', 'assets/thumbs/thiago.webp',
   'assets/thumbs/felipe.webp', 'assets/thumbs/gustavo.webp', 'assets/thumbs/enzo.webp', 'assets/thumbs/caio.webp',
-  'assets/thumbs/rex.webp',
+  'assets/thumbs/rex.webp', 'assets/thumbs/tiobag.webp',
 ];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));

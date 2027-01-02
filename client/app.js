@@ -1,16 +1,20 @@
 'use strict';
-/* Tela Inicial — pacote instalável (v19).
+/* Tela Inicial — pacote instalável (v20).
    Ant bug: folha de poses única por personagem (animar é só mover o
    background-position de um elemento), só o selecionado (e quem está na
    sala) carrega a folha, mapa em imagem única que a câmera só desliza,
-   carregamento real conferindo as 63 poses antes de entrar.
+   carregamento real conferindo as 34 poses antes de entrar.
    Online: movimento direto entre aparelhos (WebRTC, STUN liberado);
    reserva pelo servidor em conexão permanente (WebSocket).
    Outro personagem: desliza só entre posições reais, nunca passa do ponto.
 
-   Personagens: 33, só o visual padrão — sem modificações. Cada um tem
-   uma folha 9x7 (63 poses, célula 410x380) e uma miniatura. Os nomes
-   dos 25 novos são provisórios. */
+   Personagens: 34, só o visual padrão — sem modificações. Cada um tem
+   uma folha 6x6 (34 poses, célula 410x380) e uma miniatura. Os nomes
+   dos 25 novos são provisórios; o 34º é o TioBag, da foto do Daniel.
+   Animação no formato aprovado da v18: ciclo de 4 frames andando,
+   agachado andando [a,b,c,b], pulo em 3 poses, parado em pose única.
+   (A v19 tinha 63 poses com frames repetidos/sem alternância trocando
+   rápido demais e a animação ficou bugada; voltou ao que funcionava.) */
 const CHARACTERS = [
   { id: 'personagem-1', name: 'Gregory', slug: 'gregory' },
   { id: 'personagem-2', name: 'Jinx', slug: 'jinx' },
@@ -45,6 +49,7 @@ const CHARACTERS = [
   { id: 'personagem-31', name: 'Enzo', slug: 'enzo' },
   { id: 'personagem-32', name: 'Caio', slug: 'caio' },
   { id: 'personagem-33', name: 'Rex', slug: 'rex' },
+  { id: 'personagem-34', name: 'TioBag', slug: 'tiobag' },
 ];
 const charDef = (id) => CHARACTERS.find((c) => c.id === id) || CHARACTERS[0];
 const validCharId = (id) =>
@@ -52,16 +57,16 @@ const validCharId = (id) =>
 const sheetFile = (character) => `${charDef(character).slug}-sheet.webp`;
 const thumbFile = (character) => `thumbs/${charDef(character).slug}.webp`;
 
-// ---------- poses (folha 9x7, 63 poses; mais frames, ant bug) ----------
-const poseRange = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+// ---------- poses (folha 6x6, 34 poses; formato aprovado da v18) ----------
 const POSES = {
-  idle: { front: [0, 1], side: [2, 3], back: [4, 5] },
-  crouchIdle: { front: 6, side: 7, back: 8 },
-  walk: { front: poseRange(9, 16), side: poseRange(18, 25), back: poseRange(27, 34) },
-  crouchWalk: { front: poseRange(36, 41), side: poseRange(45, 50), back: poseRange(54, 59) },
-  jump: { front: [17, 26, 35, 42], side: [43, 44, 51, 52], back: [53, 60, 61, 62] },
+  idleFront: 0,
+  walk: { front: [1, 2, 3, 4], side: [5, 6, 7, 8], back: [9, 10, 11, 12] },
+  crouchWalk: { front: [14, 15, 16, 15], side: [18, 19, 20, 19], back: [22, 23, 24, 23] },
+  crouchIdle: { front: 13, side: 17, back: 21 },
+  idle: { front: 0, side: 6, back: 10 },
+  jump: { front: [25, 26, 27], side: [28, 29, 30], back: [31, 32, 33] },
 };
-const posePos = (idx) => `${(idx % 9) * 12.5}% ${Math.floor(idx / 9) * (100 / 6)}%`;
+const posePos = (idx) => `${(idx % 6) * 20}% ${Math.floor(idx / 6) * 20}%`;
 const $ = (id) => document.getElementById(id);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -325,7 +330,7 @@ function onRemoteState(id, s) {
   if (typeof s.seq === 'number' && s.seq <= r.lastSeq) return; // atrasado não volta
   r.lastSeq = s.seq;
   r.samples.push({ t: performance.now(), x: s.x, y: s.y,
-    poseIdx: clamp(Math.round(+s.poseIdx) || 0, 0, 62),
+    poseIdx: clamp(Math.round(+s.poseIdx) || 0, 0, 33),
     mirror: s.mirror === -1 ? -1 : 1,
     jumpH: clamp(+s.jumpH || 0, 0, 1), crouchAmt: clamp(+s.crouchAmt || 0, 0, 1) });
   if (r.samples.length > 30) r.samples.splice(0, r.samples.length - 30);
@@ -465,10 +470,10 @@ async function enterGame(m) {
       loadImage(sheetFile(settings.character), (p) => { sheetP = p; upd(); }),
       loadImage('casa.webp', (p) => { mapP = p; upd(); }),
     ]);
-    // Confere pose a pose (63) na folha já decodificada antes de entrar.
-    for (let i = 0; i < 63; i++) {
+    // Confere pose a pose (34) na folha já decodificada antes de entrar.
+    for (let i = 0; i < 34; i++) {
       sprite.style.backgroundPosition = posePos(i);
-      setPct(0.8 + 0.2 * (i + 1) / 63);
+      setPct(0.8 + 0.2 * (i + 1) / 34);
       await new Promise((r) => requestAnimationFrame(r));
     }
     setPct(1);
@@ -504,7 +509,7 @@ function renderAvatar() {
   $('avatarFace').src = 'assets/' + thumbFile(settings.character);
   $('avatarName').textContent = me().name;
 }
-// Seletor: 33 quadradinhos roláveis, nome embaixo de cada um. Só a
+// Seletor: 34 quadradinhos roláveis, nome embaixo de cada um. Só a
 // miniatura entra aqui; a folha só carrega a do selecionado.
 function renderChars() {
   const panel = $('charPanel');
@@ -759,21 +764,16 @@ function updatePlayer(dt, unitPx, now) {
     if (player.jumpT >= 1) { player.jumpT = -1; player.jumpH = 0; }
     else player.jumpH = Math.sin(Math.PI * player.jumpT);
   }
+  const step = Math.floor(player.phase / (Math.PI / 2)) % 4;
   if (player.jumpT >= 0) {
-    // Pulo: 4 frames, um por quarto do tempo do pulo.
     const set = POSES.jump[player.dirKind];
-    player.poseIdx = set[Math.min(3, Math.floor(player.jumpT * 4))];
+    player.poseIdx = set[player.jumpT < 0.36 ? 0 : player.jumpT < 0.64 ? 1 : 2];
   } else if (player.crouchAmt > 0.5) {
-    // Agachado andando: 6 frames no mesmo ciclo (passo a cada pi/3).
-    const step = Math.floor(player.phase / (Math.PI / 3)) % 6;
     player.poseIdx = player.moving ? POSES.crouchWalk[player.dirKind][step] : POSES.crouchIdle[player.dirKind];
   } else if (player.moving) {
-    // Andando: 8 frames no mesmo ciclo de antes (passo a cada pi/4).
-    const step = Math.floor(player.phase / (Math.PI / 4)) % 8;
     player.poseIdx = POSES.walk[player.dirKind][step];
   } else {
-    // Parado mantém a direção e alterna a respiração a cada ~0,8s.
-    player.poseIdx = POSES.idle[player.dirKind][Math.floor(now / 800) % 2];
+    player.poseIdx = POSES.idle[player.dirKind]; // parado mantém a direção
   }
   player.mirror = player.dirKind === 'side' ? player.facing : 1;
 }
