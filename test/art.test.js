@@ -81,9 +81,9 @@ for (const needle of ['backgroundPosition', "'casa.webp'", 'loadAssetsJson',
 }
 assert.ok(!app.includes("getContext('2d'"), 'sem canvas: nada de compor folha');
 const css = fs.readFileSync(path.join(client, 'styles.css'), 'utf8');
-assert.ok(css.includes("url('assets/casa.webp')"));
+assert.ok(css.includes("url('assets/casa.webp?v=22')"), 'mapa versionado v22');
 assert.strictEqual((css.match(/background-size:600% 600%/g) || []).length, 2,
   'folha 6x6 no sprite e no carregamento');
-ok('cliente ligado à arte v21 no formato ant bug');
+ok('cliente ligado à arte no formato ant bug, mapa ?v=22');
 
 console.log(`art.test.js: ${passed} verificações passando`);
