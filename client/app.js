@@ -1,5 +1,5 @@
 'use strict';
-/* Tela Inicial — pacote instalável (v20).
+/* Tela Inicial — pacote instalável (v21).
    Ant bug: folha de poses única por personagem (animar é só mover o
    background-position de um elemento), só o selecionado (e quem está na
    sala) carrega a folha, mapa em imagem única que a câmera só desliza,
@@ -8,9 +8,12 @@
    reserva pelo servidor em conexão permanente (WebSocket).
    Outro personagem: desliza só entre posições reais, nunca passa do ponto.
 
-   Personagens: 34, só o visual padrão — sem modificações. Cada um tem
+   Personagens: 35, só o visual padrão — sem modificações. Cada um tem
    uma folha 6x6 (34 poses, célula 410x380) e uma miniatura. Os nomes
-   dos 25 novos são provisórios; o 34º é o TioBag, da foto do Daniel.
+   dos 25 novos são provisórios; o 34º é o TioBag e o 35º é o KN,
+   os dois das fotos do Daniel. Folhas dos novos desenhadas pose a
+   pose no molde das folhas aprovadas dos 8 (v21; a v20 montava os
+   novos de células reaproveitadas e continuou bugada).
    Animação no formato aprovado da v18: ciclo de 4 frames andando,
    agachado andando [a,b,c,b], pulo em 3 poses, parado em pose única.
    (A v19 tinha 63 poses com frames repetidos/sem alternância trocando
@@ -50,6 +53,7 @@ const CHARACTERS = [
   { id: 'personagem-32', name: 'Caio', slug: 'caio' },
   { id: 'personagem-33', name: 'Rex', slug: 'rex' },
   { id: 'personagem-34', name: 'TioBag', slug: 'tiobag' },
+  { id: 'personagem-35', name: 'KN', slug: 'kn' },
 ];
 const charDef = (id) => CHARACTERS.find((c) => c.id === id) || CHARACTERS[0];
 const validCharId = (id) =>
@@ -509,7 +513,7 @@ function renderAvatar() {
   $('avatarFace').src = 'assets/' + thumbFile(settings.character);
   $('avatarName').textContent = me().name;
 }
-// Seletor: 34 quadradinhos roláveis, nome embaixo de cada um. Só a
+// Seletor: 35 quadradinhos roláveis, nome embaixo de cada um. Só a
 // miniatura entra aqui; a folha só carrega a do selecionado.
 function renderChars() {
   const panel = $('charPanel');
