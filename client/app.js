@@ -1,5 +1,5 @@
 'use strict';
-/* Tela Inicial — pacote instalável (v22).
+/* Tela Inicial — pacote instalável (v23).
    Ant bug: folha de poses única por personagem (animar é só mover o
    background-position de um elemento), só o selecionado (e quem está na
    sala) carrega a folha, mapa em imagem única que a câmera só desliza,
@@ -68,7 +68,7 @@ const thumbFile = (character) => `thumbs/${charDef(character).slug}.webp`;
 // Versão das artes: subir JUNTO com index (?v=), sw (CACHE) e styles.css
 // a cada publicação que trocar folha/miniatura/mapa, senão o aparelho
 // reaproveita a arte velha guardada no cache com o mesmo nome.
-const ASSET_V = '22';
+const ASSET_V = '23';
 const assetUrl = (file) => `assets/${file}?v=${ASSET_V}`;
 
 // ---------- poses (folha 6x6, 34 poses; formato aprovado da v18) ----------
@@ -583,6 +583,10 @@ bindTap($('gearBtn'), () => {
   $('cfgJoySize').value = settings.joySize;
   $('cfgCrouchSize').value = settings.crouchSize; $('cfgJumpSize').value = settings.jumpSize;
 });
+$('settingsClose').onclick = () => {
+  $('settingsPanel').hidden = true;
+  $('menuCenter').style.visibility = '';
+};
 $('cfgCharSize').oninput = (e) => { settings.charSize = clamp(+e.target.value, 20, 120); saveSettings(); };
 $('cfgSpeed').oninput = (e) => { settings.speed = clamp(+e.target.value, 50, 200); saveSettings(); };
 // Tamanho cresce no lugar: se não couber onde está (canto), o aumento

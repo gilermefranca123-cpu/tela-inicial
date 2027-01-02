@@ -1,5 +1,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:#0d1117;color:#eee;font-family:system-ui,sans-serif;overflow:hidden;touch-action:none}
+/* Sem touch-action:none aqui: ele vale para os descendentes e matava
+   a rolagem dos painéis (configurações não rolava). Quem não pode
+   rolar é o jogo/controles, cada um com o seu touch-action:none. */
+html,body{margin:0;height:100%;background:#0d1117;color:#eee;font-family:system-ui,sans-serif;overflow:hidden}
 #stage{position:fixed;inset:0;background:#141a22;overflow:hidden}
 @media (orientation:portrait){#stage{width:100vh;height:100vw;transform:rotate(90deg);transform-origin:top left;left:100vw}}
 section{position:absolute;inset:0}
@@ -17,8 +20,24 @@ button:active{filter:brightness(1.25)}
 #gearBtn{position:absolute;top:10px;right:10px;width:64px;height:64px;border-radius:50%;font-size:1.5rem;z-index:3;pointer-events:auto;touch-action:manipulation;padding:0}
 /* Painéis cabem inteiros na paisagem do celular (virada ou deitada):
    largura pela tela, altura limitada e rolagem vertical clara de reserva. */
-#charPanel,#onlinePanel,#settingsPanel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,26,34,.96);border:1px solid #46536a;border-radius:18px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;width:min(96%,720px);max-width:96%;max-height:96%;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;z-index:10;pointer-events:auto}
-#onlinePanel,#settingsPanel{width:min(94%,460px)}
+/* Painel rolável de verdade: filhos NÃO encolhem (flex:none), senão o
+   flex espreme as opções para caber e não sobra nada para rolar — era
+   o bug das configurações. Rolagem vertical com o dedo em qualquer
+   ponto do painel, inclusive sobre slider/botão (pan-y neles: o gesto
+   vertical rola, o horizontal continua mexendo no slider). */
+#charPanel,#onlinePanel,#settingsPanel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,26,34,.96);border:1px solid #46536a;border-radius:18px;padding:10px 12px 16px;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;width:min(96%,720px);max-width:96%;max-height:96%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin;z-index:10;pointer-events:auto}
+#charPanel>*,#onlinePanel>*,#settingsPanel>*{flex:0 0 auto}
+#settingsPanel h2,#onlinePanel h2{margin:0}
+#settingsPanel label,#settingsPanel input,#settingsPanel button,#onlinePanel label,#onlinePanel button{touch-action:pan-y}
+#onlinePanel{width:min(94%,460px)}
+/* Configurações em 2 colunas: as 8 opções cabem inteiras na paisagem
+   (deitada ou girada no retrato) sem precisar rolar — rolar era o bug.
+   A rolagem do painel continua só como reserva p/ tela muito baixa. */
+#settingsPanel{display:grid;grid-template-columns:1fr 1fr;align-content:start;width:min(96%,720px)}
+#settingsPanel h2{align-self:center}
+#settingsClose{justify-self:end;padding:.45em 1.1em}
+#settingsPanel label{gap:4px}
+#settingsPanel button{padding:.55em .8em}
 [hidden]{display:none!important}
 /* Seletor de personagem: grade de 33 quadradinhos rolável (o painel
    rola na vertical), nome embaixo de cada um. */
@@ -33,9 +52,9 @@ input{background:#0d1117;color:#eee;border:1px solid #46536a;border-radius:10px;
 label{display:flex;flex-direction:column;gap:6px}
 #loading{display:grid;place-content:center;gap:10px;text-align:center;justify-items:center}
 #loadSprite{width:162px;height:150px;background-size:600% 600%;background-repeat:no-repeat}
-#game{background:#0d1117;overflow:hidden}
+#game{background:#0d1117;overflow:hidden;touch-action:none}
 /* Mapa: imagem única pré-renderizada; a câmera só desliza o #world. */
-#world{position:absolute;left:0;top:0;background-image:url('assets/casa.webp?v=22');background-size:100% 100%;background-repeat:no-repeat;will-change:transform}
+#world{position:absolute;left:0;top:0;background-image:url('assets/casa.webp?v=23');background-size:100% 100%;background-repeat:no-repeat;will-change:transform}
 #chars{position:absolute;inset:0}
 .char{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
 .char .shadow{position:absolute;border-radius:50%;background:rgba(0,0,0,.38)}
