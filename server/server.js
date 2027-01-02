@@ -51,9 +51,9 @@ function sanitizePlayer(p, fallbackId) {
   return {
     id: str(p && p.id, fallbackId, 64),
     name: str(p && p.name, 'Gregory', 24),
-    // 34 personagens, só o visual padrão (campos antigos de
+    // 35 personagens, só o visual padrão (campos antigos de
     // modificação de cliente velho são ignorados).
-    character: /^personagem-([1-9]|[12][0-9]|3[0-4])$/.test(p && p.character)
+    character: /^personagem-([1-9]|[12][0-9]|3[0-5])$/.test(p && p.character)
       ? p.character : 'personagem-1',
     state: null,
     lastSeq: -1,
