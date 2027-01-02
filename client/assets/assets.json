@@ -1,251 +1,251 @@
 {
- "versao": 5,
- "descricao": "Arte do jogo Tela Inicial (versão baixável) v21: 35 personagens padrão sem modificações, uma folha 6x6 de 34 poses por personagem no molde exato das folhas aprovadas dos 8 originais (v18, ant bug), mapa da casa em imagem única e geometria exata.",
+ "versao": 6,
+ "descricao": "Arte do jogo Tela Inicial (versão baixável) v23: 35 personagens padrão sem modificações, uma folha 6x6 de 34 poses por personagem no molde exato das folhas aprovadas dos 8 originais (v18, ant bug), sem contorno branco (borda semitransparente com a cor da própria figura) e andar de costas com as pernas alternando; mapa da casa em imagem única e geometria exata.",
  "folhasDePoses": [
   {
    "personagemId": "personagem-1",
    "personagem": "gregory",
    "arquivo": "gregory-sheet.webp",
-   "bytes": 578764,
-   "sha256": "63edddffe01a606fa53c0b31ea12aa502fc0b564f73790cf1e6af2681892203d"
+   "bytes": 668434,
+   "sha256": "2407e10904004a3da7c1ba8c257328e500234cbba82c49b1a1befb25d787ecbd"
   },
   {
    "personagemId": "personagem-2",
    "personagem": "jinx",
    "arquivo": "jinx-sheet.webp",
-   "bytes": 484616,
-   "sha256": "8ea3f26cfa43f42112b44ded0f21ad5e27ba85f34402153768a48b632ca667ca"
+   "bytes": 553304,
+   "sha256": "c4071c5db8c3e3d4d9a5a344445688ca0426a146339a0c59193f9fb7691c0613"
   },
   {
    "personagemId": "personagem-3",
    "personagem": "bartolomeu",
    "arquivo": "bartolomeu-sheet.webp",
-   "bytes": 490550,
-   "sha256": "fe40d6e0aa862d5114be5b17e0b09be8512abc8a4f5bf90bd7c71981c1946e40"
+   "bytes": 547324,
+   "sha256": "5b7bb68b010aab4c88959c963a6f51cc05ad985a666adbbddd2e718232bd39e1"
   },
   {
    "personagemId": "personagem-4",
    "personagem": "ekko",
    "arquivo": "ekko-sheet.webp",
-   "bytes": 506678,
-   "sha256": "ef9860b928e8ab88f02d403511a32a5e15ec510ce9bf1a1f0cc19fa6fb0b2e1d"
+   "bytes": 576734,
+   "sha256": "c051ecf0822c152b82c2254a269b705282a377e68a28eaf4fc574ca2fff48fee"
   },
   {
    "personagemId": "personagem-5",
    "personagem": "miracula",
    "arquivo": "miracula-sheet.webp",
-   "bytes": 580350,
-   "sha256": "c9940aafe5478cb21468e8cd8df5a09720e6478c3a2e1c603fb97d2639949745"
+   "bytes": 640888,
+   "sha256": "0119fc997af327088fac0f2009430d18b7aba75616357811efae7719f3c14c9f"
   },
   {
    "personagemId": "personagem-6",
    "personagem": "valeria",
    "arquivo": "valeria-sheet.webp",
-   "bytes": 416250,
-   "sha256": "37f71156fd6874c9c8a1b447f3d2bede6166ba0174a6196566e8792c3c342496"
+   "bytes": 515024,
+   "sha256": "12845297f76e0b95185d6ca41f3c61b59e53478195d1444070384a707f542a60"
   },
   {
    "personagemId": "personagem-7",
    "personagem": "serena",
    "arquivo": "serena-sheet.webp",
-   "bytes": 565502,
-   "sha256": "5db7b3465d757a78dc4648e917747dbc14b1a55f9145fb815bef15898307ed1c"
+   "bytes": 692068,
+   "sha256": "a3e9aef6c0080bc7ca19d29d1f8fe005a6d87547818981d52a8af8ebb31d6d2b"
   },
   {
    "personagemId": "personagem-8",
    "personagem": "dante",
    "arquivo": "dante-sheet.webp",
-   "bytes": 432208,
-   "sha256": "5e472ac2af8ba610a721c30547a1168128bd023644bd7d292d4a3b09dc47e682"
+   "bytes": 523994,
+   "sha256": "5959876470ec5c7f258073f116b98fd29bdb1b39c9b8ecd8e86f3f91b16f5f71"
   },
   {
    "personagemId": "personagem-9",
    "personagem": "valentina",
    "arquivo": "valentina-sheet.webp",
-   "bytes": 549908,
-   "sha256": "f575b65cea7933dee7d243581f7cf3c95a6d9084359be23422cd4b5d2fa2f41f"
+   "bytes": 610804,
+   "sha256": "cb26b0e6efedea1b739bae3ab9cef0e11d3e32377f5da184cd90d51ee50faec8"
   },
   {
    "personagemId": "personagem-10",
    "personagem": "rafaela",
    "arquivo": "rafaela-sheet.webp",
-   "bytes": 570892,
-   "sha256": "b11fa269b93ff2a8eab836c96d3fb1576cdbb1a5ed8962d26a52282bb62d2e12"
+   "bytes": 602138,
+   "sha256": "cc1c269ba791fe1e4fa39c1f68c1d885e0d5083d19b21418ca69e74e1ecb74f4"
   },
   {
    "personagemId": "personagem-11",
    "personagem": "yasmin",
    "arquivo": "yasmin-sheet.webp",
-   "bytes": 536090,
-   "sha256": "fd022e56c971b28e2d47a1df078ad1cc121e5d707dd8007daeb65dca7052983d"
+   "bytes": 577614,
+   "sha256": "0b9086926c23d5215304f4918fe459415bb74ceba6e98c5ced4d3d29c11b736c"
   },
   {
    "personagemId": "personagem-12",
    "personagem": "giovanna",
    "arquivo": "giovanna-sheet.webp",
-   "bytes": 713096,
-   "sha256": "7b0d0bc68f6aa1fbdef739e976212dd495693be3716ecc2afc6e494bac621e00"
+   "bytes": 713132,
+   "sha256": "6e7a4129042194296ae7fee43d82c9c1703621182a0fb40382d466e843507ea9"
   },
   {
    "personagemId": "personagem-13",
    "personagem": "larissa",
    "arquivo": "larissa-sheet.webp",
-   "bytes": 647042,
-   "sha256": "4c2a12a10daec5aec09a4151527a176e7c09760398de68dbd742db9f95402bd4"
+   "bytes": 636134,
+   "sha256": "bb249ba524f29eb263b058e8252d586bc001d70b861bc08b4e85892c40691d3f"
   },
   {
    "personagemId": "personagem-14",
    "personagem": "helena",
    "arquivo": "helena-sheet.webp",
-   "bytes": 593578,
-   "sha256": "1313ba1d75139b1a002d1faff97f9ce3913b46a37632ed00df8e14856a93703c"
+   "bytes": 590178,
+   "sha256": "13aec87aa31a7701664e66107d761001426d88390ce58680b654a1498825abb4"
   },
   {
    "personagemId": "personagem-15",
    "personagem": "alice",
    "arquivo": "alice-sheet.webp",
-   "bytes": 666110,
-   "sha256": "4274934a93059933a387d97d1c9e8269eaf135ad1e59e362fa551e3bd3b9b18a"
+   "bytes": 633460,
+   "sha256": "f869ce8e3127295bd5d6f59b5349faacc01df49d2fb5891bc9a03c709b6fb686"
   },
   {
    "personagemId": "personagem-16",
    "personagem": "sofia",
    "arquivo": "sofia-sheet.webp",
-   "bytes": 777840,
-   "sha256": "69ff64c019331eac60114aa53a7689b520ff0187d43654130c875550d6db0ea6"
+   "bytes": 752942,
+   "sha256": "1d623e18bfb3e859d05a03f6eef40ba9a0dd6bae6774eb6e7d7118082a854b02"
   },
   {
    "personagemId": "personagem-17",
    "personagem": "manuela",
    "arquivo": "manuela-sheet.webp",
-   "bytes": 702962,
-   "sha256": "abe740d200a55a7ca1c99c90b46f752ecdf30f0832d916df32e5d0035a699a2a"
+   "bytes": 688454,
+   "sha256": "859ee956b34a2862ef960d7c9c4e0b24fa5b228fa5fad728f677279dabdd8528"
   },
   {
    "personagemId": "personagem-18",
    "personagem": "clara",
    "arquivo": "clara-sheet.webp",
-   "bytes": 747910,
-   "sha256": "398898f08dc42f959cbea59f3cbb25645671256e16b56a70abcee0ceed394c70"
+   "bytes": 706972,
+   "sha256": "234a2c1c4e6167e71ab3111aea1f0e75505478c3e40c9bfc13dfea3eda65334b"
   },
   {
    "personagemId": "personagem-19",
    "personagem": "teresa",
    "arquivo": "teresa-sheet.webp",
-   "bytes": 572172,
-   "sha256": "93dd92a818e9a7c3998dcec10eac69b39113bcdf266eaf139c8c677ca16da61b"
+   "bytes": 552628,
+   "sha256": "678c68b9ac2c7a80085e7643acc9492040e43d7bc4066c0ee4eb042c55bf2fa5"
   },
   {
    "personagemId": "personagem-20",
    "personagem": "aurora",
    "arquivo": "aurora-sheet.webp",
-   "bytes": 740962,
-   "sha256": "ada999e2ed10d4a1dea84a5026ba77c2f1e61da2e104c27dd249c962e3800530"
+   "bytes": 694378,
+   "sha256": "91e3eaf11f6d01b401788bcb231a0f94564359a154e6cf4f510fc7a949029709"
   },
   {
    "personagemId": "personagem-21",
    "personagem": "isabela",
    "arquivo": "isabela-sheet.webp",
-   "bytes": 720270,
-   "sha256": "7e4c35c2a00a984b692c53df1b064b64c2b707421794d7979346ff450b4ce863"
+   "bytes": 682428,
+   "sha256": "933fff8856e53b2e0ed5c79a3747b7898043259abda603d3862d9dc68a903d15"
   },
   {
    "personagemId": "personagem-22",
    "personagem": "bruno",
    "arquivo": "bruno-sheet.webp",
-   "bytes": 737246,
-   "sha256": "b8329c9cb55de291c20be900ea6b1ba329e2bd53efdaa9396e1d35a6a45b163b"
+   "bytes": 721642,
+   "sha256": "15a1e00589d8ee5d9a2eb3063e17c93cdb8609cc9e64e9333300465a29d8d987"
   },
   {
    "personagemId": "personagem-23",
    "personagem": "rafael",
    "arquivo": "rafael-sheet.webp",
-   "bytes": 670454,
-   "sha256": "e758ff9adfbdc885d28b0d23aed76e846cc5be3152e87b8d3cb95a765367013b"
+   "bytes": 651424,
+   "sha256": "635a143ca0382215231c6c7f69b84770c39e7691174c963c5328ccf2d6d61cde"
   },
   {
    "personagemId": "personagem-24",
    "personagem": "diego",
    "arquivo": "diego-sheet.webp",
-   "bytes": 766400,
-   "sha256": "e57832530a2163bfd47d10533395cb2920be7a3acc20ee62473928ba33502365"
+   "bytes": 746098,
+   "sha256": "ebb3e9165e18a56b525ebb581fb9f6b4a9b1f4e72c0d9e588b10c56b48765b37"
   },
   {
    "personagemId": "personagem-25",
    "personagem": "andre",
    "arquivo": "andre-sheet.webp",
-   "bytes": 612376,
-   "sha256": "469f29cd215d6c1499dba9d7cb6a6e5c08382fa11ba16d1baadfa8e3babbdf0e"
+   "bytes": 602090,
+   "sha256": "81d5899604e39b58d3f97d7848be65992894d6a8b1d06e0e7686823df9a85c50"
   },
   {
    "personagemId": "personagem-26",
    "personagem": "lucas",
    "arquivo": "lucas-sheet.webp",
-   "bytes": 704254,
-   "sha256": "ed0761ca4d6d73377ebf59e27b96fef2fb3ed9b1e8d2827e4389edfb1578e6b1"
+   "bytes": 665806,
+   "sha256": "2f0c10061521a3de3243c2b13e7c965c82a5faaf5b6ba15d25e5a1a3b26944fb"
   },
   {
    "personagemId": "personagem-27",
    "personagem": "pedro",
    "arquivo": "pedro-sheet.webp",
-   "bytes": 711752,
-   "sha256": "b9cd06f7f61b73758444558e7e91c4ed74fc17d7bcf7de5b12b264190a2cc15b"
+   "bytes": 699888,
+   "sha256": "420beaeba2d0172933435929e09f447567ea8fbca6fadccc9b87421b0efcbc85"
   },
   {
    "personagemId": "personagem-28",
    "personagem": "thiago",
    "arquivo": "thiago-sheet.webp",
-   "bytes": 709170,
-   "sha256": "de60b004ac171893ca6e8763aa722dec20a563690c63beb8a08810f3c0904741"
+   "bytes": 675038,
+   "sha256": "2b5df10a09897e86a58df2d58d3ebf0ba743d7b619193715a3dac3b56204e01f"
   },
   {
    "personagemId": "personagem-29",
    "personagem": "felipe",
    "arquivo": "felipe-sheet.webp",
-   "bytes": 682762,
-   "sha256": "f9f66c922d979156265f8eef0270de82be4364704e61bd51d61066bce45a9277"
+   "bytes": 669834,
+   "sha256": "7fe88ac00567c730d410eabbd5706bd94db4f3244422256d98a5887cb74ad631"
   },
   {
    "personagemId": "personagem-30",
    "personagem": "gustavo",
    "arquivo": "gustavo-sheet.webp",
-   "bytes": 740092,
-   "sha256": "ed6558d4fc86775b5a932c269ab7d47a2f8b25310597f2fdc48343bf4df120d0"
+   "bytes": 702334,
+   "sha256": "5aa08114c9c8102a7934a096a34a6860156f709d444dce992d732a2c16406d49"
   },
   {
    "personagemId": "personagem-31",
    "personagem": "enzo",
    "arquivo": "enzo-sheet.webp",
-   "bytes": 676534,
-   "sha256": "01f9f73cc6bff64203ca5a847bf477bd278ac9529a441af442e03666f124dc15"
+   "bytes": 637406,
+   "sha256": "3a609645f9c652e3c154d5955d074e5d505e2d7d003171cf51c3596024ece504"
   },
   {
    "personagemId": "personagem-32",
    "personagem": "caio",
    "arquivo": "caio-sheet.webp",
-   "bytes": 737232,
-   "sha256": "00f440fabb2a0356f74fe59df314a60ecff0cc49f69f85e2ba079e46560d7369"
+   "bytes": 697014,
+   "sha256": "32e014adc490aa64abaa6ca62935a0a83e9d345f5a13f2dfc2941a00ce7f9051"
   },
   {
    "personagemId": "personagem-33",
    "personagem": "rex",
    "arquivo": "rex-sheet.webp",
-   "bytes": 449492,
-   "sha256": "0b091d0745a42abb46a02895f3cfcbf77913bc6631e630a04063be70ba5accb0"
+   "bytes": 455084,
+   "sha256": "e05d7dcb064e056a875ae762c531b0da6442d8313bbfc6b4cbf19825405f8feb"
   },
   {
    "personagemId": "personagem-34",
    "personagem": "tiobag",
    "arquivo": "tiobag-sheet.webp",
-   "bytes": 576052,
-   "sha256": "a57b3d85e37304ef9609f944efcd4cb2308d30d76fbc708171211ddec6e9f11b"
+   "bytes": 575866,
+   "sha256": "65fa9fede58519dea6433d5fef51fcca342ea4f5b796e23b36ea427f574ebe4f"
   },
   {
    "personagemId": "personagem-35",
    "personagem": "kn",
    "arquivo": "kn-sheet.webp",
-   "bytes": 672444,
-   "sha256": "1c4bb3305e731f20a3856af4b3737d1424b06e6d3ed08c24ef4c3e2b6b9a62eb"
+   "bytes": 644118,
+   "sha256": "936533ec5b092699aa5c74003c46572be63c78e3bb1ad42600261e9f70fe88c7"
   }
  ],
  "poses": 34,
