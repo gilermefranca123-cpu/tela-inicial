@@ -1,4 +1,4 @@
-# Tela Inicial — versão baixável (v19: 33 personagens padrão, 63 poses)
+# Tela Inicial — versão baixável (v20: 34 personagens padrão, 34 poses)
 
 Servidor de jogo dedicado + pacote instalável (PWA), ao lado do jogo atual
 (artefato `tela-inicial-2`, que não foi alterado).
@@ -12,36 +12,37 @@ Servidor de jogo dedicado + pacote instalável (PWA), ao lado do jogo atual
   Também serve o pacote instalável e `/health`.
 - `client/` — pacote instalável: `index.html`, `manifest.webmanifest`,
   `sw.js` (atualização simples ao abrir; offline abre a última versão),
-  ícones, `app.js` (menu, Jogar, Jogar online, 33 personagens padrão
+  ícones, `app.js` (menu, Jogar, Jogar online, 34 personagens padrão
   sem modificações, configurações, joystick/agachar/pular, pílula da sala com
   "conexão direta / direto parcial / conectando direto… / conexão reserva",
   outro personagem deslizando só entre posições reais, sem passar do ponto).
-- `client/assets/` — arte dos personagens v19: uma folha de poses por
-  personagem (`<slug>-sheet.webp`, grade 9x7 = 63 poses, célula
+- `client/assets/` — arte dos personagens v20: uma folha de poses por
+  personagem (`<slug>-sheet.webp`, grade 6x6 = 34 poses, célula
   410x380) e uma miniatura por personagem (`thumbs/<slug>.webp`),
   mapa da casa em imagem única pré-renderizada (`casa.webp`,
   sala+corredor+cozinha) e geometria/colisores em `assets.json`.
   Ant bug: animar é só mover o background-position de um elemento,
   só o personagem selecionado (e quem está na sala) carrega a folha,
-  as miniaturas dos 33 entram no precache, câmera só desliza a imagem
-  do mapa, carregamento real conferindo as 63 poses antes de entrar.
-  A arte v19 fica guardada em `artes-v19/` e integrada em
-  `client/assets/` (folhas + miniaturas dos 33).
-- Personagens (v19): 33 no total, só o visual padrão — as
+  as miniaturas dos 34 entram no precache, câmera só desliza a imagem
+  do mapa, carregamento real conferindo as 34 poses antes de entrar.
+  A arte v19 (63 poses) fica guardada em `artes-v19/`; a v20 volta ao
+  formato de animação aprovado da v18 porque a v19 ficou bugada
+  (frames repetidos/sem alternância trocando rápido demais).
+- Personagens (v20): 34 no total, só o visual padrão — as
   modificações de cabelo/blusa/calça/sapato saíram. Gregory, Jinx,
   Bartolomeu, Ekko, Miracula, Valéria, Serena, Dante, Valentina,
   Rafaela, Yasmin, Giovanna, Larissa, Helena, Alice, Sofia, Manuela,
   Clara, Teresa, Aurora, Isabela, Bruno, Rafael, Diego, André,
-  Lucas, Pedro, Thiago, Felipe, Gustavo, Enzo, Caio e Rex (nomes dos
-  25 novos provisórios). Seletor com 33 quadradinhos roláveis e nome
+  Lucas, Pedro, Thiago, Felipe, Gustavo, Enzo, Caio, Rex e TioBag
+  (da foto do Daniel; nomes dos 25 novos provisórios). Seletor com 34 quadradinhos roláveis e nome
   embaixo, avatar com a miniatura do selecionado, personagem salvo
   no aparelho (settings antigos com modificação são ignorados sem
-  quebrar e o personagem salvo continua). Mais frames, ant bug:
-  parado alterna a respiração a cada ~0,8s, andando 8 frames no
-  mesmo ciclo de antes, agachado andando 6 frames, pulo 4 frames
-  por quartos do tempo. No online vai só o personagem (além de
+  quebrar e o personagem salvo continua). Animação no formato
+  aprovado da v18, ant bug: andando ciclo de 4 frames, agachado
+  andando [a,b,c,b], pulo em 3 poses (subir/topo/descer), parado em
+  pose única mantendo a direção. No online vai só o personagem (além de
   pose/espelho/pulo do movimento); o servidor valida
-  `personagem-1`..`personagem-33` e ignora campos antigos de
+  `personagem-1`..`personagem-34` e ignora campos antigos de
   modificação de cliente velho.
 - `test/` — testes locais (`npm test`): servidor/online e arte final.
 - `Dockerfile` e `render.yaml` — prontos para hospedar.
