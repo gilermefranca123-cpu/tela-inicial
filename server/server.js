@@ -140,7 +140,11 @@ const httpServer = http.createServer((req, res) => {
   const ext = path.extname(file);
   res.writeHead(200, {
     'content-type': MIME[ext] || 'application/octet-stream',
-    'cache-control': ext === '.html' || rel === 'sw.js' ? 'no-cache' : 'public, max-age=3600',
+    // Arte (.webp) pode ficar em cache: o endereço leva ?v=<versão> e
+    // muda a cada publicação. HTML/sw/json nunca: são eles que apontam
+    // pra versão nova (folha velha com nome igual foi o bug da v21).
+    'cache-control': ext === '.html' || ext === '.json' || rel === 'sw.js'
+      ? 'no-cache' : 'public, max-age=3600',
   });
   res.end(fs.readFileSync(file));
 });
