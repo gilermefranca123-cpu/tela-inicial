@@ -154,14 +154,32 @@ assert.strictEqual((css.match(/background-size:600% 600%/g) || []).length, 2,
   'sprite e loadSprite em 600% 600%');
 assert.ok(/\.slots\{display:grid;grid-template-columns:repeat\(auto-fill,minmax\(62px,1fr\)\)/.test(css),
   'grade rolável do seletor');
-assert.ok(html.includes('styles.css?v=21') && html.includes('app.js?v=21'));
-assert.ok(sw.includes("const CACHE = 'tela-inicial-v21'"));
-assert.ok(sw.includes("'assets/casa.webp'"), 'sw precache casa');
+assert.ok(html.includes('styles.css?v=22') && html.includes('app.js?v=22'));
+assert.ok(sw.includes("const CACHE = 'tela-inicial-v22'"));
+assert.ok(sw.includes("'assets/casa.webp?v=22'"), 'sw precache casa versionada');
 for (const [, slug] of ROSTER)
-  assert.ok(sw.includes(`'assets/thumbs/${slug}.webp'`), 'sw precache thumb ' + slug);
+  assert.ok(sw.includes(`'assets/thumbs/${slug}.webp?v=22'`), 'sw precache thumb ' + slug);
 assert.ok(!sw.includes('-cabelo-') && !sw.includes('masks/'),
   'sw sem miniaturas de combinação nem máscaras');
-ok('sem modificações no cliente; v21 no index/sw; precache 35 thumbs + casa');
+ok('sem modificações no cliente; v22 no index/sw; precache 35 thumbs + casa');
+
+// v22 (bug da foto do Daniel): folha com nome igual reaproveitava a arte
+// velha 9x7 da v19 guardada no cache, desenhada como 6x6 (duas figuras,
+// cabeças embaixo). Toda arte tem endereço versionado e as versões
+// (index, sw, ASSET_V, css) andam juntas.
+assert.ok(app.includes("const ASSET_V = '22';"), 'ASSET_V 22');
+assert.ok(app.includes('const assetUrl = (file) => `assets/${file}?v=${ASSET_V}`;'));
+for (const needle of ['fetch(assetUrl(\'assets.json\'))', 'const url = assetUrl(file);',
+  'assetUrl(sheetFile(id))', 'assetUrl(sheetFile(settings.character))',
+  'assetUrl(thumbFile(settings.character))', 'assetUrl(thumbFile(c.id))'])
+  assert.ok(app.includes(needle), 'arte versionada: ' + needle);
+assert.ok(!/url\('assets\//.test(app), 'app sem arte sem versão');
+assert.ok(css.includes("url('assets/casa.webp?v=22')"), 'mapa versionado no css');
+assert.ok(!sw.includes('ignoreSearch'), 'sw offline não casa arte velha sem versão');
+assert.ok(app.includes('img.naturalWidth !== 2460 || img.naturalHeight !== 2280'),
+  'trava de tamanho da folha 6x6 no carregamento');
+assert.ok(server.includes("ext === '.json'"), 'servidor: json sem cache longo');
+ok('v22: arte versionada ?v=22 em tudo, trava 2460x2280, sw exato');
 
 // Online: cliente manda só o personagem (além do movimento); servidor
 // valida 1..35, ignora campos antigos e repassa pose até 33.
@@ -238,7 +256,7 @@ function runApp(savedSettings) {
       pants: 'calca-4', shoes: 'sapato-2' } },
     charSize: 50, speed: 90, joySize: 130, crouchSize: 90, jumpSize: 90,
     joy: [0.12, 0.78], crouch: [0.75, 0.82], jump: [0.9, 0.83] });
-  assert.strictEqual(els.get('avatarFace').src, 'assets/thumbs/dante.webp',
+  assert.strictEqual(els.get('avatarFace').src, 'assets/thumbs/dante.webp?v=22',
     'personagem salvo continua no avatar');
   assert.strictEqual(els.get('avatarName').textContent, 'Dante');
   // Abre o seletor pelo toque no avatar.
@@ -250,7 +268,7 @@ function runApp(savedSettings) {
   for (const [name, slug] of ROSTER) {
     assert.ok(panel.innerHTML.includes(`<span class="slotName">${name}</span>`),
       'nome embaixo: ' + name);
-    assert.ok(panel.innerHTML.includes(`src="assets/thumbs/${slug}.webp"`),
+    assert.ok(panel.innerHTML.includes(`src="assets/thumbs/${slug}.webp?v=22"`),
       'thumb no quadradinho: ' + slug);
   }
   assert.strictEqual((panel.innerHTML.match(/slot sel/g) || []).length, 1,
@@ -274,7 +292,7 @@ function runApp(savedSettings) {
   panel.querySelectorAll = (sel) => { linked = origQSA(sel); return linked; };
   els.get('avatarBtn').listeners.pointerdown[0]({ preventDefault() {} });
   linked.find((b) => b.dataset.char === 'personagem-33').onclick();
-  assert.strictEqual(els.get('avatarFace').src, 'assets/thumbs/rex.webp');
+  assert.strictEqual(els.get('avatarFace').src, 'assets/thumbs/rex.webp?v=22');
   assert.strictEqual(els.get('avatarName').textContent, 'Rex');
   const saved = JSON.parse(storeData['ti-settings']);
   assert.strictEqual(saved.character, 'personagem-33');
@@ -287,7 +305,7 @@ function runApp(savedSettings) {
   assert.strictEqual(els.get('avatarName').textContent, 'Gregory',
     'personagem inválido volta pro Gregory sem quebrar');
   const fresh = runApp(null);
-  assert.strictEqual(fresh.els.get('avatarFace').src, 'assets/thumbs/gregory.webp');
+  assert.strictEqual(fresh.els.get('avatarFace').src, 'assets/thumbs/gregory.webp?v=22');
 }
 ok('migração: outfit antigo ignorado, personagem salvo fica, seletor 35');
 

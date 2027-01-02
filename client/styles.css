@@ -35,7 +35,7 @@ label{display:flex;flex-direction:column;gap:6px}
 #loadSprite{width:162px;height:150px;background-size:600% 600%;background-repeat:no-repeat}
 #game{background:#0d1117;overflow:hidden}
 /* Mapa: imagem única pré-renderizada; a câmera só desliza o #world. */
-#world{position:absolute;left:0;top:0;background-image:url('assets/casa.webp');background-size:100% 100%;background-repeat:no-repeat;will-change:transform}
+#world{position:absolute;left:0;top:0;background-image:url('assets/casa.webp?v=22');background-size:100% 100%;background-repeat:no-repeat;will-change:transform}
 #chars{position:absolute;inset:0}
 .char{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
 .char .shadow{position:absolute;border-radius:50%;background:rgba(0,0,0,.38)}

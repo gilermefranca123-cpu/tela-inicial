@@ -1,21 +1,21 @@
 // Atualização simples: ao abrir com internet, busca a versão nova;
 // sem internet, abre a última guardada. O jogo online sempre usa a rede.
-const CACHE = 'tela-inicial-v21';
+const CACHE = 'tela-inicial-v22';
 // Miniaturas dos 35 personagens (avatar/quadradinho do seletor) e o mapa
 // entram no precache; folha de poses só a do selecionado (e de quem está
 // na sala) carrega e fica no cache de uso, ant bug.
 const ASSETS = [
-  './', 'index.html', 'styles.css?v=21', 'app.js?v=21',
-  'manifest.webmanifest', 'icon.svg', 'assets/assets.json', 'assets/casa.webp',
-  'assets/thumbs/gregory.webp', 'assets/thumbs/jinx.webp', 'assets/thumbs/bartolomeu.webp', 'assets/thumbs/ekko.webp',
-  'assets/thumbs/miracula.webp', 'assets/thumbs/valeria.webp', 'assets/thumbs/serena.webp', 'assets/thumbs/dante.webp',
-  'assets/thumbs/valentina.webp', 'assets/thumbs/rafaela.webp', 'assets/thumbs/yasmin.webp', 'assets/thumbs/giovanna.webp',
-  'assets/thumbs/larissa.webp', 'assets/thumbs/helena.webp', 'assets/thumbs/alice.webp', 'assets/thumbs/sofia.webp',
-  'assets/thumbs/manuela.webp', 'assets/thumbs/clara.webp', 'assets/thumbs/teresa.webp', 'assets/thumbs/aurora.webp',
-  'assets/thumbs/isabela.webp', 'assets/thumbs/bruno.webp', 'assets/thumbs/rafael.webp', 'assets/thumbs/diego.webp',
-  'assets/thumbs/andre.webp', 'assets/thumbs/lucas.webp', 'assets/thumbs/pedro.webp', 'assets/thumbs/thiago.webp',
-  'assets/thumbs/felipe.webp', 'assets/thumbs/gustavo.webp', 'assets/thumbs/enzo.webp', 'assets/thumbs/caio.webp',
-  'assets/thumbs/rex.webp', 'assets/thumbs/tiobag.webp', 'assets/thumbs/kn.webp',
+  './', 'index.html', 'styles.css?v=22', 'app.js?v=22',
+  'manifest.webmanifest', 'icon.svg', 'assets/assets.json?v=22', 'assets/casa.webp?v=22',
+  'assets/thumbs/gregory.webp?v=22', 'assets/thumbs/jinx.webp?v=22', 'assets/thumbs/bartolomeu.webp?v=22', 'assets/thumbs/ekko.webp?v=22',
+  'assets/thumbs/miracula.webp?v=22', 'assets/thumbs/valeria.webp?v=22', 'assets/thumbs/serena.webp?v=22', 'assets/thumbs/dante.webp?v=22',
+  'assets/thumbs/valentina.webp?v=22', 'assets/thumbs/rafaela.webp?v=22', 'assets/thumbs/yasmin.webp?v=22', 'assets/thumbs/giovanna.webp?v=22',
+  'assets/thumbs/larissa.webp?v=22', 'assets/thumbs/helena.webp?v=22', 'assets/thumbs/alice.webp?v=22', 'assets/thumbs/sofia.webp?v=22',
+  'assets/thumbs/manuela.webp?v=22', 'assets/thumbs/clara.webp?v=22', 'assets/thumbs/teresa.webp?v=22', 'assets/thumbs/aurora.webp?v=22',
+  'assets/thumbs/isabela.webp?v=22', 'assets/thumbs/bruno.webp?v=22', 'assets/thumbs/rafael.webp?v=22', 'assets/thumbs/diego.webp?v=22',
+  'assets/thumbs/andre.webp?v=22', 'assets/thumbs/lucas.webp?v=22', 'assets/thumbs/pedro.webp?v=22', 'assets/thumbs/thiago.webp?v=22',
+  'assets/thumbs/felipe.webp?v=22', 'assets/thumbs/gustavo.webp?v=22', 'assets/thumbs/enzo.webp?v=22', 'assets/thumbs/caio.webp?v=22',
+  'assets/thumbs/rex.webp?v=22', 'assets/thumbs/tiobag.webp?v=22', 'assets/thumbs/kn.webp?v=22',
 ];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -32,6 +32,6 @@ self.addEventListener('fetch', (e) => {
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(e.request, copy));
       return res;
-    }).catch(() => caches.match(e.request, { ignoreSearch: true }))
+    }).catch(() => caches.match(e.request)) // exato: ?v=22 nunca casa com arte velha sem versão
   );
 });
