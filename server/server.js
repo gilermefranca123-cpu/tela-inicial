@@ -51,13 +51,10 @@ function sanitizePlayer(p, fallbackId) {
   return {
     id: str(p && p.id, fallbackId, 64),
     name: str(p && p.name, 'Gregory', 24),
-    character: /^personagem-[1-8]$/.test(p && p.character) ? p.character : 'personagem-1',
-    hair: ['cabelo-1', 'cabelo-2', 'cabelo-3', 'cabelo-4'].includes(p && p.hair) ? p.hair : 'cabelo-1',
-    // Modificações de todos os personagens, 4 opções por item
-    // (cliente antigo não manda: fica a original).
-    top: ['blusa-1', 'blusa-2', 'blusa-3', 'blusa-4'].includes(p && p.top) ? p.top : 'blusa-1',
-    pants: ['calca-1', 'calca-2', 'calca-3', 'calca-4'].includes(p && p.pants) ? p.pants : 'calca-1',
-    shoes: ['sapato-1', 'sapato-2', 'sapato-3', 'sapato-4'].includes(p && p.shoes) ? p.shoes : 'sapato-1',
+    // 33 personagens, só o visual padrão (campos antigos de
+    // modificação de cliente velho são ignorados).
+    character: /^personagem-([1-9]|[12][0-9]|3[0-3])$/.test(p && p.character)
+      ? p.character : 'personagem-1',
     state: null,
     lastSeq: -1,
     lastStateAt: 0,
@@ -67,8 +64,7 @@ function sanitizePlayer(p, fallbackId) {
 }
 
 function publicPlayer(p) {
-  return { id: p.id, name: p.name, character: p.character, hair: p.hair,
-    top: p.top, pants: p.pants, shoes: p.shoes, state: p.state };
+  return { id: p.id, name: p.name, character: p.character, state: p.state };
 }
 
 function send(ws, obj) {
@@ -204,23 +200,21 @@ wss.on('connection', (ws) => {
         player.state = {
           seq, sentAt: Number(msg.sentAt) || now,
           x: +msg.x || 0, y: +msg.y || 0,
-          poseIdx: Math.round(num(msg.poseIdx, 0, 33, 0)),
+          poseIdx: Math.round(num(msg.poseIdx, 0, 62, 0)),
           mirror: msg.mirror === -1 ? -1 : 1,
           jumpH: num(msg.jumpH, 0, 1, 0),
           crouchAmt: num(msg.crouchAmt, 0, 1, 0),
           size: num(msg.size, 20, 120, 35),
-          character: player.character, hair: player.hair, name: player.name,
-          top: player.top, pants: player.pants, shoes: player.shoes,
+          character: player.character, name: player.name,
         };
         broadcast(player.room, { type: 'state', id: player.id, state: player.state }, player.id);
         break;
       }
       case 'identity': {
-        // Troca de personagem/cabelo/roupa com a sala ativa.
+        // Troca de personagem com a sala ativa.
         if (!player || !player.room) return;
         const clean = sanitizePlayer({ ...player, ...msg.player, id: player.id }, player.id);
-        player.name = clean.name; player.character = clean.character; player.hair = clean.hair;
-        player.top = clean.top; player.pants = clean.pants; player.shoes = clean.shoes;
+        player.name = clean.name; player.character = clean.character;
         broadcast(player.room, { type: 'player-joined', player: publicPlayer(player) }, player.id);
         break;
       }
