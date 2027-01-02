@@ -51,9 +51,9 @@ function sanitizePlayer(p, fallbackId) {
   return {
     id: str(p && p.id, fallbackId, 64),
     name: str(p && p.name, 'Gregory', 24),
-    // 33 personagens, só o visual padrão (campos antigos de
+    // 34 personagens, só o visual padrão (campos antigos de
     // modificação de cliente velho são ignorados).
-    character: /^personagem-([1-9]|[12][0-9]|3[0-3])$/.test(p && p.character)
+    character: /^personagem-([1-9]|[12][0-9]|3[0-4])$/.test(p && p.character)
       ? p.character : 'personagem-1',
     state: null,
     lastSeq: -1,
@@ -200,7 +200,7 @@ wss.on('connection', (ws) => {
         player.state = {
           seq, sentAt: Number(msg.sentAt) || now,
           x: +msg.x || 0, y: +msg.y || 0,
-          poseIdx: Math.round(num(msg.poseIdx, 0, 62, 0)),
+          poseIdx: Math.round(num(msg.poseIdx, 0, 33, 0)),
           mirror: msg.mirror === -1 ? -1 : 1,
           jumpH: num(msg.jumpH, 0, 1, 0),
           crouchAmt: num(msg.crouchAmt, 0, 1, 0),
